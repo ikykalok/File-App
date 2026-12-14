@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FAF8F0"
+    android:fitsSystemWindows="true">
+
+    <!-- Frosted Header Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_search_header"
+        android:orientation="vertical"
+        android:elevation="0.0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="8.0dp"
+            android:paddingRight="12.0dp">
+
+            <ImageView
+                android:id="@+id/btn_back"
+                android:layout_width="44.0dp"
+                android:layout_height="44.0dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_arrow_back_black_24"
+                android:tint="#121212" />
+
+            <LinearLayout
+                android:layout_width="0.0dp"
+                android:layout_height="42.0dp"
+                android:layout_marginLeft="6.0dp"
+                android:layout_marginRight="4.0dp"
+                android:layout_weight="1.0"
+                android:background="@drawable/bg_search_input_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="12.0dp"
+                android:paddingRight="10.0dp">
+
+                <ImageView
+                    android:id="@+id/search_icon"
+                    android:layout_width="18.0dp"
+                    android:layout_height="18.0dp"
+                    android:src="@drawable/ic_ab_search"
+                    android:tint="#4A4A46" />
+
+                <EditText
+                    android:id="@+id/edit_search"
+                    android:layout_width="0.0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="8.0dp"
+                    android:layout_marginRight="4.0dp"
+                    android:layout_weight="1.0"
+                    android:background="@null"
+                    android:hint="Search local files &amp; folders..."
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:textColor="#121212"
+                    android:textColorHint="#4A4A46"
+                    android:textSize="14.5sp" />
+
+                <ProgressBar
+                    android:id="@+id/search_progress"
+                    android:layout_width="18.0dp"
+                    android:layout_height="18.0dp"
+                    android:layout_marginRight="6.0dp"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/btn_clear"
+                    android:layout_width="22.0dp"
+                    android:layout_height="22.0dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_clear_material"
+                    android:tint="#4A4A46"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Filter Chips Row -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            android:paddingLeft="12.0dp"
+            android:paddingRight="12.0dp"
+            android:paddingTop="2.0dp"
+            android:paddingBottom="8.0dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/chip_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30.0dp"
+                    android:layout_marginRight="6.0dp"
+                    android:background="@drawable/bg_filter_chip_selected"
+                    android:gravity="center"
+                    android:paddingLeft="14.0dp"
+                    android:paddingRight="14.0dp"
+                    android:text="All"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12.0sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chip_images"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30.0dp"
+                    android:layout_marginRight="6.0dp"
+                    android:background="@drawable/bg_filter_chip_unselected"
+                    android:gravity="center"
+                    android:paddingLeft="14.0dp"
+                    android:paddingRight="14.0dp"
+                    android:text="Images"
+                    android:textColor="#525D54"
+                    android:textSize="12.0sp" />
+
+                <TextView
+                    android:id="@+id/chip_videos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30.0dp"
+                    android:layout_marginRight="6.0dp"
+                    android:background="@drawable/bg_filter_chip_unselected"
+                    android:gravity="center"
+                    android:paddingLeft="14.0dp"
+                    android:paddingRight="14.0dp"
+                    android:text="Videos"
+                    android:textColor="#525D54"
+                    android:textSize="12.0sp" />
+
+                <TextView
+                    android:id="@+id/chip_audio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30.0dp"
+                    android:layout_marginRight="6.0dp"
+                    android:background="@drawable/bg_filter_chip_unselected"
+                    android:gravity="center"
+                    android:paddingLeft="14.0dp"
+                    android:paddingRight="14.0dp"
+                    android:text="Audio"
+                    android:textColor="#525D54"
+                    android:textSize="12.0sp" />
+
+                <TextView
+                    android:id="@+id/chip_documents"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30.0dp"
+                    android:layout_marginRight="6.0dp"
+                    android:background="@drawable/bg_filter_chip_unselected"
+                    android:gravity="center"
+                    android:paddingLeft="14.0dp"
+                    android:paddingRight="14.0dp"
+                    android:text="Documents"
+                    android:textColor="#525D54"
+                    android:textSize="12.0sp" />
+
+                <TextView
+                    android:id="@+id/chip_other"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30.0dp"
+                    android:layout_marginRight="6.0dp"
+                    android:background="@drawable/bg_filter_chip_unselected"
+                    android:gravity="center"
+                    android:paddingLeft="14.0dp"
+                    android:paddingRight="14.0dp"
+                    android:text="Other"
+                    android:textColor="#525D54"
+                    android:textSize="12.0sp" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- Main Results Area -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_weight="1.0">
+
+        <ListView
+            android:id="@+id/search_results_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@null"
+            android:dividerHeight="0.0dp"
+            android:cacheColorHint="#00000000" />
+
+        <!-- Empty Initial State -->
+        <LinearLayout
+            android:id="@+id/view_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32.0dp">
+
+            <ImageView
+                android:layout_width="64.0dp"
+                android:layout_height="64.0dp"
+                android:src="@drawable/ic_ab_search"
+                android:tint="#121212" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16.0dp"
+                android:text="Search Local Storage"
+                android:textColor="#525D54"
+                android:textSize="18.0sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6.0dp"
+                android:gravity="center"
+                android:text="Search files and folders in device storage"
+                android:textColor="#4A4A46"
+                android:textSize="13.5sp" />
+        </LinearLayout>
+
+        <!-- No Results State -->
+        <LinearLayout
+            android:id="@+id/view_no_results"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32.0dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="64.0dp"
+                android:layout_height="64.0dp"
+                android:src="@drawable/ic_ab_search"
+                android:tint="#FDA4AF" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16.0dp"
+                android:text="No matching files found"
+                android:textColor="#525D54"
+                android:textSize="18.0sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_no_results_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6.0dp"
+                android:gravity="center"
+                android:text="Check your spelling or try different keywords"
+                android:textColor="#4A4A46"
+                android:textSize="13.5sp" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

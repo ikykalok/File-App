@@ -1,0 +1,91 @@
+﻿$token = $env:GITHUB_TOKEN
+$repo = "ikykalok/File-Website-And-APK"
+$tag = "v1.0.4"
+$releaseName = "My File v.1.0.4"
+$apkPath = "e:\File Manager\outputs\My File v.1.0.4.apk"
+
+if (-not (Test-Path $apkPath)) {
+    throw "APK file not found at $apkPath"
+}
+
+$sha256 = (Get-FileHash -Path $apkPath -Algorithm SHA256).Hash
+$sha1 = (Get-FileHash -Path $apkPath -Algorithm SHA1).Hash
+$fileSize = (Get-Item $apkPath).Length
+
+$body = @"
+# My File v.1.0.4 — Release Notes
+
+### Highlights & New Features
+- **Ryno Music About Integration**: Modern, polished About interface featuring official My File branding, developer identity (Alok), verified social links (Buy Me a Coffee, Instagram, GitHub, X), UPI support, and official website links.
+- **Single Contributor Profile**: Dedicated contributor item for Alok with circular profile avatar and direct GitHub profile link; removed all legacy contributors.
+- **Ryno Music System Update Integration**: Real-time update checking against GitHub Releases, update availability badges, formatted release notes, and integrated APK download and installation flow.
+- **Official Websites**:
+  - Official My File Website: https://myfile-app.vercel.app/
+  - Music Website: https://teramusic.vercel.app/
+
+### Stability & Bug Fixes
+- Standardized audio effect priorities to 0, preventing OEM audio server priority crashes.
+- Removed deprecated global session 0 audio effect instantiations on Android 10+.
+- Added robust Activity lifecycle guards (``!isFinishing() && !isDestroyed()``) across all dialogs and bottom sheets.
+- Replaced hardcoded storage root paths with dynamic ``Environment.getExternalStorageDirectory()`` resolution.
+- Touch dispatch null checks on custom equalizer controls.
+
+### Performance & Compatibility
+- Adaptive display refresh rate compatibility (60Hz / 90Hz / 120Hz / 144Hz) with full hardware acceleration.
+- 64KB high-throughput streaming transfer buffers.
+- Low-memory bitmap recycling across media viewers.
+
+---
+### Verification & Checksums
+- **Package ID**: ``com.ikykalok.MyFile``
+- **Version Name**: ``1.0.4``
+- **Version Code**: ``2103089``
+- **File Name**: ``My File v.1.0.4.apk``
+- **File Size**: ``$fileSize bytes``
+- **SHA-256**: ``$sha256``
+- **SHA-1**: ``$sha1``
+- **Signing Fingerprint (SHA-256)**: ``D2:4C:25:01:E7:DA:DD:40:E5:4B:10:4E:E4:0E:1F:B0:35:45:E6:60:7A:F9:96:03:47:6E:F7:3C:5C:A9:30:0D``
+"@
+
+$headers = @{
+    "Authorization" = "Bearer $token"
+    "User-Agent" = "MyFile-Release-Bot"
+    "Accept" = "application/vnd.github.v3+json"
+}
+
+# 1. Create Release
+$releasePayload = @{
+    tag_name = $tag
+    target_commitish = "main"
+    name = $releaseName
+    body = $body
+    draft = $false
+    prerelease = $false
+} | ConvertTo-Json -Depth 5
+
+Write-Host "Creating GitHub Release '$releaseName' with tag '$tag'..."
+$releaseResp = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases" -Headers $headers -Method Post -Body $releasePayload -ContentType "application/json; charset=utf-8"
+
+$releaseId = $releaseResp.id
+$uploadUrl = $releaseResp.upload_url -replace '\{\?name,label\}', ''
+Write-Host "Release created successfully! Release ID: $releaseId"
+Write-Host "HTML URL: $($releaseResp.html_url)"
+
+# 2. Upload APK Asset
+$assetName = "My File v.1.0.4.apk"
+$escapedName = [System.Uri]::EscapeDataString($assetName)
+$uploadUri = "$uploadUrl`?name=$escapedName"
+
+Write-Host "Uploading release asset '$assetName' ($fileSize bytes)..."
+$uploadHeaders = @{
+    "Authorization" = "Bearer $token"
+    "User-Agent" = "MyFile-Release-Bot"
+    "Content-Type" = "application/vnd.android.package-archive"
+}
+
+$apkBytes = [System.IO.File]::ReadAllBytes($apkPath)
+$uploadResp = Invoke-RestMethod -Uri $uploadUri -Headers $uploadHeaders -Method Post -Body $apkBytes
+
+Write-Host "Asset uploaded successfully! Asset ID: $($uploadResp.id)"
+Write-Host "Download URL: $($uploadResp.browser_download_url)"
+Write-Host "RELEASE PUBLISHING COMPLETE!"

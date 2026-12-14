@@ -1,0 +1,489 @@
+<USER_REQUEST>
+My File Android App — Complete Update Plan (8 Development Batches)
+
+I have multiple updates and bugs to fix in my existing My File Android application. Organize the implementation into the following 8 batches and complete every requirement carefully.
+
+Important development rules:
+
+- First inspect the complete existing project and understand its architecture.
+- Implement the batches in the specified order.
+- Test each batch before moving to the next.
+- Do not break features that are already working.
+- Preserve the existing Liquid Glass Light Theme throughout the application.
+- Do not introduce unnecessary redesigns or unrelated changes.
+- Do not use fake functionality, placeholder controls or simulated success.
+
+---
+
+BATCH 1 — Music Player Interface Cleanup
+
+Make only the following changes to the existing built-in Music Player:
+
+1. Completely remove the Equalizer feature from the Music Player interface and implementation. It must not appear anywhere in the Music Player.
+2. Keep the Heart/Favourite icon exactly as it is.
+3. Remove the Up and Down arrow controls located beside the Heart icon.
+4. Remove the seconds-based Forward and Backward controls displayed around the Play button.
+5. Keep the existing music/MP3 artwork exactly as it currently appears, but remove the surrounding box/container. The artwork itself must remain unchanged.
+6. Do not change any other music player controls, functionality, layout or styling.
+
+Music playback persistence
+
+- Music should continue playing when the app is simply moved into the background.
+- If the user removes/closes the app from the recent-apps screen, stop the playback session and clear the mini-player state.
+- When the app is freshly launched again, the previous playback should not automatically reappear or resume.
+- Handle the Android service and app lifecycle correctly.
+
+---
+
+BATCH 2 — Local Storage Search Redesign + Search Crash Fix
+
+Replace the current cloud-based Universal Search experience with a local-storage-only search system.
+
+A. Home Screen Search
+
+- Search only files and folders accessible in the phone's local storage.
+- Completely remove Cloud search functionality from this search interface.
+- Remove Local/Cloud provider icons and related provider options.
+- Rename "Universal Search" to File Search.
+- Open a dedicated search screen when searching from the Home Screen.
+- Keep these categories in this exact order:
+
+1. All
+2. Images
+3. Videos
+4. Audio
+5. Documents
+6. Other
+
+- Search actual local files and folders.
+- Display matching results dynamically as the user types.
+- Do not include cloud account results.
+
+B. Search Inside Main Storage and Individual Folders
+
+This must behave differently from Home Screen Search.
+
+- When the user opens Main Storage and taps the Search icon, display the search field directly inside the current screen.
+- Do not open a separate search page.
+- Automatically open the keyboard and focus the search field.
+- Show matching files and folders dynamically as the user types.
+- Keep results visible in the available space between the search field and keyboard.
+- When the user presses Enter/Search, display all matching results within the current folder view.
+- Search must be restricted to the currently opened directory and its nested subfolders.
+- For example, searching inside Downloads must search only Downloads and its accessible subfolders.
+- Searching inside another folder must search only that folder and its nested contents.
+- Searching from the Main Storage root must search its accessible contents recursively.
+- Never search the entire phone when the user has opened an individual folder and started searching there.
+
+C. Fix Search Crashes
+
+Currently, tapping Search on the Home Screen crashes the application.
+
+- Identify the actual crash cause.
+- Inspect logs, stack traces, lifecycle handling, search initialization and background tasks.
+- Fix the root cause.
+- Test Home Screen Search and folder-specific search separately.
+- Ensure search does not freeze or crash during large searches.
+
+---
+
+BATCH 3 — Complete PDF Viewer Improvements
+
+Improve the existing built-in PDF Viewer.
+
+A. Proper Zoom and Navigation
+
+- Fix the current zoom problem where the PDF becomes enlarged and cannot be moved properly.
+- Support smooth pinch-to-zoom using two fingers.
+- Support moving/panning the zoomed PDF in every direction.
+- Zoom should focus naturally around the user's finger positions.
+- Allow proper horizontal and vertical movement after zooming.
+- Maintain smooth rendering and correct page proportions.
+- Do not add separate Zoom In or Zoom Out buttons. I want finger-based zoom only.
+
+B. PDF More Options Menu
+
+Add a three-dot menu in the top toolbar.
+
+Include useful PDF-related features such as:
+
+- Find/Search text inside the PDF.
+- Page navigation.
+- Go to a specific page.
+- Share PDF.
+- File information.
+- Other useful viewer options supported by the implementation.
+
+C. Find/Search
+
+- Search actual text inside the currently opened PDF.
+- Display matching results and navigate between matches.
+- Highlight matching text.
+- Handle PDFs that do not contain searchable text appropriately.
+
+Keep the PDF Viewer inside My File and maintain the existing theme.
+
+---
+
+BATCH 4 — Completely Fix Google Drive and Cloud Integration
+
+Cloud integration is currently unreliable.
+
+For example:
+
+- Google Drive connection displays "Could not connect to Google Drive".
+- New Gmail accounts can sometimes be added but do not open properly.
+- Cloud-to-cloud transfers fail.
+
+Fix the complete existing cloud implementation.
+
+A. Google Drive Authentication
+
+- Investigate the actual Google OAuth implementation.
+- Fix redirect handling, callback URLs, package configuration and signing certificate configuration where applicable.
+- Correct token storage, token refresh and account session management.
+- Ensure users can connect multiple Google accounts.
+- Allow users to open and browse each connected account.
+- Fix the "Could not connect to Google Drive" error.
+- Do not show a connected status until authentication succeeds.
+
+B. Cloud File Management
+
+Implement and verify actual functionality for all already-supported providers, including:
+
+- Google Drive
+- MEGA
+- Dropbox
+
+Users must be able to browse folders, open files, upload, download, rename, delete where permitted and manage their connected accounts.
+
+C. Cloud-to-Cloud Transfers
+
+- Support transfers between different connected accounts.
+- Specifically test Google Drive account A to Google Drive account B.
+- Implement reliable transfer handling.
+- Use direct provider-side transfer when supported.
+- Otherwise use a proper download-and-upload method.
+- Include progress, cancellation, retry and error handling.
+- Verify the destination file after transfer.
+- Never report success when the transfer has failed.
+
+Do not use mock data or fake progress.
+
+---
+
+BATCH 5 — Video Player UI and Automatic Rotation
+
+Keep the existing video player implementation. Do not reintroduce VLC.
+
+A. Remove Blue Dashboard
+
+- When a video is playing, the bottom navigation/control area currently appears inside a blue dashboard.
+- Remove only the blue dashboard background.
+- Keep every existing button, icon, control and functionality.
+- Do not remove or rearrange playback controls.
+
+B. Automatic Rotation and Default Fit
+
+- When the user rotates the phone, the video must automatically rotate with the screen.
+- No additional rotation button should be required.
+- After rotation, automatically apply the Fit display mode.
+- Fit must be the default selected mode after rotation.
+
+C. Video Display Modes
+
+Provide the following modes in the existing video size/aspect-ratio controls:
+
+1. Default
+2. Fit
+3. Best Fit
+4. Custom
+
+Requirements:
+
+- Fit must be the default mode.
+- Default, Fit and Best Fit must keep the video position and scaling locked against manual dragging.
+- Users can switch between these modes whenever required.
+- Custom mode must allow manual pinch zoom and repositioning.
+- Only Custom mode should permit manual movement of the video.
+- When switching away from Custom, restore the selected mode's normal positioning behavior.
+- Maintain the video's aspect ratio and avoid unwanted distortion.
+
+Test these modes in both portrait and landscape orientations.
+
+---
+
+BATCH 6 — File and Folder Access, Android/Data and Deletion
+
+Fix the existing file-management permission problems.
+
+A. DCIM and Camera Deletion
+
+- Fix deletion failures involving DCIM, Camera and their contents.
+- Implement the correct MediaStore and Storage Access Framework permissions.
+- Allow normal file and folder deletion wherever Android permits it.
+- Support recursive deletion with confirmation.
+- Do not show false success messages.
+
+B. Android/Data Browsing
+
+Currently, Android/data displays no files or folders properly.
+
+I want the maximum legitimate browsing access available inside My File.
+
+- Display accessible folders and files.
+- Support browsing nested directories.
+- Allow opening supported files within My File.
+- Do not redirect to another file manager unnecessarily.
+- Implement the appropriate Android system folder-access permission flow.
+- Support SAF access wherever Android allows it.
+- Refresh folder contents after access is granted.
+
+C. Deletion Permissions
+
+- Allow deletion of accessible files and folders through the normal app interface.
+- Request additional Android system permissions when required.
+- Handle protected folders correctly.
+- Do not bypass Android security restrictions or claim unrestricted access where the operating system prevents it.
+- If a particular operation is prohibited by the Android version, clearly report the limitation.
+
+Test on the actual connected device.
+
+---
+
+BATCH 7 — New Official Application Icon
+
+I have attached an image in this conversation.
+
+Use that image as the new official My File application icon.
+
+Very important:
+
+- Use the complete original image.
+- Do not crop it.
+- Do not zoom in excessively.
+- Do not cut off any part of the subject.
+- Preserve the original composition.
+- Use appropriate scaling and transparent padding if necessary.
+- Generate all required Android launcher icon sizes and densities.
+- Verify the final icon on the actual device launcher.
+
+The entire image must remain visible.
+
+---
+
+. BATCH 8 — Complete Cloud File Management, Upload, Download & Cloud-to-Cloud Transfer
+
+Implement a complete, fully functional Cloud File Manager inside My File, following the existing Liquid Glass Light Theme.
+
+1. Cloud-to-Cloud Transfers
+
+- Make cloud-to-cloud file and folder transfers fully functional.
+- Support transfers between different connected accounts, especially multiple Google Drive accounts.
+- Allow copying files and folders from one cloud account to another.
+- Preserve folder structures and filenames.
+- Show actual transfer progress, completion status and errors.
+- Support cancellation and retry.
+- Verify every transfer before reporting success.
+
+2. Upload Local Files and Folders to Cloud
+
+Add a clearly accessible Upload (+) action near the bottom of the Cloud screen.
+
+- Follow the existing app theme and design.
+- Allow users to select files and folders from local phone storage.
+- Support uploading multiple files.
+- Support folder uploads while preserving folder structure wherever the provider API permits.
+- Allow selecting the connected cloud account and destination folder.
+- Display real upload progress, including success and failure status.
+- Support cancellation and retry.
+
+3. Download Cloud Files to Local Storage
+
+- Allow users to download cloud files directly into local phone storage.
+- Let users select the destination folder.
+- Support multiple-file downloads.
+- Preserve filenames and folder structure wherever supported.
+- Show actual download progress.
+- Handle insufficient storage, network interruptions and permission errors correctly.
+
+4. Copy Cloud Files and Folders to Local Storage
+
+- Allow users to browse cloud folders and select files or complete folders.
+- Provide a Copy to Local Storage option.
+- Let users choose the destination folder in Main Storage.
+- Copy files and nested folder contents correctly.
+- Preserve the original folder structure.
+- Do not modify or delete the original cloud files.
+
+5. Complete Cloud File Operations
+
+Provide proper working operations wherever supported by the connected provider:
+
+- Browse cloud files and folders.
+- Create folders.
+- Upload files and folders.
+- Download files and folders.
+- Copy cloud files and folders to local storage.
+- Copy files and folders between cloud accounts.
+- Rename files and folders.
+- Delete files and folders with confirmation.
+- Refresh and synchronize cloud contents.
+
+6. User Interface and Theme
+
+- Follow the existing Liquid Glass Light Theme exactly.
+- Add the Upload (+) action near the bottom of the Cloud screen.
+- Keep all controls visually consistent with existing buttons, icons, cards and spacing.
+- Make the interface clean, modern and easy to use.
+- Do not redesign unrelated screens.
+
+7. Technical Requirements
+
+- Use actual APIs and authenticated provider sessions.
+- Support Google Drive, MEGA, Dropbox and all existing connected providers.
+- Handle provider-specific permissions and API limitations.
+- Use reliable background transfers where supported.
+- Handle large files, network interruptions, authentication expiry and insufficient storage.
+- Never use mock files, simulated progress or fake success messages.
+- Never report success until the operation has actually completed and been verified.
+
+8. Testing and Final Delivery
+
+Test all operations using real connected cloud accounts:
+
+1. Upload a local file to Google Drive.
+2. Upload a local folder and verify its structure.
+3. Download cloud files to local storage.
+4. Copy cloud folders and files into Main Storage.
+5. Transfer files between two different Google accounts.
+6. Transfer complete folders between cloud accounts.
+7. Test MEGA and Dropbox operations.
+8. Test large files, cancellation, retry and network interruption.
+9. Verify that existing cloud files remain unchanged when copying.
+10. Check that all operations work without application crashes.
+
+Fix all discovered bugs and verify actual results.
+
+Final requirement: Deliver a fully working cloud file management system integrated into My File's existing theme. Do not leave any operation as a placeholder. Build, sign, install and test the final APK, then provide the complete working APK.       BATCH 9 — Final Complete Testing, Bug Fixes & APK Delivery
+
+After completing Batches 1–8, perform a complete regression test of the entire application, including all newly implemented Cloud features from this batch.
+
+- Test every feature: Music Player, Local Search, PDF Viewer, Google Drive, MEGA, Dropbox, cloud uploads/downloads, cloud-to-cloud transfers, Video Player, file management, Android/data access and Home Screen Customization.
+- Test all major screens, navigation, permissions, background operations and app lifecycle.
+- Identify and fix all reproducible bugs, crashes, errors and performance issues.
+- Verify actual functionality using real files, connected cloud accounts and the available Android device.
+- Do not leave placeholders, fake operations or untested features.
+- Preserve the existing Liquid Glass Light Theme and all working functionality.
+- Build, sign and install the final release APK through USB Debugging.
+- Test the installed release APK, not just the debug build.
+- Move all previous APKs into the existing "old" folder without deleting them.
+- Keep only the latest APK in the current output location.
+
+Save the final APK as:
+
+"outputs/MyFile-Complete-Updated-Final.apk"
+
+This is the final batch. Do not start another development batch afterward. Deliver the complete, signed, installable and thoroughly tested working APK. Clearly report any feature that could not be tested due to device, account or Android OS limitations. Never claim success without actual verification.  BATCH 9 — Complete Regression Testing and Final APK
+
+After completing all previous batches, test the entire application.
+
+Required tests
+
+Music Player
+
+- Play/pause and next/previous controls.
+- Favourite functionality.
+- Background playback.
+- Playback session cleanup after closing the app from recent apps.
+- Confirm that Equalizer and unwanted controls are completely removed.
+
+Search
+
+- Home Screen local search.
+- All search categories.
+- Dynamic search results.
+- Main Storage recursive search.
+- Individual folder-restricted search.
+- Keyboard and Enter/Search behavior.
+- No search-related crashes.
+
+PDF Viewer
+
+- Open multiple PDFs.
+- Pinch-to-zoom.
+- Pan in all directions.
+- Find text and navigate matching results.
+- Test large PDFs and multiple pages.
+
+Cloud
+
+- Google Drive authentication.
+- Multiple Gmail accounts.
+- Opening connected accounts.
+- Folder browsing.
+- Upload/download.
+- Cloud-to-cloud transfers.
+- Retry and error handling.
+
+Video Player
+
+- Play different supported video files.
+- Test automatic rotation.
+- Verify Fit is selected by default after rotation.
+- Test Default, Fit, Best Fit and Custom.
+- Verify Custom zoom and repositioning.
+- Confirm the blue dashboard is removed without removing controls.
+
+File Management
+
+- DCIM and Camera operations.
+- Android/data accessible content.
+- Nested folder navigation.
+- File and folder deletion.
+- SAF permission flows.
+
+Final Stability
+
+- Launch the app multiple times.
+- Open every major screen.
+- Test Settings and navigation.
+- Test extended usage.
+- Monitor crash logs and memory usage.
+- Fix all reproducible crashes and errors.
+- Perform regression testing to ensure existing features still work.
+
+Strict Final Requirements
+
+1. Do not skip any batch.
+2. Do not leave requested functionality as a placeholder.
+3. Do not change the existing Liquid Glass Light Theme.
+4. Do not introduce unrelated changes.
+5. Do not claim a feature works without testing it.
+6. Do not hide errors or simulate successful operations.
+7. Prioritize stability and actual functionality over cosmetic changes.
+
+APK Delivery
+
+- Build the complete release application.
+- Generate and sign the APK.
+- Install the release build on my connected Android device through USB Debugging.
+- Test the installed release build, not just the debug build.
+- Move all previous APK files into the existing "old" folder without deleting them.
+- Keep only the latest APK in the current output location.
+
+Save the final APK as:
+
+"outputs/MyFile-Complete-Updated-Final.apk"
+
+I need the complete, signed, installable and thoroughly tested working APK. Do not finish with only source-code modifications or a successful compilation report. Clearly report any feature that could not be tested because of account, device or Android OS restrictions
+
+Isko complete front ke liye vah karo 
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-02T21:23:38+05:30.
+
+The user has uploaded 1 image(s):
+- C:/Users/Harsh/.gemini/antigravity/brain/18b672e2-c21e-446d-910c-e80530d5eebd/.user_uploaded/media_1793634315309_4787f860.jpg
+You can embed this image in an artifact if you need the USER to review it.
+</ADDITIONAL_METADATA>

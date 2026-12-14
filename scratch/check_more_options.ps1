@@ -1,0 +1,6 @@
+$xml = Get-Content -Path 'outputs\ui_more_options.xml' -Raw
+[regex]::Matches($xml, '<node[^>]+>') | ForEach-Object {
+    if ($_.Value -match 'text="([^"]+)"' -and $matches[1]) {
+        Write-Host "TEXT: $($matches[1])"
+    }
+}

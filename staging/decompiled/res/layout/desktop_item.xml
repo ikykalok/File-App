@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_liquid_glass_card_selector" android:paddingLeft="8.0dp" android:paddingTop="12.0dp" android:paddingRight="8.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@id/icon" android:layout_width="@dimen/desktop_grid_icon_size" android:layout_height="@dimen/desktop_grid_icon_size" android:layout_margin="4.0dp" android:scaleType="centerInside" />
+        <com.alphainventor.filemanager.widget.PieProgress android:id="@id/pie_progress" android:visibility="gone" android:layout_width="@dimen/desktop_grid_icon_size" android:layout_height="@dimen/desktop_grid_icon_size" android:layout_margin="4.0dp" app:barWidth="3.0dp" app:color="#2563EB" />
+    </FrameLayout>
+    <TextView android:textSize="@dimen/desktop_item_name_text_size" android:textColor="@color/main_primary_text" android:textStyle="bold" android:ellipsize="end" android:gravity="center_horizontal" android:id="@id/name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:singleLine="true" />
+    <TextView android:textSize="@dimen/desktop_item_info_text_size" android:textColor="@color/main_secondary_text" android:gravity="center" android:id="@id/info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" app:emojiCompatEnabled="false" />
+</LinearLayout>

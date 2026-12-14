@@ -1,0 +1,214 @@
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+--------- beginning of main
+11-01 17:08:50.650 13483 13483 I dsvc    : Initializing GMS Compliance Client Library...
+11-01 17:08:50.650 13483 13483 I dsvc    : Checking for device compliance...
+11-01 17:08:50.651 13483 13483 I dsvc    : Completed library init.
+11-01 17:08:50.651 13483 13483 I Typeface: updateThemeFont new=Rookery-Regular;old=sans-serif;new=Rookery-Stacked;old=
+--------- beginning of system
+11-01 17:08:50.653  2746  3933 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10242. pid: 13483
+11-01 17:08:50.655 13483 13483 I grnv    : (REDACTED) Scoped context discovery schemas: %s.
+11-01 17:08:50.662 13483 13502 D nativeloader: Load /data/app/~~oJDXZm7mDYFz3pf20SXV7Q==/com.google.android.googlequicksearchbox-jakSxiWisNfh_qzNIMiOlg==/base.apk!/lib/arm64-v8a/libnative_crash_handler_jni.so using class loader ns clns-10 (caller=/data/app/~~oJDXZm7mDYFz3pf20SXV7Q==/com.google.android.googlequicksearchbox-jakSxiWisNfh_qzNIMiOlg==/base.apk!classes2.dex): ok
+11-01 17:08:50.669 13483 13499 D nativeloader: Load /data/app/~~oJDXZm7mDYFz3pf20SXV7Q==/com.google.android.googlequicksearchbox-jakSxiWisNfh_qzNIMiOlg==/base.apk!/lib/arm64-v8a/libdatastore_shared_counter.so using class loader ns clns-10 (caller=/data/app/~~oJDXZm7mDYFz3pf20SXV7Q==/com.google.android.googlequicksearchbox-jakSxiWisNfh_qzNIMiOlg==/base.apk): ok
+11-01 17:08:50.676 13483 13506 D nativeloader: Load /data/app/~~oJDXZm7mDYFz3pf20SXV7Q==/com.google.android.googlequicksearchbox-jakSxiWisNfh_qzNIMiOlg==/base.apk!/lib/arm64-v8a/libmappedcountercacheversionjni.so using class loader ns clns-10 (caller=/data/app/~~oJDXZm7mDYFz3pf20SXV7Q==/com.google.android.googlequicksearchbox-jakSxiWisNfh_qzNIMiOlg==/base.apk!classes2.dex): ok
+11-01 17:08:50.679 13483 13505 I dsvc    : (REDACTED) Device Compliance Fetch time taken = %sms
+11-01 17:08:50.679 13483 13505 I dsvc    : Device is compliant!
+11-01 17:08:50.679 13483 13499 I ejsm    : (REDACTED) Gemini app was installed: %s
+11-01 17:08:50.679 13483 13505 I dsvc    : Invoking "compliant" action...
+11-01 17:08:50.682 13483 13499 I ejsv    : Google Assistants disabled.
+11-01 17:08:50.699 13328 13360 D nativeloader: Load libgeller_jni_lib_split.so using class loader ns clns-10 (caller=/data/app/~~oJDXZm7mDYFz3pf20SXV7Q==/com.google.android.googlequicksearchbox-jakSxiWisNfh_qzNIMiOlg==/base.apk!classes2.dex): dlopen failed: library "libgeller_jni_lib_split.so" not found
+11-01 17:08:50.706 13328 13360 D nativeloader: Load /data/app/~~oJDXZm7mDYFz3pf20SXV7Q==/com.google.android.googlequicksearchbox-jakSxiWisNfh_qzNIMiOlg==/base.apk!/lib/arm64-v8a/libgeller_jni_lib.so using class loader ns clns-10 (caller=/data/app/~~oJDXZm7mDYFz3pf20SXV7Q==/com.google.android.googlequicksearchbox-jakSxiWisNfh_qzNIMiOlg==/base.apk!classes2.dex): ok
+11-01 17:08:50.742 13328 13359 I dstd    : (REDACTED) Setting isLegacySQLite mode to %s.
+11-01 17:08:50.758 13328 13361 I dstd    : (REDACTED) Setting isLegacySQLite mode to %s.
+11-01 17:08:50.765 13328 13351 I dstd    : (REDACTED) Setting isLegacySQLite mode to %s.
+11-01 17:08:50.768  7237  8681 I GoLog   : LLog [11-01 17:08:50.767]  [470563976384] [0xb4000071456a9e10] getstats rec bytes 280905 pkts 2490, send 1234050 pkts 1928, sendbuffer ideal 131072 post 0 buffered 0, rtt 7858 rrtvar 6351
+11-01 17:08:50.768  7237  8681 I GoLog   : LLog [11-01 17:08:50.767]  [470563976384] [0xb4000070655b2390] ServerConnectionCallback type 19
+11-01 17:08:50.768  7237  8681 I GoLog   : LLog [11-01 17:08:50.767]  [470563976384] [0xb400007065583260] P2P_STATISTICS: totalBytesSent=1079864 totalBytesReceived=166856 writeCounts=1193 readCounts=2387 acceptCounts=5657 lastWriteEnterTime=3064 lastWriteCompleteTime=3062 lastWriteErrorTime=-1 lastReadEnterTime=3068 lastReadCompleteTime=-1 lastReadErrorTime=-1 totalBytesRead=166856 totalWrittenBytes=1079864 lastReadBytes=136 lastWrittenBytes=172
+11-01 17:08:50.776 13328 13360 I dstd    : (REDACTED) Setting isLegacySQLite mode to %s.
+11-01 17:08:50.786 13328 13359 I dstd    : (REDACTED) Setting isLegacySQLite mode to %s.
+11-01 17:08:50.808 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:08:50.809 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:08:50.809 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:08:50.810 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:08:50.922  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, seqNum: 5427, isSameBssidAndFreq: true, RSSI: -45, isThroughputSufficient: true, LinkSpeed: 72 Mbps, RxLinkSpeed: 72 Mbps
+11-01 17:08:50.922  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, Duration: 19876509, Rx Good: 73 ( PPS: 0 ), Tx Good: 111, Tx Bad: 0 ( 0 % ), Tx Retry: 11 ( 9 % ), NSS: 1, Bandwidth: 0
+11-01 17:08:51.315  7237  8681 I GoLog   : LLog [11-01 17:08:51.315]  [470775497920] [0xb4000071456987f0] getstats rec bytes 609737 pkts 6897, send 843265 pkts 8724, sendbuffer ideal 131072 post 0 buffered 0, rtt 13350 rrtvar 16304
+11-01 17:08:51.316  7237  8681 I GoLog   : LLog [11-01 17:08:51.315]  [470775497920] [0xb40000706560c590] ClientConnectionCallback type 19
+11-01 17:08:51.316  7237  8681 I GoLog   : LLog [11-01 17:08:51.315]  [470775497920] [0xb40000706560c590] P2P_STATISTICS: totalBytesSent=414328 totalBytesReceived=347104 writeCounts=5600 readCounts=5600 acceptCounts=0 lastWriteEnterTime=1240 lastWriteCompleteTime=1239 lastWriteErrorTime=-1 lastReadEnterTime=1189 lastReadCompleteTime=1189 lastReadErrorTime=-1 totalBytesRead=347104 totalWrittenBytes=414328 lastReadBytes=120 lastWrittenBytes=144
+11-01 17:08:51.635  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.5 old: 0 new: 0
+11-01 17:08:52.025  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4453099, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19658, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_CHARGE_RATE=Normal, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=2136, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=300, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4731787}
+11-01 17:08:52.025  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4453099, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19659, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=2136, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=300, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4731787}
+11-01 17:08:52.132  7237  8211 I MotoDesktopLog: [ DeviceConnectManager ] - Device DESKTOP-77NNFD3: 10.102.204.173 can access
+11-01 17:08:52.237  7237 26431 I NFSServer: [ MultiSocketStream ] - Use stream ind:0
+11-01 17:08:52.238  7237  8211 I NFSServer: [ NFS3Prog ] - name : procedureFSSTAT
+11-01 17:08:52.238  7237  8211 I NFSServer: [ NFS3Prog ] - process: FSSTAT: 
+11-01 17:08:52.585  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:08:52.585  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:08:52.586  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:08:52.586  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:08:52.586  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:08:52.641  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.5 old: 0 new: 0
+11-01 17:08:53.243  7237  8681 I GoLog   : LLog [11-01 17:08:53.242]  [471836583104] [0xb4000071456ad5b0] getstats rec bytes 9524 pkts 13, send 8230 pkts 14, sendbuffer ideal 131072 post 0 buffered 0, rtt 28160 rrtvar 18829
+11-01 17:08:53.243  7237  8681 I GoLog   : LLog [11-01 17:08:53.242]  [471836583104] [0xb400007065584c20] ClientConnectionCallback type 19
+11-01 17:08:53.243  7237  8681 I GoLog   : LLog [11-01 17:08:53.243]  [471836583104] [0xb400007065584c20] P2P_STATISTICS: totalBytesSent=76 totalBytesReceived=28 writeCounts=2 readCounts=2 acceptCounts=0 lastWriteEnterTime=5659632 lastWriteCompleteTime=5659632 lastWriteErrorTime=-1 lastReadEnterTime=5659620 lastReadCompleteTime=5659620 lastReadErrorTime=-1 totalBytesRead=28 totalWrittenBytes=76 lastReadBytes=24 lastWrittenBytes=72
+11-01 17:08:53.647  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.416 old: 0 new: 0
+11-01 17:08:53.769  7237  8681 I GoLog   : LLog [11-01 17:08:53.768]  [470563976384] [0xb4000071456a9e10] getstats rec bytes 281120 pkts 2492, send 1234257 pkts 1929, sendbuffer ideal 131072 post 0 buffered 0, rtt 7349 rrtvar 5780
+11-01 17:08:53.769  7237  8681 I GoLog   : LLog [11-01 17:08:53.768]  [470563976384] [0xb4000070655b2390] ServerConnectionCallback type 19
+11-01 17:08:53.769  7237  8681 I GoLog   : LLog [11-01 17:08:53.768]  [470563976384] [0xb400007065583260] P2P_STATISTICS: totalBytesSent=1080036 totalBytesReceived=166996 writeCounts=1194 readCounts=2389 acceptCounts=5660 lastWriteEnterTime=1526 lastWriteCompleteTime=1526 lastWriteErrorTime=-1 lastReadEnterTime=1531 lastReadCompleteTime=-1 lastReadErrorTime=-1 totalBytesRead=166996 totalWrittenBytes=1080036 lastReadBytes=136 lastWrittenBytes=172
+11-01 17:08:53.940  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, seqNum: 5428, isSameBssidAndFreq: true, RSSI: -47, isThroughputSufficient: true, LinkSpeed: 72 Mbps, RxLinkSpeed: 72 Mbps
+11-01 17:08:53.941  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, Duration: 19879528, Rx Good: 1 ( PPS: 0 ), Tx Good: 1, Tx Bad: 0 ( 0 % ), Tx Retry: 0 ( 0 % ), NSS: 1, Bandwidth: 0
+11-01 17:08:54.316  7237  8681 I GoLog   : LLog [11-01 17:08:54.316]  [470775497920] [0xb4000071456987f0] getstats rec bytes 610147 pkts 6902, send 843803 pkts 8730, sendbuffer ideal 131072 post 0 buffered 0, rtt 9973 rrtvar 11939
+11-01 17:08:54.316  7237  8681 I GoLog   : LLog [11-01 17:08:54.316]  [470775497920] [0xb40000706560c590] ClientConnectionCallback type 19
+11-01 17:08:54.316  7237  8681 I GoLog   : LLog [11-01 17:08:54.316]  [470775497920] [0xb40000706560c590] P2P_STATISTICS: totalBytesSent=414624 totalBytesReceived=347352 writeCounts=5604 readCounts=5604 acceptCounts=0 lastWriteEnterTime=182 lastWriteCompleteTime=181 lastWriteErrorTime=-1 lastReadEnterTime=178 lastReadCompleteTime=178 lastReadErrorTime=-1 totalBytesRead=347352 totalWrittenBytes=414624 lastReadBytes=120 lastWrittenBytes=144
+11-01 17:08:54.585  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:08:54.585  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:08:54.585  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:08:54.585  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:08:54.586  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:08:54.652  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.416 old: 0 new: 0
+11-01 17:08:54.684 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:08:55.270  3805  3805 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-01 17:08:55.655  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.304 old: 0 new: 0
+11-01 17:08:55.972 13392 13532 D ProfileInstaller: Skipping profile installation for com.alphainventor.filemanager
+11-01 17:08:56.243  7237  8681 I GoLog   : LLog [11-01 17:08:56.243]  [471836583104] [0xb4000071456ad5b0] getstats rec bytes 9524 pkts 13, send 8230 pkts 14, sendbuffer ideal 131072 post 0 buffered 0, rtt 28160 rrtvar 18829
+11-01 17:08:56.244  7237  8681 I GoLog   : LLog [11-01 17:08:56.243]  [471836583104] [0xb400007065584c20] ClientConnectionCallback type 19
+11-01 17:08:56.244  7237  8681 I GoLog   : LLog [11-01 17:08:56.243]  [471836583104] [0xb400007065584c20] P2P_STATISTICS: totalBytesSent=76 totalBytesReceived=28 writeCounts=2 readCounts=2 acceptCounts=0 lastWriteEnterTime=5662633 lastWriteCompleteTime=5662633 lastWriteErrorTime=-1 lastReadEnterTime=5662621 lastReadCompleteTime=5662621 lastReadErrorTime=-1 totalBytesRead=28 totalWrittenBytes=76 lastReadBytes=24 lastWrittenBytes=72
+11-01 17:08:56.434 13328 13342 V ClearcutMetricXmitter: Transmission is done.
+11-01 17:08:56.593  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:08:56.593  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:08:56.594  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:08:56.594  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:08:56.594  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:08:56.609  7237 26431 I NFSServer: [ MultiSocketStream ] - Use stream ind:1
+11-01 17:08:56.609  7237  8212 I NFSServer: [ NFS3Prog ] - name : procedureFSSTAT
+11-01 17:08:56.657  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.304 old: 0 new: 0
+11-01 17:08:56.770  7237  8681 I GoLog   : LLog [11-01 17:08:56.769]  [470563976384] [0xb4000071456a9e10] getstats rec bytes 281335 pkts 2494, send 1234464 pkts 1930, sendbuffer ideal 131072 post 0 buffered 0, rtt 6961 rrtvar 5110
+11-01 17:08:56.770  7237  8681 I GoLog   : LLog [11-01 17:08:56.769]  [470563976384] [0xb4000070655b2390] ServerConnectionCallback type 19
+11-01 17:08:56.770  7237  8681 I GoLog   : LLog [11-01 17:08:56.770]  [470563976384] [0xb400007065583260] P2P_STATISTICS: totalBytesSent=1080208 totalBytesReceived=167136 writeCounts=1195 readCounts=2391 acceptCounts=5663 lastWriteEnterTime=158 lastWriteCompleteTime=158 lastWriteErrorTime=-1 lastReadEnterTime=161 lastReadCompleteTime=-1 lastReadErrorTime=-1 totalBytesRead=167136 totalWrittenBytes=1080208 lastReadBytes=136 lastWrittenBytes=172
+11-01 17:08:56.960  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, seqNum: 5429, isSameBssidAndFreq: true, RSSI: -46, isThroughputSufficient: true, LinkSpeed: 72 Mbps, RxLinkSpeed: 72 Mbps
+11-01 17:08:56.960  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, Duration: 19882547, Rx Good: 37 ( PPS: 0 ), Tx Good: 57, Tx Bad: 0 ( 0 % ), Tx Retry: 71 ( 55 % ), NSS: 1, Bandwidth: 0
+11-01 17:08:57.093 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:08:57.102 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:08:57.102 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:08:57.142  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4453099, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19661, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_CHARGE_RATE=Normal, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=2441, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=300, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4731787}
+11-01 17:08:57.146  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4453099, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19662, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=2441, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=300, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4731787}
+11-01 17:08:57.318  7237  8681 I GoLog   : LLog [11-01 17:08:57.317]  [470775497920] [0xb4000071456987f0] getstats rec bytes 610338 pkts 6904, send 844063 pkts 8733, sendbuffer ideal 131072 post 0 buffered 0, rtt 9208 rrtvar 10483
+11-01 17:08:57.318  7237  8681 I GoLog   : LLog [11-01 17:08:57.317]  [470775497920] [0xb40000706560c590] ClientConnectionCallback type 19
+11-01 17:08:57.318  7237  8681 I GoLog   : LLog [11-01 17:08:57.317]  [470775497920] [0xb40000706560c590] P2P_STATISTICS: totalBytesSent=414772 totalBytesReceived=347476 writeCounts=5606 readCounts=5606 acceptCounts=0 lastWriteEnterTime=1175 lastWriteCompleteTime=1175 lastWriteErrorTime=-1 lastReadEnterTime=1171 lastReadCompleteTime=1171 lastReadErrorTime=-1 totalBytesRead=347476 totalWrittenBytes=414772 lastReadBytes=120 lastWrittenBytes=144
+11-01 17:08:57.654 13483 13538 I ehff    : (REDACTED) Failed to find any valid flight records for process id %d
+11-01 17:08:57.659 13483 13538 I ehff    : (REDACTED) Failed to find any valid flight records for process id %d
+11-01 17:08:57.660  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.192 old: 0 new: 0
+11-01 17:08:57.720 13483 13494 V ClearcutMetricXmitter: Transmission is done.
+11-01 17:08:57.721 13483 13493 V ClearcutMetricXmitter: Transmission is done.
+11-01 17:08:58.009  2746  3933 D PowerManagerService: nativeReleaseSuspendBlocker name:PowerManagerService.WakeLocks duration ms: 1
+11-01 17:08:58.590  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:08:58.591  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:08:58.592  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:08:58.592  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:08:58.593  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:08:58.668  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.192 old: 0 new: 0
+11-01 17:08:59.244  7237  8681 I GoLog   : LLog [11-01 17:08:59.243]  [471836583104] [0xb4000071456ad5b0] getstats rec bytes 9524 pkts 13, send 8230 pkts 14, sendbuffer ideal 131072 post 0 buffered 0, rtt 28160 rrtvar 18829
+11-01 17:08:59.244  7237  8681 I GoLog   : LLog [11-01 17:08:59.244]  [471836583104] [0xb400007065584c20] ClientConnectionCallback type 19
+11-01 17:08:59.244  7237  8681 I GoLog   : LLog [11-01 17:08:59.244]  [471836583104] [0xb400007065584c20] P2P_STATISTICS: totalBytesSent=76 totalBytesReceived=28 writeCounts=2 readCounts=2 acceptCounts=0 lastWriteEnterTime=5665634 lastWriteCompleteTime=5665634 lastWriteErrorTime=-1 lastReadEnterTime=5665622 lastReadCompleteTime=5665622 lastReadErrorTime=-1 totalBytesRead=28 totalWrittenBytes=76 lastReadBytes=24 lastWrittenBytes=72
+11-01 17:08:59.488 13328 13338 W chbox:googleapp: Cleared Reference was only reachable from finalizer (only reported once)
+11-01 17:08:59.674  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.164 old: 0 new: 0
+11-01 17:08:59.771  7237  8681 I GoLog   : LLog [11-01 17:08:59.770]  [470563976384] [0xb4000071456a9e10] getstats rec bytes 281335 pkts 2494, send 1234464 pkts 1930, sendbuffer ideal 131072 post 0 buffered 0, rtt 6961 rrtvar 5110
+11-01 17:08:59.771  7237  8681 I GoLog   : LLog [11-01 17:08:59.770]  [470563976384] [0xb4000070655b2390] ServerConnectionCallback type 19
+11-01 17:08:59.771  7237  8681 I GoLog   : LLog [11-01 17:08:59.770]  [470563976384] [0xb400007065583260] P2P_STATISTICS: totalBytesSent=1080208 totalBytesReceived=167136 writeCounts=1195 readCounts=2391 acceptCounts=5666 lastWriteEnterTime=3158 lastWriteCompleteTime=3158 lastWriteErrorTime=-1 lastReadEnterTime=3161 lastReadCompleteTime=-1 lastReadErrorTime=-1 totalBytesRead=167136 totalWrittenBytes=1080208 lastReadBytes=136 lastWrittenBytes=172
+11-01 17:08:59.987  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, seqNum: 5430, isSameBssidAndFreq: true, RSSI: -47, isThroughputSufficient: true, LinkSpeed: 72 Mbps, RxLinkSpeed: 72 Mbps
+11-01 17:08:59.987  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, Duration: 19885574, Rx Good: 12 ( PPS: 0 ), Tx Good: 7, Tx Bad: 0 ( 0 % ), Tx Retry: 0 ( 0 % ), NSS: 1, Bandwidth: 0
+11-01 17:09:00.004  2746  3186 D PowerManagerService: nativeAcquireSuspendBlocker name:PowerManagerService.WakeLocks duration ms: 2
+11-01 17:09:00.007  2746  2746 D PowerManagerService: nativeReleaseSuspendBlocker name:PowerManagerService.WakeLocks duration ms: 1
+11-01 17:09:00.010  3385  3385 D LockScreen_Plugin_DumpViewSize: dumpViewSize(1793533140010): 
+11-01 17:09:00.010  3385  3385 D LockScreen_Plugin_DumpViewSize: pluginRootParent(1, true) = android.widget.FrameLayout{83d2512 V.E...... ......ID 0,108-1080,1427 #7f0a059f app:id/lockscreen_clock_view_large} 
+11-01 17:09:00.010  3385  3385 D LockScreen_Plugin_DumpViewSize: clockFaceLayoutContainer(true, 1080x1319) = android.widget.FrameLayout{14074e3 V.E...... R.....ID 0,0-1080,1319 #7f0a00cb app:id/clock_face_layout_container} 
+11-01 17:09:00.010  3385  3385 D LockScreen_Plugin_DumpViewSize: root top-padding = 197
+11-01 17:09:00.010  3385  3385 D LockScreen_Plugin_DumpViewSize: textClock(true, 522x891) = com.motorola.personalize.plugin.StrokeTextClock{4642df0 V.ED..... ......ID 216,0-738,891 #7f0a009d app:id/cf_time} 
+11-01 17:09:00.010  3385  3385 D LockScreen_Plugin_DumpViewSize: dataTextView = android.widget.TextView{c46df69 V.ED..... ......ID 362,25-592,89 #7f0a009b app:id/cf_date}, 
+11-01 17:09:00.010  3385  3385 D LockScreen_Plugin_DumpViewSize: weatherInfo = android.widget.TextView{6754dee VFED..C.. ......ID 681,25-718,89 #7f0a03cc app:id/weather_text}, 
+11-01 17:09:00.010  3385  3385 D LockScreen_Plugin_DumpViewSize: zhLunar = null, 
+11-01 17:09:00.010  3385  3385 D LockScreen_Plugin_DumpViewSize: analogClock = null, null, null, null 
+11-01 17:09:00.010  3385  3385 D LockScreen_Plugin_DumpViewSize: widgetContainer = null, 
+11-01 17:09:00.010  3385  3385 D LockScreen_Plugin_DumpViewSize: aodExtraViewsContainer = android.widget.LinearLayout{1c4e28f V.E...... ........ 0,988-1080,1058 #7f0a005b app:id/aod_lock_screen_extra_views_container}
+11-01 17:09:00.289  2746  3933 D CompatChangeReporter: Compat change id reported: 261072174; UID 10472; state: ENABLED
+11-01 17:09:00.293  3805  3805 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.measurement.START xflg=0x4 pkg=com.google.android.gms }
+11-01 17:09:00.319  7237  8681 I GoLog   : LLog [11-01 17:09:00.318]  [470775497920] [0xb4000071456987f0] getstats rec bytes 610720 pkts 6908, send 844583 pkts 8739, sendbuffer ideal 131072 post 0 buffered 0, rtt 7862 rrtvar 8195
+11-01 17:09:00.319  7237  8681 I GoLog   : LLog [11-01 17:09:00.318]  [470775497920] [0xb40000706560c590] ClientConnectionCallback type 19
+11-01 17:09:00.319  7237  8681 I GoLog   : LLog [11-01 17:09:00.318]  [470775497920] [0xb40000706560c590] P2P_STATISTICS: totalBytesSent=415068 totalBytesReceived=347724 writeCounts=5610 readCounts=5610 acceptCounts=0 lastWriteEnterTime=161 lastWriteCompleteTime=160 lastWriteErrorTime=-1 lastReadEnterTime=156 lastReadCompleteTime=156 lastReadErrorTime=-1 totalBytesRead=347724 totalWrittenBytes=415068 lastReadBytes=120 lastWrittenBytes=144
+11-01 17:09:00.381  2746  3340 D ActivityManager: freezing 20736 com.android.vending:background, reason = moto_freezer, adj=915, adjType=cch-empty
+11-01 17:09:00.386  2746  3340 D ActivityManager: freezing 6659 com.android.vending, reason = moto_freezer, adj=915, adjType=cch-empty
+11-01 17:09:00.455  2746  3278 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-01 17:09:00.456  2746  3278 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-01 17:09:00.457  2746  3278 D InetDiagMessage: Destroyed live tcp sockets for uids={10236} in 3ms
+11-01 17:09:00.603  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:09:00.603  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:09:00.603  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:09:00.604  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:09:00.604  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:09:00.676  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.164 old: 0 new: 0
+11-01 17:09:00.952  7237 26431 I NFSServer: [ MultiSocketStream ] - Use stream ind:0
+11-01 17:09:00.952  7237  8212 I NFSServer: [ NFS3Prog ] - name : procedureFSSTAT
+11-01 17:09:01.683  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.164 old: 0 new: 0
+11-01 17:09:02.245  7237  8681 I GoLog   : LLog [11-01 17:09:02.244]  [471836583104] [0xb4000071456ad5b0] getstats rec bytes 9524 pkts 13, send 8230 pkts 14, sendbuffer ideal 131072 post 0 buffered 0, rtt 28160 rrtvar 18829
+11-01 17:09:02.245  7237  8681 I GoLog   : LLog [11-01 17:09:02.245]  [471836583104] [0xb400007065584c20] ClientConnectionCallback type 19
+11-01 17:09:02.245  7237  8681 I GoLog   : LLog [11-01 17:09:02.245]  [471836583104] [0xb400007065584c20] P2P_STATISTICS: totalBytesSent=76 totalBytesReceived=28 writeCounts=2 readCounts=2 acceptCounts=0 lastWriteEnterTime=5668635 lastWriteCompleteTime=5668635 lastWriteErrorTime=-1 lastReadEnterTime=5668623 lastReadCompleteTime=5668623 lastReadErrorTime=-1 totalBytesRead=28 totalWrittenBytes=76 lastReadBytes=24 lastWrittenBytes=72
+11-01 17:09:02.261  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4453099, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19663, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_CHARGE_RATE=Normal, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=2441, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=300, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4731787}
+11-01 17:09:02.267  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4453099, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19664, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=2441, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=300, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4731787}
+11-01 17:09:02.596  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:09:02.596  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:09:02.597  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:09:02.598  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:09:02.598  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:09:02.683  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.164 old: 0 new: 0
+11-01 17:09:02.772  7237  8681 I GoLog   : LLog [11-01 17:09:02.771]  [470563976384] [0xb4000071456a9e10] getstats rec bytes 281550 pkts 2496, send 1234671 pkts 1931, sendbuffer ideal 131072 post 0 buffered 0, rtt 6571 rrtvar 4612
+11-01 17:09:02.772  7237  8681 I GoLog   : LLog [11-01 17:09:02.772]  [470563976384] [0xb4000070655b2390] ServerConnectionCallback type 19
+11-01 17:09:02.772  7237  8681 I GoLog   : LLog [11-01 17:09:02.772]  [470563976384] [0xb400007065583260] P2P_STATISTICS: totalBytesSent=1080380 totalBytesReceived=167276 writeCounts=1196 readCounts=2393 acceptCounts=5669 lastWriteEnterTime=1818 lastWriteCompleteTime=1817 lastWriteErrorTime=-1 lastReadEnterTime=1820 lastReadCompleteTime=-1 lastReadErrorTime=-1 totalBytesRead=167276 totalWrittenBytes=1080380 lastReadBytes=136 lastWrittenBytes=172
+11-01 17:09:03.014  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, seqNum: 5431, isSameBssidAndFreq: true, RSSI: -46, isThroughputSufficient: true, LinkSpeed: 72 Mbps, RxLinkSpeed: 72 Mbps
+11-01 17:09:03.014  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, Duration: 19888601, Rx Good: 108 ( PPS: 0 ), Tx Good: 202, Tx Bad: 0 ( 0 % ), Tx Retry: 639 ( 75 % ), NSS: 1, Bandwidth: 0
+11-01 17:09:03.034  2746  3278 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-01 17:09:03.036  2746  3278 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-01 17:09:03.037  2746  3278 D InetDiagMessage: Destroyed live tcp sockets for uids={10266} in 6ms
+11-01 17:09:03.039  2746  3278 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-01 17:09:03.041  2746  3278 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-01 17:09:03.041  2746  3278 D InetDiagMessage: Destroyed live tcp sockets for uids={20266} in 5ms
+11-01 17:09:03.321  7237  8681 I GoLog   : LLog [11-01 17:09:03.320]  [470775497920] [0xb4000071456987f0] getstats rec bytes 610939 pkts 6911, send 844854 pkts 8742, sendbuffer ideal 131072 post 0 buffered 0, rtt 12695 rrtvar 13475
+11-01 17:09:03.321  7237  8681 I GoLog   : LLog [11-01 17:09:03.320]  [470775497920] [0xb40000706560c590] ClientConnectionCallback type 19
+11-01 17:09:03.321  7237  8681 I GoLog   : LLog [11-01 17:09:03.320]  [470775497920] [0xb40000706560c590] P2P_STATISTICS: totalBytesSent=415216 totalBytesReceived=347848 writeCounts=5612 readCounts=5612 acceptCounts=0 lastWriteEnterTime=1155 lastWriteCompleteTime=1155 lastWriteErrorTime=-1 lastReadEnterTime=1121 lastReadCompleteTime=1121 lastReadErrorTime=-1 totalBytesRead=347848 totalWrittenBytes=415216 lastReadBytes=120 lastWrittenBytes=144
+11-01 17:09:03.685  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.164 old: 0 new: 0
+11-01 17:09:04.311 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:09:04.314 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:09:04.406 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:09:04.603  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:09:04.603  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:09:04.603  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:09:04.604  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:09:04.604  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:09:04.690  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.164 old: 0 new: 0
+11-01 17:09:04.911 14558 14558 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+11-01 17:09:05.217  3805  3805 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.presencemanager.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-01 17:09:05.219  3805  3805 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.presencemanager.service.INTERNAL_IDENTITY dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-01 17:09:05.246  7237  8681 I GoLog   : LLog [11-01 17:09:05.245]  [471836583104] [0xb4000071456ad5b0] getstats rec bytes 9524 pkts 13, send 8230 pkts 14, sendbuffer ideal 131072 post 0 buffered 0, rtt 28160 rrtvar 18829
+11-01 17:09:05.246  7237  8681 I GoLog   : LLog [11-01 17:09:05.245]  [471836583104] [0xb400007065584c20] ClientConnectionCallback type 19
+11-01 17:09:05.246  7237  8681 I GoLog   : LLog [11-01 17:09:05.245]  [471836583104] [0xb400007065584c20] P2P_STATISTICS: totalBytesSent=76 totalBytesReceived=28 writeCounts=2 readCounts=2 acceptCounts=0 lastWriteEnterTime=5671635 lastWriteCompleteTime=5671635 lastWriteErrorTime=-1 lastReadEnterTime=5671623 lastReadCompleteTime=5671623 lastReadErrorTime=-1 totalBytesRead=28 totalWrittenBytes=76 lastReadBytes=24 lastWrittenBytes=72
+11-01 17:09:05.316  3805  3805 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.facs.internal.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+11-01 17:09:05.374  7237 26431 I NFSServer: [ MultiSocketStream ] - Use stream ind:1
+11-01 17:09:05.374  7237  8213 I NFSServer: [ NFS3Prog ] - name : procedureFSSTAT
+11-01 17:09:05.695  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.108 old: 0 new: 0
+11-01 17:09:05.773  7237  8681 I GoLog   : LLog [11-01 17:09:05.772]  [470563976384] [0xb4000071456a9e10] getstats rec bytes 281765 pkts 2498, send 1234878 pkts 1932, sendbuffer ideal 131072 post 0 buffered 0, rtt 6209 rrtvar 4183
+11-01 17:09:05.774  7237  8681 I GoLog   : LLog [11-01 17:09:05.773]  [470563976384] [0xb4000070655b2390] ServerConnectionCallback type 19
+11-01 17:09:05.774  7237  8681 I GoLog   : LLog [11-01 17:09:05.773]  [470563976384] [0xb400007065583260] P2P_STATISTICS: totalBytesSent=1080552 totalBytesReceived=167416 writeCounts=1197 readCounts=2395 acceptCounts=5672 lastWriteEnterTime=397 lastWriteCompleteTime=397 lastWriteErrorTime=-1 lastReadEnterTime=398 lastReadCompleteTime=-1 lastReadErrorTime=-1 totalBytesRead=167416 totalWrittenBytes=1080552 lastReadBytes=136 lastWrittenBytes=172
+11-01 17:09:06.042  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, seqNum: 5432, isSameBssidAndFreq: true, RSSI: -46, isThroughputSufficient: true, LinkSpeed: 72 Mbps, RxLinkSpeed: 72 Mbps
+11-01 17:09:06.043  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, Duration: 19891630, Rx Good: 9 ( PPS: 0 ), Tx Good: 3, Tx Bad: 0 ( 0 % ), Tx Retry: 0 ( 0 % ), NSS: 1, Bandwidth: 0
+11-01 17:09:06.322  7237  8681 I GoLog   : LLog [11-01 17:09:06.321]  [470775497920] [0xb4000071456987f0] getstats rec bytes 611349 pkts 6916, send 845399 pkts 8748, sendbuffer ideal 131072 post 0 buffered 0, rtt 9627 rrtvar 10294
+11-01 17:09:06.322  7237  8681 I GoLog   : LLog [11-01 17:09:06.321]  [470775497920] [0xb40000706560c590] ClientConnectionCallback type 19
+11-01 17:09:06.322  7237  8681 I GoLog   : LLog [11-01 17:09:06.321]  [470775497920] [0xb40000706560c590] P2P_STATISTICS: totalBytesSent=415512 totalBytesReceived=348096 writeCounts=5616 readCounts=5616 acceptCounts=0 lastWriteEnterTime=111 lastWriteCompleteTime=111 lastWriteErrorTime=-1 lastReadEnterTime=107 lastReadCompleteTime=107 lastReadErrorTime=-1 totalBytesRead=348096 totalWrittenBytes=415512 lastReadBytes=120 lastWrittenBytes=144
+11-01 17:09:06.605  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:09:06.605  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:09:06.605  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:09:06.606  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:09:06.606  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:09:06.700  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.108 old: 0 new: 0
+11-01 17:09:07.384  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4453099, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19666, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_CHARGE_RATE=Normal, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=2441, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=300, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4731787}
+11-01 17:09:07.387  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4453099, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19667, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=2441, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=300, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4731787}
+11-01 17:09:07.706  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.136 old: 0 new: 0
+11-01 17:09:07.905 14558 14558 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200''

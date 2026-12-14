@@ -1,0 +1,50 @@
+.class public final synthetic Lax/q1/T;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# direct methods
+.method public static a(Lax/q1/U;J)V
+    .locals 0
+
+    .line 1
+    return-void
+.end method
+
+.method public static b(Lax/q1/U;Lax/P0/k;IZ)I
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    invoke-interface {p0, p1, p2, p3, v0}, Lax/q1/U;->c(Lax/P0/k;IZI)I
+
+    .line 3
+    .line 4
+    .line 5
+    move-result p0
+
+    .line 6
+    return p0
+.end method
+
+.method public static c(Lax/q1/U;Lax/S0/G;I)V
+    .locals 1
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    invoke-interface {p0, p1, p2, v0}, Lax/q1/U;->b(Lax/S0/G;II)V
+
+    .line 3
+    .line 4
+    .line 5
+    return-void
+.end method

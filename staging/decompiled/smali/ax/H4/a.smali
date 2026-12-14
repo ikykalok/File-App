@@ -1,0 +1,25 @@
+.class public Lax/H4/a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# instance fields
+.field private final a:Lax/D4/d;
+
+
+# direct methods
+.method public constructor <init>(Lax/D4/d;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Lax/H4/a;->a:Lax/D4/d;
+
+    .line 5
+    .line 6
+    return-void
+.end method

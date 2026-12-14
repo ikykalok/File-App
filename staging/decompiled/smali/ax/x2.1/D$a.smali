@@ -1,0 +1,43 @@
+.class Lax/x2/D$a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lax/x2/D;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x8
+    name = "a"
+.end annotation
+
+
+# direct methods
+.method static a(Landroid/view/View;)F
+    .locals 0
+
+    .line 1
+    invoke-static {p0}, Lax/x2/C;->a(Landroid/view/View;)F
+
+    .line 2
+    .line 3
+    .line 4
+    move-result p0
+
+    .line 5
+    return p0
+.end method
+
+.method static b(Landroid/view/View;F)V
+    .locals 0
+
+    .line 1
+    invoke-static {p0, p1}, Lax/x2/B;->a(Landroid/view/View;F)V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method

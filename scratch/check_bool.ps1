@@ -1,0 +1,1 @@
+Select-String -Path staging\decompiled\res\values\bools.xml -Pattern 'is_light_theme'

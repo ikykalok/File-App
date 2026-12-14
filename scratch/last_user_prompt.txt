@@ -1,0 +1,303 @@
+<USER_REQUEST>
+Complete My File App Analysis – Website, Privacy Policy, Terms & Conditions & Google OAuth Publishing Documentation
+
+Act as a senior Android application analyst, software architect, privacy documentation specialist, and Google OAuth compliance documentation expert.
+
+I am preparing to publish my Android application My File for public use through Google OAuth verification.
+
+The application is currently working in Google OAuth Testing Mode. Authentication and Google Drive functionality are working.
+
+I will independently build the official website. Your job is to deeply analyze the COMPLETE existing My File Android project and provide every piece of accurate information and website content I need to build that website and prepare for Google's OAuth production verification.
+
+1. First: Analyze the Entire Application
+
+Inspect the actual source code, resources, dependencies, AndroidManifest.xml, Gradle files, permissions, authentication implementation, storage implementation, network requests, and all available features.
+
+Do not assume features exist merely because they are mentioned in documentation.
+
+Identify:
+
+- Actual application name and package ID.
+- Current version name and version code.
+- Application purpose and intended audience.
+- Complete list of implemented features.
+- File management capabilities.
+- Image viewer and image editor functionality.
+- PDF viewer and PDF processing functionality.
+- Audio and video functionality.
+- Folder and app icon customization.
+- Google Drive integration.
+- Account login and account switching.
+- Google Drive upload, download, browsing, copying, renaming and deletion capabilities.
+- Any other cloud integrations actually present.
+- Storage permissions and their purposes.
+- All third-party SDKs and libraries.
+- Any analytics, advertising, crash reporting or tracking SDKs.
+- All network requests and external services.
+- Any information collected, stored, transmitted or shared.
+- Whether information stays locally on the device or is transmitted to external servers.
+- Whether the application operates its own backend.
+- Whether Google Drive data is accessed, stored, cached or transmitted by the application.
+- Data retention and deletion behavior.
+- Account disconnection and sign-out behavior.
+
+Create a feature inventory based on actual code evidence.
+
+2. Create Complete Privacy Policy
+
+Prepare a professional, comprehensive Privacy Policy specifically for My File.
+
+It must cover:
+
+1. Introduction and application description.
+2. Information collected by the application.
+3. Information that is not collected.
+4. Device storage and file access.
+5. Google Account authentication.
+6. Google Drive API access.
+7. Google user data access and permitted usage.
+8. Google Drive file upload and download operations.
+9. File copying between Google Drive accounts.
+10. Local file processing.
+11. Third-party libraries and services.
+12. Data sharing and disclosure.
+13. Data storage and security.
+14. Data retention.
+15. Data deletion procedures.
+16. Account disconnection.
+17. Children's privacy and applicable age restrictions.
+18. International data processing, if applicable.
+19. Policy updates.
+20. Contact information.
+
+IMPORTANT:
+
+- Follow Google's Limited Use requirements for Google user data.
+- Explain exactly why Google Drive permissions are needed.
+- Do not claim that data is never collected unless source-code analysis confirms it.
+- Do not claim that files are never transmitted to servers unless verified.
+- Do not invent security certifications or encryption guarantees.
+- Clearly distinguish local processing from server-side processing.
+- Do not promise that deleting the app automatically deletes files stored in Google Drive.
+
+3. Create Terms & Conditions
+
+Prepare complete Terms & Conditions for My File, including:
+
+- Acceptance of terms.
+- Application usage and permitted activities.
+- User responsibility for files and content.
+- Local storage and file management.
+- Google Drive integration and third-party account requirements.
+- Permissions and account authorization.
+- Upload, download, copying and deletion responsibilities.
+- Third-party services and their separate terms.
+- Intellectual property and application ownership.
+- Application availability and updates.
+- Disclaimer of warranties.
+- Limitation of liability, subject to applicable law.
+- Suspension or termination.
+- Changes to terms.
+- Governing law and jurisdiction (mark as requiring owner confirmation).
+- Contact information.
+
+Do not invent the developer's legal identity or claim legal compliance that has not been established.
+
+4. Prepare Official Website Content
+
+Give me all content required to build an official My File website.
+
+Prepare these pages:
+
+A. Home Page
+
+- Application introduction.
+- Main purpose.
+- Feature overview.
+- Important benefits.
+- Supported functionality.
+- Screenshots or image placement recommendations.
+- Download section.
+- Privacy Policy link.
+- Terms & Conditions link.
+- Contact link.
+
+B. About Us / About My File
+
+- Application overview.
+- Development purpose.
+- Intended users.
+- Application capabilities.
+- Developer/owner information fields requiring my confirmation.
+
+C. Privacy Policy
+
+Provide complete ready-to-publish content.
+
+D. Terms & Conditions
+
+Provide complete ready-to-publish content.
+
+E. Contact Us
+
+Provide a professional contact page and identify which real contact details I must supply.
+
+F. Google Drive Integration
+
+Explain:
+
+- Why My File requests Google Drive access.
+- What users can do with connected Drive accounts.
+- How account authorization works.
+- How users can disconnect their accounts.
+- How Google Drive data is handled.
+
+G. FAQ
+
+Create frequently asked questions about:
+
+- File management.
+- Storage permissions.
+- Google Drive login.
+- Account switching.
+- Uploading and downloading.
+- Cross-account transfers.
+- Privacy and security.
+- Data deletion.
+- Troubleshooting.
+
+5. Google OAuth Verification Requirements
+
+Prepare a separate section explaining exactly what information I need to enter into Google Cloud Console.
+
+Include:
+
+- Application name.
+- Application description.
+- Developer/owner name (mark for confirmation).
+- Official website URL (placeholder).
+- Application homepage URL.
+- Privacy Policy URL.
+- Terms & Conditions URL.
+- Developer contact email.
+- User support email.
+- Google Drive API scopes used by the actual application.
+- Justification for every requested OAuth scope.
+- Explanation of how each scope is used.
+- Explanation of why narrower scopes are insufficient, if full Drive access is required.
+- OAuth verification preparation checklist.
+- Screenshots Google may require.
+- App demonstration video requirements, if applicable.
+- Domain ownership verification requirements.
+- Authorized domain requirements.
+- Any additional security assessment requirements that apply to the actual scopes.
+
+Clearly distinguish mandatory requirements from conditional requirements.
+
+6. Google Drive Limited Use Compliance
+
+Analyze the actual Google Drive authentication and data-handling implementation.
+
+Create a separate compliance report explaining:
+
+- What Google user data the app accesses.
+- Why each category of data is required.
+- Whether data is accessed only following user interaction.
+- Whether data is stored locally.
+- Whether data is transmitted to any backend or third party.
+- Whether any data is used for advertising, analytics or unrelated purposes.
+- Whether the app complies with Google's Limited Use requirements.
+- Any implementation changes required before verification.
+
+Never mark compliance as confirmed without sufficient code evidence.
+
+7. Application Ownership & Publisher Information
+
+Create an information sheet containing:
+
+- App name.
+- Package ID.
+- Developer name.
+- Legal owner name.
+- Business/organization name, if applicable.
+- Developer contact email.
+- Support email.
+- Official website.
+- Privacy Policy URL.
+- Terms & Conditions URL.
+- Country of operation.
+- Copyright notice.
+- Trademark information, if applicable.
+
+Use existing verified project information wherever possible.
+
+For missing legal or personal details, insert clearly marked placeholders such as [OWNER NAME REQUIRED] instead of making anything up.
+
+Do not expose private signing keys, keystore passwords, API secrets, OAuth client secrets, access tokens, refresh tokens or other credentials in the report.
+
+8. Website URL Structure
+
+Recommend a clean website structure, for example:
+
+- https://YOUR-DOMAIN.com/
+- https://YOUR-DOMAIN.com/about
+- https://YOUR-DOMAIN.com/privacy-policy
+- https://YOUR-DOMAIN.com/terms
+- https://YOUR-DOMAIN.com/contact
+- https://YOUR-DOMAIN.com/google-drive
+
+These are suggested paths only. Do not claim they are active URLs.
+
+Explain which URLs should be entered into the Google Cloud Console and where.
+
+9. Deliverable Files
+
+Create the following files inside a new folder:
+
+docs/website-publishing/
+
+1. README.md – Complete overview and instructions.
+2. APP-ANALYSIS.md – Actual application feature and architecture analysis.
+3. PRIVACY-POLICY.md – Complete Privacy Policy.
+4. TERMS-AND-CONDITIONS.md – Complete Terms & Conditions.
+5. WEBSITE-HOME-PAGE.md – Ready-to-use homepage content.
+6. ABOUT-MY-FILE.md – About page content.
+7. CONTACT-PAGE.md – Contact page content with missing details marked.
+8. GOOGLE-DRIVE-PAGE.md – Google Drive integration explanation.
+9. FAQ.md – Frequently asked questions.
+10. GOOGLE-OAUTH-VERIFICATION.md – Google Console publishing and verification checklist.
+11. DATA-SAFETY-REPORT.md – Actual data collection, processing, sharing and retention analysis.
+12. OWNER-INFORMATION.md – Ownership and publisher information sheet.
+13. WEBSITE-URL-STRUCTURE.md – Recommended website pages and URL mapping.
+
+All content must be detailed, professional, consistent and ready for me to review and use when building my website.
+
+10. Quality and Accuracy Rules
+
+- Analyze the real source code before writing.
+- Never invent features, company information, addresses, legal identities or contact details.
+- Do not blindly copy old documentation.
+- Identify conflicts between source code and existing documentation.
+- Clearly label facts, recommendations and owner-confirmation requirements.
+- Do not falsely claim Google OAuth verification has been completed.
+- Do not modify the application source code.
+- Do not change package ID, app version, signing configuration or existing functionality.
+- Do not build a new APK for this task.
+
+Final Report
+
+After completing all files, provide:
+
+1. A concise summary of the actual My File application.
+2. A list of all generated documentation files.
+3. A list of information I must personally provide.
+4. Any legal or privacy questions requiring my confirmation.
+5. Any technical changes needed before Google OAuth verification.
+6. Exact recommended website URLs and their corresponding Google Console fields.
+7. A final checklist showing what is ready and what is still pending.
+
+The goal is to give me a complete, evidence-based documentation package so I can independently build the official My File website and submit the application for Google OAuth production verification.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-19T14:32:45+05:30.
+</ADDITIONAL_METADATA>

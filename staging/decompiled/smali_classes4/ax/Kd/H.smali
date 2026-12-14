@@ -1,0 +1,245 @@
+.class public abstract Lax/Kd/H;
+.super Lax/Kd/A;
+
+# interfaces
+.implements Lax/Kd/G;
+
+
+# static fields
+.field static final X:Lax/Kd/O;
+
+
+# instance fields
+.field final q:[B
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 3
+
+    .line 1
+    new-instance v0, Lax/Kd/H$a;
+
+    .line 2
+    .line 3
+    const-class v1, Lax/Kd/H;
+
+    .line 4
+    .line 5
+    const/16 v2, 0x14
+
+    .line 6
+    .line 7
+    invoke-direct {v0, v1, v2}, Lax/Kd/H$a;-><init>(Ljava/lang/Class;I)V
+
+    .line 8
+    .line 9
+    .line 10
+    sput-object v0, Lax/Kd/H;->X:Lax/Kd/O;
+
+    .line 11
+    .line 12
+    return-void
+.end method
+
+.method constructor <init>([BZ)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Lax/Kd/A;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    if-eqz p2, :cond_0
+
+    .line 5
+    .line 6
+    invoke-static {p1}, Lax/Be/a;->d([B)[B
+
+    .line 7
+    .line 8
+    .line 9
+    move-result-object p1
+
+    .line 10
+    :cond_0
+    iput-object p1, p0, Lax/Kd/H;->q:[B
+
+    .line 11
+    .line 12
+    return-void
+.end method
+
+.method static D([B)Lax/Kd/H;
+    .locals 2
+
+    .line 1
+    new-instance v0, Lax/Kd/z0;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    invoke-direct {v0, p0, v1}, Lax/Kd/z0;-><init>([BZ)V
+
+    .line 5
+    .line 6
+    .line 7
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final g()Ljava/lang/String;
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Lax/Kd/H;->q:[B
+
+    .line 2
+    .line 3
+    invoke-static {v0}, Lax/Be/j;->b([B)Ljava/lang/String;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object v0
+
+    .line 7
+    return-object v0
+.end method
+
+.method public final hashCode()I
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Lax/Kd/H;->q:[B
+
+    .line 2
+    .line 3
+    invoke-static {v0}, Lax/Be/a;->l([B)I
+
+    .line 4
+    .line 5
+    .line 6
+    move-result v0
+
+    .line 7
+    return v0
+.end method
+
+.method final q(Lax/Kd/A;)Z
+    .locals 1
+
+    .line 1
+    instance-of v0, p1, Lax/Kd/H;
+
+    .line 2
+    .line 3
+    if-nez v0, :cond_0
+
+    .line 4
+    .line 5
+    const/4 p1, 0x0
+
+    .line 6
+    return p1
+
+    .line 7
+    :cond_0
+    check-cast p1, Lax/Kd/H;
+
+    .line 8
+    .line 9
+    iget-object v0, p0, Lax/Kd/H;->q:[B
+
+    .line 10
+    .line 11
+    iget-object p1, p1, Lax/Kd/H;->q:[B
+
+    .line 12
+    .line 13
+    invoke-static {v0, p1}, Lax/Be/a;->b([B[B)Z
+
+    .line 14
+    .line 15
+    .line 16
+    move-result p1
+
+    .line 17
+    return p1
+.end method
+
+.method final s(Lax/Kd/y;Z)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .line 1
+    const/16 v0, 0x14
+
+    .line 2
+    .line 3
+    iget-object v1, p0, Lax/Kd/H;->q:[B
+
+    .line 4
+    .line 5
+    invoke-virtual {p1, p2, v0, v1}, Lax/Kd/y;->o(ZI[B)V
+
+    .line 6
+    .line 7
+    .line 8
+    return-void
+.end method
+
+.method final t()Z
+    .locals 1
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    return v0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .locals 1
+
+    .line 1
+    invoke-virtual {p0}, Lax/Kd/H;->g()Ljava/lang/String;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object v0
+
+    .line 5
+    return-object v0
+.end method
+
+.method final v(Z)I
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Lax/Kd/H;->q:[B
+
+    .line 2
+    .line 3
+    array-length v0, v0
+
+    .line 4
+    invoke-static {p1, v0}, Lax/Kd/y;->g(ZI)I
+
+    .line 5
+    .line 6
+    .line 7
+    move-result p1
+
+    .line 8
+    return p1
+.end method

@@ -1,0 +1,156 @@
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+--------- beginning of main
+11-01 17:06:47.682 13018 13018 V GraphicsEnvironment: com.openai.chatgpt is not listed in per-application setting
+11-01 17:06:47.682 13018 13018 V GraphicsEnvironment: ANGLE allowlist from config: 
+11-01 17:06:47.682 13018 13018 V GraphicsEnvironment: com.openai.chatgpt is not listed in ANGLE allowlist or settings, returning default
+11-01 17:06:47.683 13018 13018 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-01 17:06:47.697 13018 13018 W DdRumContentProvider: processImportance:400
+11-01 17:06:47.714  7237 21922 I GoLog   : LLog [11-01 17:06:47.714]  [470563976384] [0xb4000071456a9e10] getstats rec bytes 274848 pkts 2433, send 1226750 pkts 1898, sendbuffer ideal 131072 post 0 buffered 0, rtt 5557 rrtvar 2740
+11-01 17:06:47.715  7237 21922 I GoLog   : LLog [11-01 17:06:47.714]  [470563976384] [0xb4000070655b2390] ServerConnectionCallback type 19
+11-01 17:06:47.715  7237 21922 I GoLog   : LLog [11-01 17:06:47.714]  [470563976384] [0xb400007065583260] P2P_STATISTICS: totalBytesSent=1075048 totalBytesReceived=162936 writeCounts=1165 readCounts=2331 acceptCounts=5534 lastWriteEnterTime=3019 lastWriteCompleteTime=3018 lastWriteErrorTime=-1 lastReadEnterTime=3022 lastReadCompleteTime=-1 lastReadErrorTime=-1 totalBytesRead=162936 totalWrittenBytes=1075048 lastReadBytes=136 lastWrittenBytes=172
+11-01 17:06:47.732 13018 13018 I Typeface: updateThemeFont new=Rookery-Regular;old=sans-serif;new=Rookery-Stacked;old=
+--------- beginning of system
+11-01 17:06:47.733  2746  4194 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10402. pid: 13018
+11-01 17:06:47.748  2746  3932 D FileUtils: Rounded bytes from 7774253056 to 8000000000
+11-01 17:06:47.878 13018 13049 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+11-01 17:06:47.901 13018 13053 W statsig::Http: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+11-01 17:06:47.931  2746  4194 D ConnectivityService: Returning BLOCKED NetworkInfo to uid=10402
+11-01 17:06:47.930 13018 13018 W SentryDeviceInf: type=1400 audit(0.0:10128): avc:  denied  { read } for  name="version" dev="proc" ino=4026532013 scontext=u:r:untrusted_app:s0:c146,c257,c512,c768 tcontext=u:object_r:proc_version:s0 tclass=file permissive=0 app=com.openai.chatgpt
+11-01 17:06:47.939  2746  4194 D FileUtils: Rounded bytes from 7774253056 to 8000000000
+11-01 17:06:47.962 13018 13073 D nativeloader: Load /system/lib64/liblog.so using class loader ns clns-9 (caller=/data/app/~~BGqjLmmbbLwRsXbxzcnEWg==/com.openai.chatgpt-bkIzHtPS-CoRrOcESf0SCA==/base.apk!classes7.dex): ok
+11-01 17:06:47.965 13018 13073 D nativeloader: Load /data/app/~~BGqjLmmbbLwRsXbxzcnEWg==/com.openai.chatgpt-bkIzHtPS-CoRrOcESf0SCA==/split_config.arm64_v8a.apk!/lib/arm64-v8a/libsentry.so using class loader ns clns-9 (caller=/data/app/~~BGqjLmmbbLwRsXbxzcnEWg==/com.openai.chatgpt-bkIzHtPS-CoRrOcESf0SCA==/base.apk!classes7.dex): ok
+11-01 17:06:47.967 13018 13073 D nativeloader: Load /data/app/~~BGqjLmmbbLwRsXbxzcnEWg==/com.openai.chatgpt-bkIzHtPS-CoRrOcESf0SCA==/split_config.arm64_v8a.apk!/lib/arm64-v8a/libsentry-android.so using class loader ns clns-9 (caller=/data/app/~~BGqjLmmbbLwRsXbxzcnEWg==/com.openai.chatgpt-bkIzHtPS-CoRrOcESf0SCA==/base.apk!classes7.dex): ok
+11-01 17:06:47.992 13018 13039 W System.err: SLF4J(W): No SLF4J providers were found.
+11-01 17:06:47.992 13018 13039 W System.err: SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+11-01 17:06:47.992 13018 13039 W System.err: SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+11-01 17:06:48.021 13018 13053 W statsig::Http: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+11-01 17:06:48.053  2746  3327 D BackgroundInstallControlService: Package event received: 0
+11-01 17:06:48.058  3805  3805 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.auth.blockstore.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+11-01 17:06:48.058  3805  3805 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.auth.blockstore.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+11-01 17:06:48.075  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.998 old: 0 new: 0
+11-01 17:06:48.086  3805  7964 I Backup  : [GmsBackupAccountManager] Backup account not found in gmscore.
+11-01 17:06:48.100  3805 13096 W ChimeraUtils: Module com.google.android.gms.backup_base missing resource null(0)
+11-01 17:06:48.115  3805 12432 I Backup  : [GmsBackupAccountManager] Backup account not found in gmscore.
+11-01 17:06:48.121  3805 13096 W ChimeraUtils: Module com.google.android.gms.backup_base missing resource null(0)
+11-01 17:06:48.122  3805 12432 I Blockstore: [EncryptedCloudSyncManager] no backup account found. [CONTEXT service_id=258 ]
+11-01 17:06:48.136 13018 13053 W statsig::Http: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+11-01 17:06:48.181 13018 13087 W .openai.chatgpt: Method void usk.a(nrl, java.lang.String) failed lock verification and will run slower.
+11-01 17:06:48.181 13018 13087 W .openai.chatgpt: Common causes for lock verification issues are non-optimized dex code
+11-01 17:06:48.181 13018 13087 W .openai.chatgpt: and incorrect proguard optimizations.
+11-01 17:06:48.187 13018 13087 W .openai.chatgpt: Method java.lang.Object tnm.v(java.lang.String, atk, vwp) failed lock verification and will run slower.
+11-01 17:06:48.241 13018 13053 W statsig::Http: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+11-01 17:06:48.242  2746  2900 W NotificationHistory: Attempted to remove conversation for locked/gone/disabled user 0
+11-01 17:06:48.256  7237 21922 I GoLog   : LLog [11-01 17:06:48.256]  [470775497920] [0xb4000071456987f0] getstats rec bytes 597593 pkts 6758, send 825315 pkts 8535, sendbuffer ideal 131072 post 0 buffered 0, rtt 9127 rrtvar 10199
+11-01 17:06:48.256  7237 21922 I GoLog   : LLog [11-01 17:06:48.256]  [470775497920] [0xb40000706560c590] ClientConnectionCallback type 19
+11-01 17:06:48.256  7237 21922 I GoLog   : LLog [11-01 17:06:48.256]  [470775497920] [0xb40000706560c590] P2P_STATISTICS: totalBytesSent=405300 totalBytesReceived=339540 writeCounts=5478 readCounts=5478 acceptCounts=0 lastWriteEnterTime=900 lastWriteCompleteTime=899 lastWriteErrorTime=-1 lastReadEnterTime=896 lastReadCompleteTime=896 lastReadErrorTime=-1 totalBytesRead=339540 totalWrittenBytes=405300 lastReadBytes=120 lastWrittenBytes=144
+11-01 17:06:48.263  2746  7595 D FileUtils: Rounded bytes from 7774253056 to 8000000000
+11-01 17:06:48.278  2746  3340 D ActivityManager: unfreezing ProcessRecord{e346985 20736:com.android.vending:background/u0a236}, reason = moto_freezer, adj = 915, adjType = cch-empty, adjSource = null
+11-01 17:06:48.280  2746  3340 D ActivityManager: sync unfroze 20736 com.android.vending:background for 1
+11-01 17:06:48.280  2746  3340 D ActivityManager: unfreezing ProcessRecord{23b46d6 6659:com.android.vending/u0a236}, reason = moto_freezer, adj = 915, adjType = cch-empty, adjSource = null
+11-01 17:06:48.281  2746  3327 D BackgroundInstallControlService: Package event received: 0
+11-01 17:06:48.283  2746  3340 D ActivityManager: sync unfroze 6659 com.android.vending for 1
+11-01 17:06:48.285 20736 20736 I Finsky:background: [2] Memory trim requested to level 40
+11-01 17:06:48.290  6659  6659 I Finsky  : [2] Memory trim requested to level 40
+11-01 17:06:48.291  6659  6659 I Finsky  : [2] Flushing in-memory image cache
+11-01 17:06:48.304  6659  6686 I Finsky  : [60] com.openai.chatgpt: Account determined from installer data - [LdR6AoTKcu3PD4_IZXKOxQ7wiIjNxn6pkhgVynskx0I]
+11-01 17:06:48.304  6659  6686 I Finsky  : [60] Billing preferred account via installer for com.openai.chatgpt: [LdR6AoTKcu3PD4_IZXKOxQ7wiIjNxn6pkhgVynskx0I]
+11-01 17:06:48.320  6659  6687 I Finsky  : [61] com.openai.chatgpt: Account determined from installer data - [LdR6AoTKcu3PD4_IZXKOxQ7wiIjNxn6pkhgVynskx0I]
+11-01 17:06:48.320  6659  6687 I Finsky  : [61] Billing preferred account via installer for com.openai.chatgpt: [LdR6AoTKcu3PD4_IZXKOxQ7wiIjNxn6pkhgVynskx0I]
+11-01 17:06:48.342  6659 24442 I Finsky  : [321] User is not an active Play Pass subscriber
+11-01 17:06:48.353  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:06:48.353  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:06:48.354  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:06:48.354  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:06:48.354  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:06:48.440 18646 18646 D LooperExecutor: launcher-loader execute: com.android.launcher3.LauncherModel$$ExternalSyntheticLambda8@845dffa
+11-01 17:06:48.441 18646 18705 D LooperExecutor: main execute: com.android.launcher3.model.ModelTaskController$scheduleCallbackTask$1@55ab9ab
+11-01 17:06:48.529 13018 13053 W statsig::Http: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+11-01 17:06:48.542 13018 13018 E statsig::StatsigClient: initializeAsync failure reason: NetworkError
+11-01 17:06:48.542 13018 13018 E statsig::StatsigClient: initializeAsync failure exception: java.net.UnknownHostException: Unable to resolve host "ab.chatgpt.com": No address associated with hostname
+11-01 17:06:48.565 13018 13053 W statsig::Http: null
+11-01 17:06:48.584 13018 13053 W statsig::Http: null
+11-01 17:06:48.608 13018 13053 W statsig::Http: null
+11-01 17:06:48.747 13018 13053 W statsig::Http: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+11-01 17:06:48.751 13018 13018 E statsig::StatsigClient: initializeAsync failure reason: NetworkError
+11-01 17:06:48.751 13018 13018 E statsig::StatsigClient: initializeAsync failure exception: java.net.UnknownHostException: Unable to resolve host "ab.chatgpt.com": No address associated with hostname
+11-01 17:06:49.078  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.964 old: 0 new: 0
+11-01 17:06:49.142  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4452321, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19594, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_CHARGE_RATE=Normal, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=1525, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=308, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4729885}
+11-01 17:06:49.146  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4452321, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19595, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=1525, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=308, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4729885}
+11-01 17:06:49.315  7237 26431 I NFSServer: [ MultiSocketStream ] - Use stream ind:0
+11-01 17:06:49.315  7237  8210 I NFSServer: [ NFS3Prog ] - name : procedureFSSTAT
+11-01 17:06:50.082  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.964 old: 0 new: 0
+11-01 17:06:50.084  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, seqNum: 5387, isSameBssidAndFreq: true, RSSI: -46, isThroughputSufficient: true, LinkSpeed: 72 Mbps, RxLinkSpeed: 72 Mbps
+11-01 17:06:50.085  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, Duration: 19755672, Rx Good: 35 ( PPS: 0 ), Tx Good: 32, Tx Bad: 0 ( 0 % ), Tx Retry: 1 ( 3 % ), NSS: 1, Bandwidth: 0
+11-01 17:06:50.209  7237 21922 I GoLog   : LLog [11-01 17:06:50.208]  [471836583104] [0xb4000071456ad5b0] getstats rec bytes 9524 pkts 13, send 8230 pkts 14, sendbuffer ideal 131072 post 0 buffered 0, rtt 28160 rrtvar 18829
+11-01 17:06:50.209  7237 21922 I GoLog   : LLog [11-01 17:06:50.208]  [471836583104] [0xb400007065584c20] ClientConnectionCallback type 19
+11-01 17:06:50.209  7237 21922 I GoLog   : LLog [11-01 17:06:50.208]  [471836583104] [0xb400007065584c20] P2P_STATISTICS: totalBytesSent=76 totalBytesReceived=28 writeCounts=2 readCounts=2 acceptCounts=0 lastWriteEnterTime=5536598 lastWriteCompleteTime=5536598 lastWriteErrorTime=-1 lastReadEnterTime=5536586 lastReadCompleteTime=5536586 lastReadErrorTime=-1 totalBytesRead=28 totalWrittenBytes=76 lastReadBytes=24 lastWrittenBytes=72
+11-01 17:06:50.366  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:06:50.366  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:06:50.366  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:06:50.367  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:06:50.367  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:06:50.619 13018 13053 W statsig::Http: null
+11-01 17:06:50.660 13018 13053 W statsig::Http: null
+11-01 17:06:50.716  7237 21922 I GoLog   : LLog [11-01 17:06:50.715]  [470563976384] [0xb4000071456a9e10] getstats rec bytes 275063 pkts 2435, send 1226957 pkts 1899, sendbuffer ideal 131072 post 0 buffered 0, rtt 5520 rrtvar 2127
+11-01 17:06:50.716  7237 21922 I GoLog   : LLog [11-01 17:06:50.715]  [470563976384] [0xb4000070655b2390] ServerConnectionCallback type 19
+11-01 17:06:50.716  7237 21922 I GoLog   : LLog [11-01 17:06:50.716]  [470563976384] [0xb400007065583260] P2P_STATISTICS: totalBytesSent=1075220 totalBytesReceived=163076 writeCounts=1166 readCounts=2333 acceptCounts=5537 lastWriteEnterTime=1395 lastWriteCompleteTime=1394 lastWriteErrorTime=-1 lastReadEnterTime=1400 lastReadCompleteTime=-1 lastReadErrorTime=-1 totalBytesRead=163076 totalWrittenBytes=1075220 lastReadBytes=136 lastWrittenBytes=172
+11-01 17:06:51.088  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.936 old: 0 new: 0
+11-01 17:06:51.258  7237 21922 I GoLog   : LLog [11-01 17:06:51.257]  [470775497920] [0xb4000071456987f0] getstats rec bytes 597812 pkts 6761, send 825586 pkts 8538, sendbuffer ideal 131072 post 0 buffered 0, rtt 7844 rrtvar 7939
+11-01 17:06:51.258  7237 21922 I GoLog   : LLog [11-01 17:06:51.257]  [470775497920] [0xb40000706560c590] ClientConnectionCallback type 19
+11-01 17:06:51.258  7237 21922 I GoLog   : LLog [11-01 17:06:51.257]  [470775497920] [0xb40000706560c590] P2P_STATISTICS: totalBytesSent=405448 totalBytesReceived=339664 writeCounts=5480 readCounts=5480 acceptCounts=0 lastWriteEnterTime=1895 lastWriteCompleteTime=1894 lastWriteErrorTime=-1 lastReadEnterTime=1889 lastReadCompleteTime=1889 lastReadErrorTime=-1 totalBytesRead=339664 totalWrittenBytes=405448 lastReadBytes=120 lastWrittenBytes=144
+11-01 17:06:52.091  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.936 old: 0 new: 0
+11-01 17:06:52.365  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:06:52.365  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:06:52.366  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:06:52.366  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:06:52.367  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:06:52.583 13018 13053 W statsig::Http: null
+11-01 17:06:53.093  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.859 old: 0 new: 0
+11-01 17:06:53.111  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, seqNum: 5388, isSameBssidAndFreq: true, RSSI: -46, isThroughputSufficient: true, LinkSpeed: 72 Mbps, RxLinkSpeed: 72 Mbps
+11-01 17:06:53.111  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, Duration: 19758698, Rx Good: 3 ( PPS: 0 ), Tx Good: 3, Tx Bad: 0 ( 0 % ), Tx Retry: 1 ( 25 % ), NSS: 1, Bandwidth: 0
+11-01 17:06:53.211  7237 21922 I GoLog   : LLog [11-01 17:06:53.211]  [471836583104] [0xb4000071456ad5b0] getstats rec bytes 9524 pkts 13, send 8230 pkts 14, sendbuffer ideal 131072 post 0 buffered 0, rtt 28160 rrtvar 18829
+11-01 17:06:53.212  7237 21922 I GoLog   : LLog [11-01 17:06:53.211]  [471836583104] [0xb400007065584c20] ClientConnectionCallback type 19
+11-01 17:06:53.212  7237 21922 I GoLog   : LLog [11-01 17:06:53.211]  [471836583104] [0xb400007065584c20] P2P_STATISTICS: totalBytesSent=76 totalBytesReceived=28 writeCounts=2 readCounts=2 acceptCounts=0 lastWriteEnterTime=5539601 lastWriteCompleteTime=5539601 lastWriteErrorTime=-1 lastReadEnterTime=5539589 lastReadCompleteTime=5539589 lastReadErrorTime=-1 totalBytesRead=28 totalWrittenBytes=76 lastReadBytes=24 lastWrittenBytes=72
+11-01 17:06:53.717  7237 21922 I GoLog   : LLog [11-01 17:06:53.716]  [470563976384] [0xb4000071456a9e10] getstats rec bytes 275063 pkts 2435, send 1226957 pkts 1899, sendbuffer ideal 131072 post 0 buffered 0, rtt 5520 rrtvar 2127
+11-01 17:06:53.717  7237 21922 I GoLog   : LLog [11-01 17:06:53.716]  [470563976384] [0xb4000070655b2390] ServerConnectionCallback type 19
+11-01 17:06:53.717  7237 21922 I GoLog   : LLog [11-01 17:06:53.716]  [470563976384] [0xb400007065583260] P2P_STATISTICS: totalBytesSent=1075220 totalBytesReceived=163076 writeCounts=1166 readCounts=2333 acceptCounts=5540 lastWriteEnterTime=4396 lastWriteCompleteTime=4395 lastWriteErrorTime=-1 lastReadEnterTime=4401 lastReadCompleteTime=-1 lastReadErrorTime=-1 totalBytesRead=163076 totalWrittenBytes=1075220 lastReadBytes=136 lastWrittenBytes=172
+11-01 17:06:53.758  7237 26431 I NFSServer: [ MultiSocketStream ] - Use stream ind:1
+11-01 17:06:53.759  7237  8213 I NFSServer: [ NFS3Prog ] - name : procedureFSSTAT
+11-01 17:06:53.899 14558 14558 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+11-01 17:06:54.094  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.859 old: 0 new: 0
+11-01 17:06:54.236  2746  3264 D PowerManagerService: nativeAcquireSuspendBlocker name:PowerManagerService.WakeLocks duration ms: 2
+11-01 17:06:54.259  7237 21922 I GoLog   : LLog [11-01 17:06:54.258]  [470775497920] [0xb4000071456987f0] getstats rec bytes 598194 pkts 6765, send 826113 pkts 8544, sendbuffer ideal 131072 post 0 buffered 0, rtt 6710 rrtvar 6418
+11-01 17:06:54.259  7237 21922 I GoLog   : LLog [11-01 17:06:54.258]  [470775497920] [0xb40000706560c590] ClientConnectionCallback type 19
+11-01 17:06:54.259  7237 21922 I GoLog   : LLog [11-01 17:06:54.259]  [470775497920] [0xb40000706560c590] P2P_STATISTICS: totalBytesSent=405744 totalBytesReceived=339912 writeCounts=5484 readCounts=5484 acceptCounts=0 lastWriteEnterTime=881 lastWriteCompleteTime=880 lastWriteErrorTime=-1 lastReadEnterTime=877 lastReadCompleteTime=877 lastReadErrorTime=-1 totalBytesRead=339912 totalWrittenBytes=405744 lastReadBytes=120 lastWrittenBytes=144
+11-01 17:06:54.265  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4452321, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19596, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_CHARGE_RATE=Normal, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=915, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=308, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4729885}
+11-01 17:06:54.267  2746  3122 D BatteryService: uevent={POWER_SUPPLY_VOLTAGE_NOW=4452321, POWER_SUPPLY_CHARGE_CONTROL_LIMIT_MAX=7, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=5109000, SEQNUM=19597, POWER_SUPPLY_CHARGE_CONTROL_LIMIT=0, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CURRENT_MAX=0, POWER_SUPPLY_CYCLE_COUNT=411, POWER_SUPPLY_CHARGE_TERM_CURRENT=-100, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5-mmi/power_supply/battery, POWER_SUPPLY_CHARGE_TYPE=N/A, POWER_SUPPLY_INPUT_CURRENT_LIMIT=0, POWER_SUPPLY_CURRENT_NOW=915, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_CHARGE_FULL=4757000, POWER_SUPPLY_TIME_TO_FULL_NOW=-1, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=308, ACTION=change, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_VOLTAGE_MAX=4500000, POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=4000000, POWER_SUPPLY_CHARGE_COUNTER=4729885}
+11-01 17:06:54.273  2746  3264 D PowerManagerService: nativeReleaseSuspendBlocker name:PowerManagerService.WakeLocks duration ms: 0
+11-01 17:06:54.275  3567  3583 I QImsService: VtDataUsageProvider : onSetAlert:2097152
+11-01 17:06:54.275  3567  3567 I QImsService: ImsServiceClassTracker : updateAlertQuota:newQuota=2097152,Remaining=2097152
+11-01 17:06:54.366  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:06:54.366  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:06:54.366  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:06:54.366  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:06:54.366  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:06:54.426 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:06:54.430 16538 16811 E msys    : E[N mns:DGWClient]_LogError(235)=>Failed to resolve using system DNS resolver, getaddrinfo(): No address associated with hostname
+11-01 17:06:54.654 13018 13053 W statsig::Http: null
+11-01 17:06:54.903  2746  4194 D PowerManagerService: nativeAcquireSuspendBlocker name:PowerManagerService.WakeLocks duration ms: 1
+11-01 17:06:54.915  2746  4194 D PowerManagerService: nativeReleaseSuspendBlocker name:PowerManagerService.WakeLocks duration ms: 0
+11-01 17:06:55.097  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.949 old: 0 new: 0
+11-01 17:06:56.099  1475  1475 I android.hardware.thermal-service.qti: sensor: back_temp temperature: 33.949 old: 0 new: 0
+11-01 17:06:56.129  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, seqNum: 5389, isSameBssidAndFreq: true, RSSI: -46, isThroughputSufficient: true, LinkSpeed: 72 Mbps, RxLinkSpeed: 72 Mbps
+11-01 17:06:56.129  2746 19353 I MotoStaCheckin: onWifiUsabilityStats, Duration: 19761716, Rx Good: 337 ( PPS: 0 ), Tx Good: 676, Tx Bad: 0 ( 0 % ), Tx Retry: 328 ( 32 % ), NSS: 1, Bandwidth: 0
+11-01 17:06:56.212  7237 21922 I GoLog   : LLog [11-01 17:06:56.212]  [471836583104] [0xb4000071456ad5b0] getstats rec bytes 9524 pkts 13, send 8230 pkts 14, sendbuffer ideal 131072 post 0 buffered 0, rtt 28160 rrtvar 18829
+11-01 17:06:56.213  7237 21922 I GoLog   : LLog [11-01 17:06:56.212]  [471836583104] [0xb400007065584c20] ClientConnectionCallback type 19
+11-01 17:06:56.213  7237 21922 I GoLog   : LLog [11-01 17:06:56.212]  [471836583104] [0xb400007065584c20] P2P_STATISTICS: totalBytesSent=76 totalBytesReceived=28 writeCounts=2 readCounts=2 acceptCounts=0 lastWriteEnterTime=5542602 lastWriteCompleteTime=5542602 lastWriteErrorTime=-1 lastReadEnterTime=5542590 lastReadCompleteTime=5542590 lastReadErrorTime=-1 totalBytesRead=28 totalWrittenBytes=76 lastReadBytes=24 lastWrittenBytes=72
+11-01 17:06:56.371  1956  1956 I cnss-daemon: nl80211 response handler invoked
+11-01 17:06:56.371  1956  1956 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 13  received
+11-01 17:06:56.371  1477  3359 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xd
+11-01 17:06:56.371  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] wait_event:Wait done with Cmd 103
+11-01 17:06:56.372  2008 19331 D LOWI-9.0.1.77: [LOWI-Scan] do_listen_events: Rcvd valid Netlink Cmd 0 Err 0
+11-01 17:06:56.718  7237 21922 I GoLog   : LLog [11-01 17:06:56.717]  [470563976384] [0xb4000071456a9e10] getstats rec bytes 275278 pkts 2437, send 1227164 pkts 1900, sendbuffer ideal 131072 post 0 buffered 0, rtt 5344 rrtvar 1946
+11-01 17:06:56.718  7237 21922 I GoLog   : LLog [11-01 17:06:56.717]  [470563976384] [0xb4000070655b2390] ServerConnectionCallback type 19
+11-01 17:06:56.718  7237 21922 I GoLog   : LLog [11-01 17:06:56.717]  [470563976384] [0xb400007065583260] P2P_STATISTICS: totalBytesSent=1075392 totalBytesReceived=163216 writeCounts=1167 readCounts=2335 acceptCounts=5543 lastWriteEnterTime=2956 lastWriteCompleteTime=2955 lastWriteErrorTime=-1 lastReadEnterTime=2959 lastReadCompleteTime=-1 lastReadErrorTime=-1 totalBytesRead=163216 totalWrittenBytes=1075392 lastReadBytes=136 lastWrittenBytes=172
+11-01 17:06:56.903 14558 14558 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '150''

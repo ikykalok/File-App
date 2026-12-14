@@ -1,0 +1,405 @@
+<USER_REQUEST>
+MY FILE – COMPLETE PERFORMANCE, STABILITY, COMPATIBILITY & FINAL APK UPGRADE
+
+You are working on the existing Android application My File.
+
+Your task is to perform a complete engineering audit, fix identified bugs, optimize performance, improve animations, verify all existing features, and deliver a fresh, signed, installable FINAL APK.
+
+This is a production-quality upgrade, not just a UI redesign.
+
+1. PROJECT IDENTITY – PRESERVE
+
+- App Name: My File
+- Package ID: com.ikykalok.MyFile
+- Current reported version: 3.8.3
+- Current reported version code: 2103083
+- Existing release keystore: tools/my_release.jks
+- Existing alias: release
+- Existing SHA-1: C9:2D:80:11:8C:94:50:8F:34:73:F8:5F:F5:4F:15:25:51:D8:7B:B8
+- Existing SHA-256: D2:4C:25:01:E7:DA:DD:40:E5:4B:10:4E:E4:0E:1F:B0:35:45:E6:60:7A:F9:96:03:47:6E:F7:3C:5C:A9:30:0D
+
+Preserve the existing package ID, application identity, user data, and Liquid Glass Light Theme.
+
+Do not create a new signing identity unless absolutely necessary.
+
+2. GENERATE AND VERIFY THE SHA-1 CERTIFICATE FINGERPRINT
+
+1. Inspect the existing release keystore at tools/my_release.jks.
+2. Verify that the release alias is correct.
+3. Generate the SHA-1 and SHA-256 certificate fingerprints directly from the actual release keystore.
+4. Compare the generated fingerprints with the previously reported values.
+5. Verify the actual final APK signing certificate independently.
+6. Confirm that the APK certificate matches the release keystore certificate.
+7. Report both fingerprints in colon-separated and raw hexadecimal formats.
+8. Also generate the final APK's SHA-1 and SHA-256 file checksums.
+
+IMPORTANT:
+
+- Never confuse the APK file checksum with the signing certificate fingerprint.
+- Never generate a random SHA-1 value.
+- Never bypass Android signature verification.
+- Do not silently replace or regenerate the existing keystore.
+- If the existing keystore is unavailable or invalid, stop and report the issue before changing signing identity.
+- If a genuinely new signing certificate is necessary, explain the consequences and identify the Google Cloud OAuth and Firebase configuration changes required. Do not silently break existing authentication.
+
+3. 120Hz / 144Hz HIGH REFRESH RATE OPTIMIZATION
+
+Optimize the application for high-refresh-rate Android displays.
+
+Requirements:
+
+- Support 60Hz, 90Hz, 120Hz and 144Hz displays where supported.
+- Respect the actual display capabilities and Android system settings.
+- Allow the app to use the highest supported refresh rate when appropriate.
+- Inspect Android window refresh-rate configuration and frame-rate behavior.
+- Use appropriate frame-rate requests only where beneficial and supported.
+- Optimize scrolling, RecyclerView performance, gestures and transitions.
+- Eliminate unnecessary main-thread work.
+- Reduce dropped frames and animation stuttering.
+- Avoid excessive battery consumption and unnecessary GPU usage.
+- Never force unsupported refresh rates.
+
+Target smooth rendering at 120 FPS on capable 120Hz devices and up to 144 FPS on supported 144Hz devices, where workload and device performance permit.
+
+Do not claim a refresh rate has been achieved without measuring it on actual hardware.
+
+4. EXTREME APP PERFORMANCE OPTIMIZATION
+
+Audit and optimize the entire application.
+
+Startup
+
+- Reduce cold-start and warm-start times.
+- Remove unnecessary startup operations.
+- Defer nonessential initialization.
+- Avoid blocking the main thread.
+- Optimize dependency initialization.
+
+File browsing
+
+- Optimize large folder browsing.
+- Use efficient pagination and lazy loading.
+- Avoid loading entire directory contents into memory unnecessarily.
+- Optimize sorting, searching and filtering.
+- Improve thumbnail caching and image decoding.
+- Prevent repeated filesystem queries.
+- Keep scrolling smooth in folders containing thousands of files.
+
+Memory
+
+- Detect memory leaks.
+- Fix unnecessary object retention.
+- Optimize bitmap and thumbnail memory usage.
+- Handle low-memory situations safely.
+- Avoid OutOfMemoryError conditions wherever reasonably preventable.
+
+Battery and CPU
+
+- Avoid unnecessary background processing.
+- Use efficient scheduling.
+- Cancel work that is no longer needed.
+- Avoid unnecessary wake locks and repeated polling.
+
+5. FAST FILE TRANSFER ENGINE
+
+Audit and optimize all local and cloud file transfers.
+
+Requirements:
+
+- Use efficient buffered streaming.
+- Avoid loading complete files into RAM.
+- Use suitable buffer sizes based on measured performance.
+- Support large files.
+- Use parallel transfers only when beneficial and safe.
+- Prevent duplicate transfers.
+- Implement proper cancellation and retry behavior.
+- Preserve file names, folder structure and metadata where supported.
+- Verify transfer completion and file integrity.
+- Display accurate transfer progress, speed and remaining data.
+- Handle interrupted network connections.
+- Resume transfers when the underlying provider supports it.
+- Prevent incomplete transfers from being reported as successful.
+- Handle insufficient storage and permission errors clearly.
+
+Do not sacrifice file integrity or reliability for artificial speed improvements.
+
+6. GOOGLE DRIVE AND CLOUD SERVICES
+
+Perform a complete audit of Google Drive and all existing cloud integrations.
+
+Google Drive:
+
+- Reliable account authentication.
+- Account switching.
+- Folder and file browsing.
+- Upload and download.
+- Folder creation.
+- Rename and delete operations where authorized.
+- Cross-account transfers.
+- Recursive folder transfers.
+- Accurate progress reporting.
+- Token refresh and expiration handling.
+- Retry and network recovery.
+- Duplicate prevention.
+- Correct error messages.
+
+For cross-account transfers, ensure source-account files are read with source authorization and uploaded using destination-account authorization.
+
+Preserve the user's folder hierarchy and file contents.
+
+Verify that the Google OAuth configuration matches the actual release package name and signing certificate.
+
+Do not weaken certificate checks, OAuth validation, or account security.
+
+7. GMAIL AND GOOGLE ACCOUNT INTEGRATION
+
+Audit the Gmail-related functionality and Google account linking.
+
+- Fix repeated authentication errors.
+- Fix account linking failures.
+- Handle expired tokens correctly.
+- Handle account switching.
+- Improve error recovery.
+- Verify the correct Gmail/Google account is used for each operation.
+- Avoid repeated login prompts when valid authorization exists.
+- Ensure Gmail-related links and supported integrations open correctly.
+- Handle missing Gmail applications gracefully.
+- Do not assume that Gmail account linking automatically grants Gmail API access.
+- Request only the permissions required by implemented features.
+
+Never request unnecessary access to Gmail messages or personal data.
+
+8. UNIVERSAL FILE VIEWER COMPATIBILITY
+
+Audit every existing file-opening implementation.
+
+Support all formats that the application currently claims to support, including:
+
+- Images: JPG, JPEG, PNG, WebP, GIF, BMP, SVG where supported.
+- Documents: PDF, TXT, DOC, DOCX, RTF.
+- Spreadsheets: XLS, XLSX, CSV.
+- Presentations: PPT, PPTX.
+- Audio: MP3, WAV, AAC, FLAC, OGG and supported formats.
+- Video: MP4, MKV, MOV, AVI, WebM and supported formats.
+- Archives: ZIP, RAR, 7Z and other implemented formats.
+- Other common file formats supported by the existing application.
+
+Requirements:
+
+- Correct MIME type handling.
+- Correct file extension handling.
+- Proper intent resolution.
+- Internal viewer when available.
+- Reliable external app fallback.
+- Clear unsupported-format messages.
+- Handle corrupted and partially downloaded files.
+- Handle large files without freezing the interface.
+- Preserve the original files.
+- Never report a file as successfully opened when rendering has failed.
+
+Do not falsely claim support for formats that have no functional decoder or viewer.
+
+9. CRASH AND BUG ELIMINATION
+
+Perform a complete project-wide bug audit.
+
+Inspect:
+
+- Crash logs.
+- Runtime exceptions.
+- ANRs.
+- Memory leaks.
+- Null pointer errors.
+- Lifecycle problems.
+- Background task failures.
+- Permission handling.
+- Scoped storage compatibility.
+- Network failures.
+- File corruption.
+- Viewer crashes.
+- Authentication errors.
+- UI layout problems.
+- Navigation errors.
+- Database and persistence issues.
+
+Fix all reproducible bugs found.
+
+Add appropriate:
+
+- Defensive error handling.
+- Lifecycle-safe operations.
+- Background task management.
+- Input validation.
+- Resource cleanup.
+- Recovery mechanisms.
+- Logging for diagnosable failures.
+
+Do not hide exceptions using empty catch blocks.
+
+Do not claim that crashes are impossible. The objective is to eliminate identified crash causes and verify stability through testing.
+
+10. LIQUID GLASS LIGHT THEME AND ANIMATIONS
+
+Preserve the existing Liquid Glass Light Theme.
+
+Improve:
+
+- Button animations.
+- Screen transitions.
+- Folder opening transitions.
+- File selection feedback.
+- Loading indicators.
+- Progress animations.
+- Dialog animations.
+- Navigation interactions.
+- Touch feedback.
+
+Design requirements:
+
+- Smooth, subtle animations.
+- Consistent rounded corners.
+- Clean spacing.
+- Attractive glass-style surfaces.
+- Consistent typography.
+- No unnecessary visual clutter.
+- No animation that blocks user interaction.
+- Respect Android animation and accessibility settings.
+
+Animations must remain smooth on lower-end devices too.
+
+11. ANDROID DEVICE COMPATIBILITY
+
+Test and optimize across different Android versions and device configurations.
+
+Check:
+
+- Different screen sizes.
+- Different display densities.
+- 60Hz, 90Hz, 120Hz and 144Hz displays.
+- Different RAM capacities.
+- Different CPU/GPU performance levels.
+- Android storage permission changes.
+- Scoped storage.
+- Android background execution restrictions.
+- Android navigation and status bar insets.
+- Large folders and large files.
+- Network changes between Wi-Fi and mobile data.
+
+Use supported Android APIs and appropriate compatibility fallbacks.
+
+Do not introduce unnecessary device-specific restrictions.
+
+12. REGRESSION TESTING
+
+Preserve all existing working features.
+
+Test at minimum:
+
+1. App installation and launch.
+2. First launch.
+3. Folder browsing.
+4. File searching and sorting.
+5. Copy, move, rename and delete.
+6. Image viewing and editing.
+7. PDF viewing and size optimization.
+8. Audio and video playback.
+9. Document and spreadsheet opening.
+10. Archive operations.
+11. Google Drive login.
+12. Google Drive upload and download.
+13. Google Drive account switching.
+14. Cross-account file transfer.
+15. Gmail-related integration.
+16. Background and interrupted transfers.
+17. App restart and data persistence.
+18. Low-storage and network failure handling.
+19. High-refresh-rate scrolling and animations.
+
+Use automated tests wherever practical and real-device tests for device-dependent behavior.
+
+If a physical device is connected, install and test the actual release build.
+
+Do not use fake test results or claim unperformed tests passed.
+
+13. BUILD THE FINAL SIGNED APK
+
+After completing implementation and testing:
+
+1. Clean the build.
+2. Build a fresh release APK.
+3. Sign it using the verified existing release keystore.
+4. Verify APK signature using Android build tools.
+5. Verify v1/v2/v3 signatures where supported by the APK and build configuration.
+6. Verify zip alignment.
+7. Verify package ID and application label.
+8. Verify actual version name and version code.
+9. Verify APK installation.
+10. Verify the signing certificate fingerprint.
+11. Calculate APK SHA-1 and SHA-256 checksums.
+12. Ensure the final APK is installable and not corrupted.
+
+Do not arbitrarily change the package ID, signing identity or version code.
+
+If a new version code is required for an upgrade, use the next valid version code and report the change accurately.
+
+14. OUTPUT DIRECTORY AND CLEANUP
+
+Save the final APK directly inside:
+
+outputs/
+
+Filename format:
+
+My File Final Update v[ACTUAL_VERSION] [YYYY-MM-DD].apk
+
+Use the actual version configured in the project.
+
+Keep only the latest final APK in outputs/.
+
+Remove obsolete APK files and temporary APK files from outputs/, but never delete source files, signing keys, user data or important project assets.
+
+Do not rename an outdated APK and present it as a new build.
+
+15. FINAL DELIVERY REPORT
+
+Provide a complete report containing:
+
+- Final APK exact path.
+- APK file size.
+- Application package ID.
+- Application label.
+- Actual version name and version code.
+- Signing keystore and alias.
+- SHA-1 certificate fingerprint.
+- SHA-256 certificate fingerprint.
+- APK SHA-1 checksum.
+- APK SHA-256 checksum.
+- Signature verification result.
+- Zipalign verification result.
+- Google OAuth compatibility status.
+- File transfer test results.
+- Viewer compatibility test results.
+- Crash and ANR test results.
+- Refresh-rate performance measurements.
+- Devices and Android versions actually tested.
+- Bugs fixed.
+- Known limitations.
+- Tests not performed.
+
+NON-NEGOTIABLE RULES
+
+- Do not perform superficial UI-only fixes.
+- Do not remove existing features to improve benchmark results.
+- Do not introduce fake transfer speeds.
+- Do not claim 144Hz performance on devices that do not support it.
+- Do not bypass security or signature verification.
+- Do not destroy existing user data.
+- Do not claim zero crashes as an absolute guarantee.
+- Do not report a test as passed unless it was actually performed.
+- Do not deliver only source code or a build report.
+
+FINAL OBJECTIVE: Deliver a freshly built, properly signed, thoroughly tested My File APK with measurable performance improvements, reliable cloud transfers, stable authentication, broad file compatibility, smooth animations, and no known unresolved critical bugs.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-19T20:48:33+05:30.
+</ADDITIONAL_METADATA>

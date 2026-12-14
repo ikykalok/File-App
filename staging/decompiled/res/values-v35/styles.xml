@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="filemanager.base.theme" parent="@style/Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="android:statusBarColor">@color/statusbar_color</item>
+        <item name="android:windowLightStatusBar">@bool/is_light_theme</item>
+        <item name="android:navigationBarColor">@color/main_background</item>
+        <item name="android:windowLightNavigationBar">@bool/is_light_theme</item>
+    </style>
+</resources>

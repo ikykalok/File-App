@@ -1,0 +1,1 @@
+Get-ChildItem -Path staging\decompiled\res\layout | Where-Object { $_.Name -like "*desktop*" -or $_.Name -like "*card*" -or $_.Name -like "*category*" -or $_.Name -like "*overview*" -or $_.Name -like "*storage*" } | ForEach-Object { $_.Name }

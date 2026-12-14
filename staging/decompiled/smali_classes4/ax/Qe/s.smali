@@ -1,0 +1,16 @@
+.class public abstract Lax/Qe/s;
+.super Ljava/io/OutputStream;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/io/OutputStream;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method

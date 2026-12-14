@@ -1,0 +1,65 @@
+.class public Lax/T9/d;
+.super Lax/T9/a;
+.source "SourceFile"
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Lax/T9/a;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public b(Lax/O9/e;)Z
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lax/O9/e<",
+            "*>;)Z"
+        }
+    .end annotation
+
+    .line 1
+    const/4 p1, 0x0
+
+    .line 2
+    return p1
+.end method
+
+.method protected c(Lax/O9/e;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lax/O9/e<",
+            "*>;)V"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lax/J9/e;
+        }
+    .end annotation
+
+    .line 1
+    new-instance p1, Lax/v9/b;
+
+    .line 2
+    .line 3
+    invoke-direct {p1}, Lax/v9/b;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    throw p1
+.end method

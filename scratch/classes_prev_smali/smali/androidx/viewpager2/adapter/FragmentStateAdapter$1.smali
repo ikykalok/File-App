@@ -1,0 +1,18 @@
+.class Landroidx/viewpager2/adapter/FragmentStateAdapter$1;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Landroidx/lifecycle/f;
+
+
+# virtual methods
+.method public b(Lax/G0/h;Landroidx/lifecycle/d$a;)V
+    .locals 0
+
+    .line 1
+    const/4 p1, 0x0
+
+    .line 2
+    throw p1
+.end method

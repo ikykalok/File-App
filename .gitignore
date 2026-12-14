@@ -1,0 +1,34 @@
+# Strictly exclude ALL APK files everywhere
+*.apk
+outputs/*.apk
+!outputs/.gitkeep
+scratch/*.apk
+staging/decompiled/dist/*.apk
+
+# Strictly exclude keystores, certificates, and local secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.bks
+keystore.properties
+local.properties
+.env
+*.env
+*KEYSTORE_BASE64*
+
+# Heavy regenerated build caches & temp outputs
+staging/decompiled/build/
+staging/decompiled/dist/
+scratch/classes/
+scratch/classes.jar
+scratch/dex/
+scratch/signed/
+scratch/signed_out*/
+scratch/signed_final/
+scratch/temp*/
+tools/jre/
+.gradle/
+build/
+*.log
+scratch/crash_dump.txt

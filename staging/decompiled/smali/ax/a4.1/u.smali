@@ -1,0 +1,100 @@
+.class public Lax/a4/u;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lax/a4/m;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lax/a4/u$a;,
+        Lax/a4/u$b;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<Model:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;",
+        "Lax/a4/m<",
+        "TModel;TModel;>;"
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public a(Ljava/lang/Object;)Z
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TModel;)Z"
+        }
+    .end annotation
+
+    .line 1
+    const/4 p1, 0x1
+
+    .line 2
+    return p1
+.end method
+
+.method public b(Ljava/lang/Object;IILax/S3/j;)Lax/a4/m$a;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TModel;II",
+            "Lax/S3/j;",
+            ")",
+            "Lax/a4/m$a<",
+            "TModel;>;"
+        }
+    .end annotation
+
+    .line 1
+    new-instance p2, Lax/a4/m$a;
+
+    .line 2
+    .line 3
+    new-instance p3, Lax/p4/b;
+
+    .line 4
+    .line 5
+    invoke-direct {p3, p1}, Lax/p4/b;-><init>(Ljava/lang/Object;)V
+
+    .line 6
+    .line 7
+    .line 8
+    new-instance p4, Lax/a4/u$b;
+
+    .line 9
+    .line 10
+    invoke-direct {p4, p1}, Lax/a4/u$b;-><init>(Ljava/lang/Object;)V
+
+    .line 11
+    .line 12
+    .line 13
+    invoke-direct {p2, p3, p4}, Lax/a4/m$a;-><init>(Lax/S3/h;Lax/T3/b;)V
+
+    .line 14
+    .line 15
+    .line 16
+    return-object p2
+.end method
