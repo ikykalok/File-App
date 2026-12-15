@@ -556,3 +556,9 @@ Whenever making future changes:
 ## Permanent Release Notes Rule
 - **\elease.md\ MUST be updated automatically on every future app update** to reflect the latest version's changes in the copy-paste GitHub Releases format.
 
+
+## Automated GitHub Actions Release Rules
+- Always increment `versionName` and `versionCode` in `staging/decompiled/apktool.yml` before pushing to `main`.
+- Always update `release.md` at the repo root with structured release notes before pushing to `main`.
+- GitHub Actions (`.github/workflows/android-release.yml`) automatically builds, signs with the permanent release keystore secrets, and publishes `v.<version>` / `My File v.<version>.apk`.
+

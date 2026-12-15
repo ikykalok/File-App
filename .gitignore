@@ -16,6 +16,7 @@ local.properties
 .env
 *.env
 *KEYSTORE_BASE64*
+*GITHUB_SECRETS_BACKUP*
 
 # Heavy regenerated build caches & temp outputs
 staging/decompiled/build/
