@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Amazon-flavour manifest overlay.
+    This file is merged ONLY into amazonDebug / amazonRelease variants.
+    It registers the Amazon IAP ResponseReceiver and declares the package
+    queries required by API 30+ to communicate with the Amazon Appstore
+    and the Amazon App Tester during development.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        Required for Android API 30+ package-visibility rules.
+        Allows the app to query the Amazon App Tester (for sandbox testing)
+        and the Amazon Appstore (com.amazon.venezia, the live store).
+    -->
+    <queries>
+        <package android:name="com.amazon.sdktestclient" />
+        <package android:name="com.amazon.venezia" />
+    </queries>
+
+    <application />
+
+</manifest>

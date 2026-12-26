@@ -1,0 +1,384 @@
+package za.kilowatch.ultimatefilemanager.settings
+
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.os.Environment
+import android.os.storage.StorageManager
+import android.view.View
+import android.widget.ImageView
+import android.widget.ProgressBar
+import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import android.widget.Toast
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.materialswitch.MaterialSwitch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import za.kilowatch.ultimatefilemanager.R
+import za.kilowatch.ultimatefilemanager.indexing.recents.RecentsRepository
+import za.kilowatch.ultimatefilemanager.indexing.recents.RecentsSettingsManager
+import za.kilowatch.ultimatefilemanager.settings.ColorblindPalette
+import za.kilowatch.ultimatefilemanager.indexing.IndexingManager
+import za.kilowatch.ultimatefilemanager.indexing.IndexingRepository
+import za.kilowatch.ultimatefilemanager.storage.FileBrowserActivity
+import za.kilowatch.ultimatefilemanager.storage.StorageItem
+import za.kilowatch.ultimatefilemanager.util.DeviceUtils
+import za.kilowatch.ultimatefilemanager.util.safeDismiss
+
+/**
+ * Storage Indexer Activity — hub for managing indexing across all storage devices.
+ * Shows a list of Internal, SD, and USB storages.
+ * Follows the Language and Grouped Glass Card design standard.
+ */
+class StorageIndexerActivity : AppCompatActivity() {
+
+    private var isTv = false
+    private lateinit var adapter: StorageIndexerAdapter
+    private lateinit var progressBar: ProgressBar
+    private lateinit var txtSubtitle: TextView
+    private lateinit var switchRecents: MaterialSwitch
+
+    // Persisted through recreate() to prevent looping when restartPending is still true.
+    private var handledFontChange = false
+    private var handledLocaleChange = false
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        ThemeHelper.applyTheme(this)
+        super.onCreate(savedInstanceState)
+        handledFontChange = savedInstanceState?.getBoolean("font_handled", false) ?: false
+        handledLocaleChange = savedInstanceState?.getBoolean("locale_handled", false) ?: false
+
+        enableEdgeToEdge()
+
+        isTv = DeviceUtils.isTvDevice(this)
+        if (isTv) {
+            setContentView(R.layout.activity_storage_indexer_tv)
+        } else {
+            setContentView(R.layout.activity_storage_indexer)
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val tvPad = if (isTv) (27 * resources.displayMetrics.density).toInt() else 0
+            v.setPadding(
+                systemBars.left + tvPad, systemBars.top + tvPad,
+                systemBars.right + tvPad, systemBars.bottom + tvPad
+            )
+            insets
+        }
+
+        val btnBack = findViewById<ImageView>(R.id.btnBack)
+        if (isTv) {
+            val whiteCsl = android.content.res.ColorStateList.valueOf(getColor(R.color.tv_text_primary))
+            val blackCsl = android.content.res.ColorStateList.valueOf(ColorblindPalette.focusFillText(this))
+            btnBack.imageTintList = whiteCsl
+            btnBack.setOnFocusChangeListener { _, hasFocus ->
+                btnBack.imageTintList = if (hasFocus) blackCsl else whiteCsl
+            }
+        }
+        btnBack.setOnClickListener { finish() }
+
+        txtSubtitle = findViewById(R.id.txtSubtitle)
+        progressBar = findViewById(R.id.progressBar)
+        val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
+
+        // Recent Files settings card
+        switchRecents = findViewById(R.id.switchRecents)
+        val btnClearRecents = findViewById<View>(R.id.btnClearRecentsHistory)
+        val rowRecentsToggle = findViewById<View?>(R.id.rowRecentsToggle)
+
+        switchRecents.isChecked = RecentsSettingsManager.isEnabled(this)
+        switchRecents.setOnCheckedChangeListener { _, isChecked ->
+            RecentsSettingsManager.setEnabled(this, isChecked)
+        }
+
+        rowRecentsToggle?.setOnClickListener {
+            switchRecents.toggle()
+        }
+
+        btnClearRecents.setOnClickListener {
+            lifecycleScope.launch {
+                RecentsRepository.getInstance(this@StorageIndexerActivity).clearHistory()
+                Toast.makeText(this@StorageIndexerActivity, R.string.recent_history_cleared, Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        adapter = StorageIndexerAdapter(
+            isTv = isTv,
+            onStorageClick = { storage -> onStorageClick(storage) }
+        )
+        recyclerView.adapter = adapter
+
+        loadStorages()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (LocaleHelper.restartPending && !handledLocaleChange) {
+            handledLocaleChange = true
+            recreate()
+            return
+        }
+        if (FontSizeHelper.restartPending && !handledFontChange) {
+            handledFontChange = true
+            recreate()
+            return
+        }
+        if (::switchRecents.isInitialized) {
+            switchRecents.isChecked = RecentsSettingsManager.isEnabled(this)
+        }
+        loadStorages()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean("font_handled", handledFontChange)
+        outState.putBoolean("locale_handled", handledLocaleChange)
+    }
+
+    private fun loadStorages() {
+        progressBar.visibility = View.VISIBLE
+        lifecycleScope.launch {
+            val storageItems = withContext(Dispatchers.IO) {
+                val items = mutableListOf<StorageItem>()
+                val repo = IndexingRepository.getInstance(this@StorageIndexerActivity)
+                
+                val isRestricted = !DeviceUtils.isTvDevice(this@StorageIndexerActivity) &&
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+                        !Environment.isExternalStorageManager()
+
+                if (isRestricted) {
+                    val safLocations = za.kilowatch.ultimatefilemanager.storage.SafLocationRepository.getLocations(this@StorageIndexerActivity)
+                    val addedPaths = mutableSetOf<String>()
+                    for (loc in safLocations) {
+                        val p = if (loc.isStandalone) "saf://${loc.id}" else loc.getDisplayPath()
+                        if (p.isNotEmpty() && addedPaths.add(p)) {
+                            val storageId = "saf_${loc.id}"
+                            val isIndexed = repo.isStorageFullyIndexed(storageId)
+                            val count = if (isIndexed) repo.getFileCount(storageId) else 0L
+                            items.add(StorageItem(
+                                id = storageId,
+                                label = loc.displayName.ifEmpty { p.substringAfterLast('/') },
+                                iconRes = if (loc.isStandalone) R.drawable.ic_terminal else R.drawable.ic_folder,
+                                totalBytes = 0,
+                                usedBytes = 0,
+                                mountPath = p,
+                                isIndexed = isIndexed,
+                                indexedFileCount = count
+                            ))
+                        }
+                    }
+                } else {
+                    // 1. Local Storage
+                    val sm = getSystemService(Context.STORAGE_SERVICE) as StorageManager
+                    sm.storageVolumes.forEach { volume ->
+                        val path = if (volume.isPrimary) "/storage/emulated/0" else "/storage/${volume.uuid}"
+                        if (path != "/storage/null" && volume.state == Environment.MEDIA_MOUNTED) {
+                            val storageId = IndexingRepository.resolveStorageForPath(path).first
+                            val isIndexed = repo.isStorageFullyIndexed(storageId)
+                            val count = if (isIndexed) repo.getFileCount(storageId) else 0L
+
+                            items.add(StorageItem(
+                                id = storageId,
+                                label = volume.getDescription(this@StorageIndexerActivity),
+                                iconRes = StorageItem.iconForType(volume.isRemovable, volume.getDescription(this@StorageIndexerActivity)),
+                                totalBytes = 0,
+                                usedBytes = 0,
+                                mountPath = path,
+                                isIndexed = isIndexed,
+                                indexedFileCount = count
+                            ))
+                        }
+                    }
+
+                    // 2. Standalone SAF Folders
+                    val safLocations = za.kilowatch.ultimatefilemanager.storage.SafLocationRepository.getLocations(this@StorageIndexerActivity)
+                    val addedPaths = mutableSetOf<String>()
+                    for (loc in safLocations) {
+                        if (loc.isStandalone) {
+                            val p = "saf://${loc.id}"
+                            if (addedPaths.add(p)) {
+                                val storageId = "saf_${loc.id}"
+                                val isIndexed = repo.isStorageFullyIndexed(storageId)
+                                val count = if (isIndexed) repo.getFileCount(storageId) else 0L
+                                items.add(StorageItem(
+                                    id = storageId,
+                                    label = loc.displayName.ifEmpty { "SAF Storage" },
+                                    iconRes = R.drawable.ic_terminal,
+                                    totalBytes = 0,
+                                    usedBytes = 0,
+                                    mountPath = p,
+                                    isIndexed = isIndexed,
+                                    indexedFileCount = count
+                                ))
+                            }
+                        }
+                    }
+                }
+
+                items
+            }
+
+            adapter.submitList(storageItems)
+            progressBar.visibility = View.GONE
+            txtSubtitle.text = getString(R.string.storage_indexer_subtitle)
+        }
+    }
+
+    private fun onStorageClick(storage: StorageItem) {
+        val repo = IndexingRepository.getInstance(this)
+        val storageId = storage.id
+        
+        if (repo.isStorageFullyIndexed(storageId)) {
+            // Already indexed -> Open Detail Screen
+            val intent = Intent(this, StorageIndexDetailActivity::class.java).apply {
+                putExtra(StorageIndexDetailActivity.EXTRA_STORAGE_ID, storageId)
+                putExtra(StorageIndexDetailActivity.EXTRA_STORAGE_LABEL, storage.label)
+                putExtra(StorageIndexDetailActivity.EXTRA_STORAGE_PATH, storage.mountPath)
+            }
+            startActivity(intent)
+        } else {
+            // Not indexed -> Show Premium Indexing Popup
+            showPremiumIndexingPopup(storage)
+        }
+    }
+
+    private fun showPremiumIndexingPopup(storage: StorageItem) {
+        val dialogTheme = R.style.UFM_Dialog
+        val dialogView = layoutInflater.inflate(
+            if (isTv) R.layout.dialog_storage_indexer_premium_tv else R.layout.dialog_storage_indexer_premium,
+            null
+        )
+
+        val dialog = MaterialAlertDialogBuilder(this, dialogTheme)
+            .setView(dialogView)
+            .create()
+
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+
+        dialogView.findViewById<TextView>(R.id.txtTitle).text = getString(R.string.storage_indexer_premium_title)
+        dialogView.findViewById<TextView>(R.id.txtMessage).text = getString(R.string.storage_indexer_premium_message)
+
+        val btnContinue = dialogView.findViewById<View>(R.id.btnContinue)
+        val btnExit = dialogView.findViewById<View>(R.id.btnExit)
+
+        btnContinue.setOnClickListener {
+            dialog.dismiss()
+            startIndexing(storage)
+        }
+
+        btnExit.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
+        if (isTv) btnContinue.requestFocus()
+    }
+
+    private fun startIndexing(storage: StorageItem) {
+        val repo = IndexingRepository.getInstance(this)
+        // Clear "Not Now" flag as user chose to Continue
+        val prefs = getSharedPreferences("ufm_index_prefs", Context.MODE_PRIVATE)
+        prefs.edit().remove("declinedIndexing_${storage.id}").apply()
+        
+        val storageType = when {
+            storage.isNetworkRoot -> "NETWORK"
+            storage.mountPath.startsWith("saf://") || za.kilowatch.ultimatefilemanager.storage.SafTreeManager.isSaf(this, storage.mountPath) -> "SAF"
+            else -> "LOCAL"
+        }
+        showIndexingProgressDialog(storage, storage.id, storageType)
+    }
+
+    private fun showIndexingProgressDialog(item: StorageItem, storageId: String, storageType: String) {
+        val dialogView = layoutInflater.inflate(
+            if (isTv) R.layout.dialog_indexing_progress_tv else R.layout.dialog_indexing_progress,
+            null
+        )
+
+        val dialog = MaterialAlertDialogBuilder(this, R.style.UFM_Dialog)
+            .setView(dialogView)
+            .setCancelable(false)
+            .create()
+
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+
+        val txtProgressStats = dialogView.findViewById<TextView>(R.id.txtProgressStats)
+        val btnRunBackground = dialogView.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnRunBackground)
+        val btnCancel = dialogView.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnCancel)
+
+        val indexingManager = IndexingManager.getInstance(this)
+
+        btnCancel.setOnClickListener {
+            indexingManager.stopIndexing()
+            dialog.dismiss()
+            loadStorages() // Refresh list
+        }
+
+        btnRunBackground.setOnClickListener {
+            dialog.dismiss()
+            navigateToFileBrowser(item, storageId, storageType)
+        }
+
+        dialog.show()
+        if (isTv) btnCancel.requestFocus()
+
+        indexingManager.startBackgroundIndexing(
+            storageId = storageId,
+            storagePath = item.mountPath,
+            storageType = storageType,
+            onProgress = { current, _ ->
+                runOnUiThread {
+                    if (!isFinishing && !isDestroyed && dialog.isShowing) {
+                        txtProgressStats.text = "Indexed $current Files"
+                    }
+                }
+            },
+            onComplete = {
+                runOnUiThread {
+                    dialog.safeDismiss(this)
+                    if (!isFinishing && !isDestroyed) {
+                        loadStorages() // Refresh list to show lightning bolt
+                        navigateToFileBrowser(item, storageId, storageType)
+                    }
+                }
+            },
+            onError = { e ->
+                runOnUiThread {
+                    if (!isFinishing && !isDestroyed && dialog.isShowing) {
+                        txtProgressStats.text = "Error: ${e.message}"
+                        // Two different reds (the TV red is #FF5252, status_error
+                        // resolves to ufm_denied), so they keep their own levers.
+                        val errColor = if (isTv) ColorblindPalette.tvErrorRed(this)
+                                       else ColorblindPalette.denied(this)
+                        txtProgressStats.setTextColor(errColor)
+                        btnRunBackground.setText(R.string.continue_anyway)
+                    }
+                }
+            }
+        )
+    }
+
+    private fun navigateToFileBrowser(item: StorageItem, storageId: String, storageType: String) {
+        val intent = Intent(this, FileBrowserActivity::class.java).apply {
+            putExtra(FileBrowserActivity.EXTRA_MOUNT_PATH, item.mountPath)
+            putExtra(FileBrowserActivity.EXTRA_STORAGE_LABEL, item.label)
+            putExtra(FileBrowserActivity.EXTRA_STORAGE_ID, storageId)
+            putExtra(FileBrowserActivity.EXTRA_STORAGE_TYPE, storageType)
+        }
+        startActivity(intent)
+    }
+}

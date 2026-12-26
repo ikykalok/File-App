@@ -1,0 +1,1563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- androidx.heifwriter:1.2.0 targets API 29+; HeicEncoderHelper strictly gates all calls to API 29+ -->
+    <uses-sdk tools:overrideLibrary="androidx.heifwriter" />
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- Notifications (API 33+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    
+    <!-- Sync foreground service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- ADB / Bluetooth remote foreground service type="connectedDevice" (Android 14+ / API 34+).
+         Declared here in main (not mobile) because AdbRemoteForegroundService lives in the shared
+         main source set and is declared in the main manifest, so tv* variants also start it. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+
+    <!-- Bluetooth Remote (declared in main so every variant — including TV builds,
+         where TvRemoteActivity and TvSetupGuideActivity live in the shared main source
+         set — holds the required Bluetooth permissions and features). -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+                     android:usesPermissionFlags="neverForLocation" />
+    <!-- Legacy storage (API < 33) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <!-- All Files Access (API 30+, requires Play Console declaration) -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+
+    <!-- Install APK from file manager (optional, requires Play Console declaration) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Query all installed packages for app management (API 30+, requires Play Console declaration) -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+
+    <!-- Network (Remote Manage) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 17 (API 37) Local Network Protection -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+
+    <!-- Elevated-access permissions.
+         moe.shizuku.manager.permission.API_V23 is the permission Shevery actually kept — it did NOT
+         define com.hamondev.shevery.permission.API_V23, which UFM previously declared against a
+         permission no application defines. Both managers share this one permission.
+         INTERACT_ACROSS_USERS_FULL is deliberately NOT requested here: it guards provider delivery
+         and is explicitly not a permission a client app should request. It is still applied as the
+         android:permission attribute on both binder providers below — a different mechanism, which
+         must stay. Removing the wrong one either requests a forbidden permission or leaves the
+         providers unguarded. -->
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+    <uses-permission android:name="eu.darken.porter.permission.API" />
+
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <!-- Prevent ACCESS_WIFI_STATE / CHANGE_WIFI_MULTICAST_STATE from implying
+         wifi is required — ethernet-only TVs (e.g. Xiaomi MiTV) must not be excluded -->
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false" />
+
+    <!-- Prevent location hardware from being implicitly required by older Bluetooth permissions -->
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <!-- Prevent Bluetooth permissions from restricting device support -->
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+
+
+    <!-- Queries for MSAL Broker Apps and the three elevated-access managers.
+         Porter's docs say not to add QUERY_ALL_PACKAGES for its sake — declare the package instead. -->
+    <queries>
+        <package android:name="com.azure.authenticator" />
+        <package android:name="com.microsoft.windowsintune.companyportal" />
+        <package android:name="com.microsoft.identity.testuserapp" />
+        <package android:name="eu.darken.porter" />
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="com.hamondev.shevery" />
+        <!-- Root managers for passive Android 11+ root detection -->
+        <package android:name="com.topjohnwu.magisk" />
+        <package android:name="io.github.vvb2060.magisk" />
+        <package android:name="io.github.huskydg.magisk" />
+        <package android:name="me.weishu.kernelsu" />
+        <package android:name="com.rifsxd.ksunext" />
+        <package android:name="com.shirkneko.ksu.next" />
+        <package android:name="com.sukisu.ultra" />
+        <package android:name="me.bmax.apatch" />
+        <package android:name="me.garfieldhan.apatch.next" />
+        <package android:name="eu.chainfire.supersu" />
+        <package android:name="com.noshufou.android.su" />
+        <package android:name="com.koushikdutta.superuser" />
+        <package android:name="com.kingroot.kinguser" />
+        <package android:name="com.kingo.root" />
+        <!-- Popular media players, document viewers, and editor safety net -->
+        <package android:name="com.mxtech.videoplayer.ad" />
+        <package android:name="com.mxtech.videoplayer.pro" />
+        <package android:name="org.videolan.vlc" />
+        <package android:name="org.videolan.vlc.debug" />
+        <package android:name="com.brouken.player" />
+        <package android:name="org.xbmc.kodi" />
+        <package android:name="is.xyz.mpv" />
+        <package android:name="org.courville.nova" />
+        <package android:name="com.clov4r.android.nil" />
+        <package android:name="com.google.android.exoplayer2.demo" />
+        <package android:name="com.google.android.apps.docs" />
+        <package android:name="com.adobe.reader" />
+        <package android:name="com.microsoft.office.word" />
+        <package android:name="com.microsoft.office.excel" />
+        <package android:name="com.microsoft.office.powerpoint" />
+        <package android:name="com.mobisystems.office" />
+
+        <intent>
+            <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+        </intent>
+        <!-- Query installed web browsers for Smart Link Router fallback browser passthrough -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <!-- Home / TV Launcher queries for shortcut and preview channel management -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="video/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="audio/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="image/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="application/pdf" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="text/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="application/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="*/*" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".UfmApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:requestLegacyExternalStorage="true"
+        android:largeHeap="true"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@style/Theme.UltimateFileManager">
+
+        <!-- Onboarding Welcome (Entry Point) -->
+        <activity
+            android:name=".onboarding.WelcomeActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Storage Browser -->
+        <activity
+            android:name=".storage.OtherStorageActivity"
+            android:exported="false"
+            android:label="@string/other_storage_title" />
+
+        <activity
+            android:name=".storage.StorageBrowserActivity"
+            android:exported="false" />
+
+        <!-- Custom Tile Sub-Screen -->
+        <activity
+            android:name=".storage.CustomTileActivity"
+            android:exported="false" />
+
+        <!-- File Browser -->
+        <activity
+            android:name=".storage.FileBrowserActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Flat View (Indexed Root Browser Mode) -->
+        <activity
+            android:name=".flatview.FlatViewActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <!-- Tabbed File Browser (Mobile Only) -->
+        <activity
+            android:name=".tabs.TabbedBrowserActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <!-- Twin Window (Dual Pane) -->
+        <activity
+            android:name=".storage.TwinWindowActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <!-- Notepad -->
+        <activity
+            android:name=".notepad.NotepadActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <!-- Document Scanner (Mobile only) -->
+        <activity
+            android:name=".scanner.DocumentScannerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <!-- App Manager -->
+        <activity
+            android:name=".storage.AppManagerActivity"
+            android:exported="false" />
+
+        <!-- Remote Manage -->
+        <activity
+            android:name=".remote.RemoteManageActivity"
+            android:exported="false" />
+
+        <!-- ADB Terminal -->
+        <activity
+            android:name=".ui.TerminalActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ADB Pairing -->
+        <activity
+            android:name=".ui.AdbPairingActivity"
+            android:exported="false"
+            android:label="ADB Pairing" />
+
+        <!-- Device Pairing -->
+        <activity
+            android:name=".ui.DevicePairingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.PremiumShareActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <!--
+          Elevated Access (Porter / Shizuku / Shevery).
+
+          One Activity for both form factors, not two. It selects its layout from
+          DeviceUtils.isTvDevice() at runtime, so there is nothing for a TV-specific
+          declaration to express — the previous pair existed only because the TV screen was a
+          separate class, which it no longer is.
+        -->
+        <activity
+            android:name=".ui.elevated.ElevatedAccessActivity"
+            android:exported="false"
+            android:label="@string/shizuku_title" />
+
+        <!-- Recent Files -->
+        <activity
+            android:name=".storage.recents.RecentFilesActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+
+        <!-- Search Files -->
+        <activity
+            android:name=".storage.SearchActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateVisible" />
+
+        <!-- Storage Analyzer -->
+        <activity
+            android:name=".storage.StorageAnalyzerActivity"
+            android:exported="false" />
+
+        <!-- Folder Duplicate Finder -->
+        <activity
+            android:name=".storage.FolderDuplicateFinderActivity"
+            android:exported="false" />
+
+        <!-- Empty Folder Cleaner -->
+        <activity
+            android:name=".storage.EmptyFolderCleanerActivity"
+            android:exported="false" />
+
+        <!-- Folder Large Files Finder -->
+        <activity
+            android:name=".storage.FolderLargeFilesFinderActivity"
+            android:exported="false" />
+
+
+        <!-- Smart Sort -->
+        <activity
+            android:name=".smartsort.SmartSortActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".smartsort.SmartSortTvActivity"
+            android:exported="false" />
+
+        <!-- Smart Bookmark Hub (Mobile Only) -->
+        <activity
+            android:name=".bookmarks.ui.BookmarkHubActivity"
+            android:exported="false"
+            android:label="@string/bookmark_hub_title"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation|fontScale|density" />
+
+        <activity
+            android:name=".bookmarks.ui.BookmarkReaderActivity"
+            android:exported="false"
+            android:label="@string/bookmark_reader_title"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation|fontScale|density" />
+
+        <!-- Category Files (from Analyzer) -->
+        <activity
+            android:name=".storage.CategoryFilesActivity"
+            android:exported="false" />
+
+        <!-- Media Gallery (Images, Videos, Audio — Items & Albums) -->
+        <activity
+            android:name=".storage.media.MediaGalleryActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation|fontScale|density" />
+
+        <!-- Font Size / Settings -->
+        <activity
+            android:name=".settings.FontSizeActivity"
+            android:exported="false" />
+
+        <!-- View Appearance Customization (List & Grid) -->
+        <activity
+            android:name=".settings.ViewStyleDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustNothing" />
+
+        <!-- Colorblind Accessibility Mode (FR-20) -->
+        <activity
+            android:name=".settings.ColorblindActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".settings.ListMetadataSettingsActivity"
+            android:exported="false" />
+
+        <!-- File Tags Settings (Mobile Only) -->
+        <activity
+            android:name=".settings.FileTagsSettingsActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".settings.FileServerTilesActivity"
+            android:exported="false" />
+
+        <!-- Language Selection -->
+        <activity
+            android:name=".settings.LanguageActivity"
+            android:exported="false" />
+
+        <!-- Settings Hub -->
+        <activity
+            android:name=".settings.SettingsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".settings.StartScreenPreferenceActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".settings.DefaultAppsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".settings.renamer.StorageRenameActivity"
+            android:exported="false" />
+
+        <!-- Main Menu View Mode -->
+        <activity
+            android:name=".settings.MainMenuViewModeActivity"
+            android:exported="false" />
+
+        <!-- Long Press Duration -->
+        <activity
+            android:name=".settings.LongPressDurationActivity"
+            android:exported="false" />
+
+        <!-- Controls Auto-Hide Duration -->
+        <activity
+            android:name=".settings.ControlsTimeoutActivity"
+            android:exported="false" />
+
+        <!-- Keyboard Shortcuts & Keybinds -->
+        <activity
+            android:name=".settings.KeyboardShortcutsActivity"
+            android:exported="false" />
+
+        <!-- Toolbar Icons -->
+        <activity
+            android:name=".settings.ToolbarIconsActivity"
+            android:exported="false" />
+
+        <!-- Floating Bottom Bar (Dock) Management -->
+        <activity
+            android:name=".settings.FloatingBarManageActivity"
+            android:exported="false"
+            android:label="@string/floating_bar_manage_title" />
+
+        <!-- Manage Favorites -->
+        <activity
+            android:name=".settings.ManageFavoritesActivity"
+            android:exported="false" />
+
+        <!-- Favorite Shortcut Router -->
+        <activity
+            android:name=".shortcuts.FavoriteShortcutActivity"
+            android:theme="@style/Theme.UFM.Transparent"
+            android:exported="true"
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="ufm" android:host="open" />
+            </intent-filter>
+        </activity>
+
+        <!-- Shortcut Creator Activity for Launcher 'Add Shortcut' (ATV Launcher Pro, Nova, etc.) -->
+        <activity
+            android:name=".shortcuts.CreateShortcutActivity"
+            android:label="@string/app_name"
+            android:icon="@mipmap/ic_launcher"
+            android:theme="@style/Theme.UFM.Translucent"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.CREATE_SHORTCUT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Folder Sort Overrides Manager -->
+        <activity
+            android:name=".settings.FolderSortManagerActivity"
+            android:exported="false"
+            android:label="@string/folder_sort_manager_title" />
+        <activity
+            android:name=".recycle.FolderDeleteRulesActivity"
+            android:exported="false"
+            android:label="@string/folder_delete_rules_title" />
+
+        <!-- Network Thumbnails Settings -->
+        <activity
+            android:name=".settings.NetworkThumbnailSettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_network_thumbnails_title" />
+
+        <!-- Local Media Thumbnails Settings -->
+        <activity
+            android:name=".settings.LocalThumbnailSettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_local_thumbnails_title" />
+
+        <!-- Media & Player Settings -->
+        <activity
+            android:name=".settings.MediaPlayerSettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_media_player_title"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode|fontScale|locale|smallestScreenSize" />
+
+        <!-- APK / XAPK Extract Settings -->
+        <activity
+            android:name=".settings.ExtractApkSettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_apk_extract_title" />
+
+        <!-- Video Thumbnail Time -->
+        <activity
+            android:name=".settings.VideoThumbnailTimeActivity"
+            android:exported="false"
+            android:label="@string/video_thumbnail_time_title" />
+
+        <!-- Storage Indexer -->
+        <activity
+            android:name=".settings.StorageIndexerActivity"
+            android:exported="false" />
+ 
+        <activity
+            android:name=".settings.StorageIndexDetailActivity"
+            android:exported="false" />
+
+        <!-- About -->
+        <activity
+            android:name=".settings.AboutActivity"
+            android:exported="false" />
+
+        <!-- Dedicated Feature Section Hubs -->
+        <activity
+            android:name=".storage.home.SectionHubActivity"
+            android:exported="false" />
+
+        <!-- Backup & Restore -->
+        <activity
+            android:name=".settings.BackupRestoreActivity"
+            android:exported="false" />
+
+        <!-- Auto Backup -->
+        <activity
+            android:name=".settings.AutoBackupActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".settings.ImportDetailsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".settings.ExportDetailsActivity"
+            android:exported="false" />
+
+        <!-- Icon Customization -->
+        <activity
+            android:name=".settings.IconCustomizationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".settings.IconPackExportActivity"
+            android:exported="false" />
+        <activity
+            android:name=".settings.IconPackImportActivity"
+            android:exported="false" />
+
+        <!-- Policy Selection -->
+        <activity
+            android:name=".ui.policy.PolicySelectionActivity"
+            android:exported="false" />
+
+        <!-- Policy (Terms & Privacy) -->
+        <activity
+            android:name=".ui.policy.PolicyActivity"
+            android:exported="false" />
+
+        <!-- Encrypted Vault -->
+        <activity
+            android:name=".storage.VaultActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".storage.VaultFolderPickerActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".storage.VaultBrowserActivity"
+            android:exported="false" />
+
+        <!-- Security App Lock Screen -->
+        <activity
+            android:name=".security.SecurityUnlockActivity"
+            android:exported="false"
+            android:theme="@style/Theme.UltimateFileManager"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:launchMode="singleTop" />
+
+
+        <!-- XAPK Install Result Receiver -->
+        <receiver
+            android:name=".remote.InstallReceiver"
+            android:exported="false" />
+
+        <!-- Install Result Dialog Activity -->
+        <activity
+            android:name=".ui.InstallResultActivity"
+            android:theme="@style/Theme.UFM.Translucent"
+            android:exported="false" />
+
+        <!-- Main Activity (future file browser) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <!-- Open Source Licenses -->
+        <activity
+            android:name=".ui.policy.LicensesActivity"
+            android:exported="false" />
+
+        <!-- FileProvider for opening files (Root-aware) -->
+        <provider
+            android:name=".storage.UfmFileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+
+
+        <!-- Shizuku & Shevery Compatibility Provider (bridges to Porter SDK 0.7.0).
+             The Porter SDK automatically declares PorterApiProvider (${applicationId}.porter.api)
+             via sdk AAR manifest merger. Shizuku/Shevery compatibility is handled by declaring
+             PorterShizukuApiProvider for the ${applicationId}.shizuku authority. -->
+        <meta-data
+            android:name="moe.shizuku.client.V3_SUPPORT"
+            android:value="true" />
+
+        <provider
+            android:name="eu.darken.porter.sdk.PorterShizukuApiProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <!-- Defensive: if any library contributes a provider for the retired Shizuku class, strip
+             it so no authority is declared twice. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            tools:node="remove" />
+
+        <!-- SAF DocumentsProvider — makes UFM appear in Android's file picker (ACTION_OPEN_DOCUMENT / ACTION_OPEN_DOCUMENT_TREE) -->
+        <provider
+            android:name=".storage.UfmDocumentsProvider"
+            android:authorities="${applicationId}.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
+        <!-- SAF Picker — custom picker for devices without a system-level document browser -->
+        <activity
+            android:name=".ui.SafPickerActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.UltimateFileManager">
+            <intent-filter>
+                <action android:name="android.intent.action.OPEN_DOCUMENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.OPEN_DOCUMENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.OPEN_DOCUMENT_TREE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.CREATE_DOCUMENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <!-- Explicit media MIME types for ACTION_GET_CONTENT — ensures UFM appears in the
+                 chooser on OEM/TV launchers that do not promote */* to typed sub-types -->
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.CREATE_DOCUMENT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PICK" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PICK" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PICK" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PICK" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+            <!-- Ringtone picker — allows UFM to appear in system ringtone chooser and 3rd-party apps (WhatsApp, Telegram) -->
+            <intent-filter>
+                <action android:name="android.intent.action.RINGTONE_PICKER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Share Receiver — handles incoming share intents (WhatsApp, etc.) -->
+        <activity
+            android:name=".ui.ShareReceiverActivity"
+            android:exported="true"
+            android:label="@string/share_target_save_to"
+            android:theme="@style/Theme.UltimateFileManager"
+            android:excludeFromRecents="true"
+            android:finishOnTaskLaunch="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation|fontScale|density">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- Smart Bookmark Hub Share Receiver — handles incoming share intents (WhatsApp, Reddit, Web, etc.) -->
+        <activity
+            android:name=".bookmarks.ui.BookmarkReceiverActivity"
+            android:exported="true"
+            android:label="@string/share_target_bookmark"
+            android:icon="@drawable/ic_bookmark_hub"
+            android:theme="@style/Theme.UFM.Translucent"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:finishOnTaskLaunch="true"
+            android:clearTaskOnLaunch="true"
+            android:taskAffinity=""
+            android:launchMode="singleInstance"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation|fontScale|density">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- Universal Open With Handler — enables UFM as an option in external app choosers -->
+        <activity
+            android:name=".ui.OpenWithActivity"
+            android:exported="true"
+            android:label="@string/share_target_open_in"
+            android:icon="@mipmap/ic_launcher"
+            android:theme="@style/Theme.UFM.Translucent"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation|fontScale|density">
+
+            <!-- 0. Universal share SEND intent for direct viewing in UFM -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+
+            <!-- 1. Universal content:// scheme with wildcard MIME type -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+
+            <!-- 2. Universal file:// scheme with wildcard MIME type -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+
+            <!-- 3. Explicit media and document MIME groups for maximum OEM compatibility -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="application/*" />
+            </intent-filter>
+
+            <!-- 4. Directory / Folder navigation intents -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="vnd.android.document/directory" />
+                <data android:mimeType="resource/folder" />
+                <data android:mimeType="inode/directory" />
+                <data android:mimeType="x-directory/normal" />
+            </intent-filter>
+
+            <!-- 5. Extension-based matching for apps invoking VIEW on file:// without MIME type -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:pathPattern=".*" />
+            </intent-filter>
+        </activity>
+
+        <!-- SAF Info Screen -->
+        <activity
+            android:name=".storage.SafInfoActivity"
+            android:exported="false"
+            android:label="@string/saf_info_title" />
+
+        <!-- Network Share Manager & Edit -->
+        <activity
+            android:name=".network.NetworkShareManagerActivity"
+            android:exported="false"
+            android:label="@string/network_shares_title" />
+
+        <!-- Online Storage Manager -->
+        <activity
+            android:name=".network.OnlineStorageManagerActivity"
+            android:exported="false"
+            android:label="@string/online_storages_title" />
+
+        <activity
+            android:name=".network.AddOnlineStorageActivity"
+            android:exported="false"
+            android:label="@string/add_online_storage_title"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".network.OnedriveDeviceCodeAuthActivity"
+            android:exported="false"
+            android:label="@string/add_online_storage_auth_onedrive"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <!-- Google Drive TV: Device Authorization Grant -->
+        <activity
+            android:name=".network.GoogleDriveDeviceCodeAuthActivity"
+            android:exported="false"
+            android:label="@string/add_online_storage_auth_gdrive"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <!-- Google Drive Mobile: OAuth2 PKCE via Chrome Custom Tab + reverse-scheme redirect -->
+        <activity
+            android:name=".network.GoogleDriveAuthActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${googleDriveMobileScheme}" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".network.DropboxManualCodeAuthActivity"
+            android:exported="false"
+            android:label="@string/add_online_storage_auth_dropbox"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".network.DropboxAuthActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${dropboxAuthScheme}" />
+            </intent-filter>
+        </activity>
+
+        <!-- Box TV: Device Authorization Grant -->
+        <activity
+            android:name=".network.BoxDeviceCodeAuthActivity"
+            android:exported="false"
+            android:label="@string/rclone_provider_box"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <!-- Box Mobile: OAuth via embedded WebView (no external redirect needed) -->
+        <activity
+            android:name=".network.BoxAuthActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".network.S3SetupActivity"
+            android:exported="false"
+            android:label="@string/s3_setup_title_default"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".network.WebDavSetupActivity"
+            android:exported="false"
+            android:label="@string/webdav_setup_title"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".network.RCloneProviderActivity"
+            android:exported="false"
+            android:label="@string/rclone_title"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".network.NetworkShareEditActivity"
+            android:exported="false"
+            android:label="@string/network_edit_title_add" />
+
+        <activity
+            android:name=".network.NetworkBrowserActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- TV Remote Control (declared in main so every variant — including TV builds,
+             where these classes live in the shared main source set — can resolve the
+             explicit-intent launch from the main menu / Bluetooth & ADB remote services.
+             Previously only in the mobile source-set manifest, which caused
+             ActivityNotFoundException on tv* builds. -->
+        <activity
+            android:name=".network.TvRemoteActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:label="@string/tv_remote_title" />
+
+        <activity
+            android:name=".network.TvSetupGuideActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:label="@string/tv_remote_title" />
+
+        <!-- Bluetooth HID Foreground Service — keeps HID registration alive independently
+             of TvRemoteActivity lifecycle, preventing connection drops on MiBox etc.
+             Declared in main so every variant that can launch TvRemoteActivity can start it. -->
+        <service
+            android:name=".network.BluetoothHidService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!-- Transfer Settings (Mobile → TV) -->
+        <activity
+            android:name=".network.TransferSettingsActivity"
+            android:exported="false"
+            android:label="@string/transfer_settings" />
+
+
+        <!-- Transfer Approval (TV side — shown over existing TV UI) -->
+        <activity
+            android:name=".network.TransferApprovalActivity"
+            android:exported="false"
+            android:label="@string/transfer_settings"
+            android:theme="@style/Theme.UltimateFileManager" />
+
+        <!-- Built-in File Viewers -->
+        <activity
+            android:name=".viewer.PresentationViewerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|uiMode" />
+
+        <activity
+            android:name=".viewer.SpreadsheetViewerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|uiMode" />
+
+        <activity
+            android:name=".viewer.TextViewerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".viewer.PdfViewerActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".viewer.EpubViewerActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:exported="false" />
+
+        <activity
+            android:name=".viewer.ZipViewerActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".viewer.SevenZipViewerActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".viewer.ImageViewerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".viewer.ImageCompressActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".viewer.GifCreatorActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".viewer.ExifToolsActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <!-- Tools Hub & Media/Document Tool Suite (Issue #98) -->
+        <activity
+            android:name=".tools.hub.ToolsHubActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+        <activity
+            android:name=".tools.pdf.PdfLockUnlockActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+        <activity
+            android:name=".tools.pdf.PdfEditSignActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+        <activity
+            android:name=".tools.pdf.PdfMergeSplitActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+        <activity
+            android:name=".tools.pdf.PdfPageToolsActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+        <activity
+            android:name=".tools.image.BackgroundRemoverActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+        <activity
+            android:name=".tools.image.ImageOcrActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+        <activity
+            android:name=".tools.image.PhotoQrScannerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+        <activity
+            android:name=".tools.image.PhotoCollageActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+        <activity
+            android:name=".tools.video.VideoToolsActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+        <activity
+            android:name=".tools.audio.AudioConvertActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+        <activity
+            android:name=".tools.audio.AudioToolsActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".viewer.MusicTaggerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".viewer.UFMPlayerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.UFM.Player"
+            android:supportsPictureInPicture="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation|fontScale|locale" />
+
+        <activity
+            android:name=".viewer.SlideShowActivity"
+            android:exported="false"
+            android:theme="@style/Theme.UFM.Player"
+            android:configChanges="orientation|screenSize|uiMode|keyboard|keyboardHidden|navigation|fontScale|locale" />
+
+        <!-- Package Installer Bridge -->
+        <activity
+            android:name=".ui.PackageInstallerActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.UltimateFileManager"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation|fontScale|density">
+            <intent-filter android:priority="1">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/vnd.android.package-archive" />
+            </intent-filter>
+            <!-- XAPK / APKS support - Robust filters matching by extension with any MIME type -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <!-- Modern Suffix matching (API 31+) -->
+                <data android:pathSuffix=".xapk" />
+                <data android:pathSuffix=".apks" />
+                <!-- Legacy Pattern matching (multiple dots workaround) -->
+                <data android:pathPattern=".*\\.xapk" />
+                <data android:pathPattern=".*\\..*\\.xapk" />
+                <data android:pathPattern=".*\\..*\\..*\\.xapk" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.xapk" />
+                <data android:pathPattern=".*\\.apks" />
+                <data android:pathPattern=".*\\..*\\.apks" />
+                <data android:pathPattern=".*\\..*\\..*\\.apks" />
+            </intent-filter>
+        </activity>
+
+        <!-- Recycle Bin -->
+        <activity
+            android:name=".recycle.RecycleBinActivity"
+            android:exported="false"
+            android:label="@string/recycle_bin_title"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation|fontScale|density" />
+        <activity
+            android:name=".recycle.RecycleBinAutoDeleteActivity"
+            android:exported="false"
+            android:label="@string/recycle_bin_auto_delete_duration"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation|fontScale|density" />
+
+        <!-- Sync Feature -->
+        <activity
+            android:name=".sync.SyncManagerActivity"
+            android:exported="false"
+            android:label="Folder Sync" />
+            
+        <activity
+            android:name=".sync.SyncEditActivity"
+            android:exported="false"
+            android:label="Edit Sync" />
+
+        <!-- Advanced Sync Feature -->
+        <activity
+            android:name=".sync.advanced.AdvancedSyncActivity"
+            android:exported="false"
+            android:label="Advanced Sync" />
+        <activity
+            android:name=".sync.advanced.AdvancedSyncEditActivity"
+            android:exported="false"
+            android:label="Edit Advanced Sync" />
+
+        <!-- File Server (FTP/SFTP hosting) -->
+        <activity
+            android:name=".server.ServerHostActivity"
+            android:exported="false"
+            android:label="File Server" />
+
+        <activity
+            android:name=".server.ServerProfileEditActivity"
+            android:exported="false"
+            android:label="Server Profile" />
+
+        <service
+            android:name=".server.FileServerService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
+        <!-- UFM Media Player — Background Playback -->
+        <service
+            android:name=".viewer.UFMPlaybackService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="false" />
+
+        <!-- Required for WorkManager Foreground Service in Android 14+ -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
+        <!-- Keeps file transfers alive during screen-off -->
+        <service
+            android:name=".util.TransferService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
+        <!-- Unified Background Tasks View Page, Service & Notification Action Receiver -->
+        <activity
+            android:name=".tasks.BackgroundTasksActivity"
+            android:exported="false"
+            android:label="@string/background_tasks_title" />
+
+        <service
+            android:name=".tasks.BackgroundTaskService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
+        <receiver
+            android:name=".tasks.BackgroundTaskActionReceiver"
+            android:exported="false" />
+
+        <!-- Keeps Instant Sync folder monitoring alive in background -->
+        <service
+            android:name=".sync.advanced.InstantSyncForegroundService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
+
+        <receiver
+            android:name=".widget.SmartSortWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_smart_sort_info" />
+        </receiver>
+
+        <service
+            android:name=".widget.SmartSortWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+        <service
+            android:name=".widget.SmartSortWidgetExecuteService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
+        <service
+            android:name=".remote.AdbRemoteForegroundService"
+            android:foregroundServiceType="connectedDevice"
+            android:exported="false" />
+
+        <service
+            android:name=".network.AdbSessionForegroundService"
+            android:foregroundServiceType="connectedDevice"
+            android:exported="false" />
+
+        <receiver
+            android:name=".network.AdbDisconnectReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".network.LocalAdbPairingService"
+            android:foregroundServiceType="connectedDevice"
+            android:exported="false" />
+
+        <receiver
+            android:name=".network.LocalAdbPairingReceiver"
+            android:exported="false" />
+
+        <!-- Quick Settings Tiles for FTP and SFTP (enabled programmatically via Settings) -->
+        <service
+            android:name=".widget.FtpTileService"
+            android:icon="@drawable/ic_ufm_ftp"
+            android:label="@string/settings_ftp_tile_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".widget.SftpTileService"
+            android:icon="@drawable/ic_ufm_sftp"
+            android:label="@string/settings_sftp_tile_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".widget.DlnaTileService"
+            android:icon="@drawable/ic_dlna"
+            android:label="@string/settings_dlna_tile_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".server.DlnaServerSettingsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode|fontScale|locale|smallestScreenSize" />
+
+        <!-- DLNA Host (dedicated DLNA management screen) -->
+        <activity
+            android:name=".server.DlnaHostActivity"
+            android:exported="false"
+            android:label="@string/dlna_host_title"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode|fontScale|locale|smallestScreenSize" />
+
+        <!-- Boot & App Update Receiver for InstantSyncWatcher -->
+        <receiver
+            android:name=".receiver.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Bookmark Launcher Widget (Mobile) -->
+        <receiver
+            android:name=".widget.BookmarkWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_bookmark_info" />
+        </receiver>
+
+        <service
+            android:name=".widget.BookmarkWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+        <!-- FTP/SFTP Toggle Widget (Mobile) -->
+        <receiver
+            android:name=".widget.FtpSftpWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_ftp_sftp_info" />
+        </receiver>
+
+        <!-- Download Manager (Unified Torrent, Magnet & HTTP/HTTPS downloads) -->
+        <activity
+            android:name=".download.DownloadManagerActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:label="@string/download_manager_title"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="magnet" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:mimeType="application/x-bittorrent" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+                <data android:host="*" />
+                <data android:pathPattern=".*\\.torrent" />
+            </intent-filter>
+        </activity>
+
+        <!-- Transparent Smart Link Router (1DM-style: downloadable links -> DownloadManager, web pages -> Fallback Browser) -->
+        <activity
+            android:name=".download.HttpLinkRouterActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- Opt-in System-Wide HTTP/HTTPS Download Interceptor & Smart Link Router (disabled by default) -->
+        <activity-alias
+            android:name=".download.HttpDownloadInterceptAlias"
+            android:targetActivity=".download.HttpLinkRouterActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/download_intercept_chooser_label">
+            <!-- 1. Full HTTP/HTTPS handler (qualifies for Default Browser role to intercept links from WhatsApp & all apps) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+
+            <!-- 2. Downloadable HTTP/HTTPS links with explicit MIME type (from browsers delegating downloads) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip-compressed" />
+                <data android:mimeType="application/x-rar-compressed" />
+                <data android:mimeType="application/vnd.rar" />
+                <data android:mimeType="application/x-7z-compressed" />
+                <data android:mimeType="application/x-tar" />
+                <data android:mimeType="application/gzip" />
+                <data android:mimeType="application/x-gzip" />
+                <data android:mimeType="application/x-bzip2" />
+                <data android:mimeType="application/x-xz" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/vnd.android.package-archive" />
+                <data android:mimeType="application/x-msdownload" />
+                <data android:mimeType="application/x-apple-diskimage" />
+                <data android:mimeType="application/vnd.debian.binary-package" />
+                <data android:mimeType="application/x-rpm" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="application/msword" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                <data android:mimeType="application/vnd.ms-excel" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                <data android:mimeType="application/vnd.ms-powerpoint" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation" />
+                <data android:mimeType="application/epub+zip" />
+                <data android:mimeType="text/csv" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="application/x-iso9660-image" />
+            </intent-filter>
+
+            <!-- 3. Share menu target ("Download with UFM") for any HTTP/HTTPS URL -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name=".download.RemoteDownloadManagerActivity"
+            android:exported="false"
+            android:label="@string/download_manager_title"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".download.DownloadSettingsActivity"
+            android:exported="false"
+            android:label="@string/download_settings_title"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name=".download.DownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <receiver
+            android:name=".download.DownloadActionReceiver"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
