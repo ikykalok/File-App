@@ -109,12 +109,12 @@ val effectiveAppVersionName = appVersionName
 
 android {
     namespace = "za.kilowatch.ultimatefilemanager"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.ikykalok.File"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = 36
         versionCode = effectiveAppVersionCode
         versionName = effectiveAppVersionName
 
