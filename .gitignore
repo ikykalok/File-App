@@ -56,13 +56,13 @@ screenshots/
 !/scripts/build_ffmpeg.sh
 !/scripts/build_mpv_android.sh
 !/scripts/extract_release_notes.sh
-server/
-URL/
+/server/
+/URL/
 /Amazon Store/
-WEBSITE/
+/WEBSITE/
 .gemini/
-images/
-Emulator/
+/images/
+/Emulator/
 
 # ── 🔴 SENSITIVE: Signing Configuration ──────────────────────
 # If you have a keystore.properties or signing.properties, block them:

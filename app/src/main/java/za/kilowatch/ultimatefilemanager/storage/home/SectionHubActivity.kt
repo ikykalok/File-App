@@ -303,7 +303,7 @@ private fun StorageHubContent(context: Context, allTiles: List<StorageItem>) {
                         if (loc != null) {
                             context.startActivity(
                                 Intent(context, FileBrowserActivity::class.java).apply {
-                                    putExtra(FileBrowserActivity.EXTRA_MOUNT_PATH, loc.uriString)
+                                    putExtra(FileBrowserActivity.EXTRA_MOUNT_PATH, loc.treeUriString)
                                     putExtra(FileBrowserActivity.EXTRA_STORAGE_LABEL, item.label)
                                     putExtra(FileBrowserActivity.EXTRA_STORAGE_ID, loc.id)
                                     putExtra(FileBrowserActivity.EXTRA_STORAGE_TYPE, "SAF")
