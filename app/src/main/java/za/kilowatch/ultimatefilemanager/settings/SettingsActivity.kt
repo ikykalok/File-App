@@ -86,6 +86,11 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var switchCrashReport: SwitchMaterial
     private lateinit var txtCrashReportSubtitle: TextView
 
+    private var cardAllFilesAccess: View? = null
+    private var dividerAllFilesAccess: View? = null
+    private var switchAllFilesAccess: SwitchMaterial? = null
+    private var txtAllFilesAccessSubtitle: TextView? = null
+
     private var cardRootAccess: View? = null
     private var dividerRootAccess: View? = null
     private var switchRootAccess: SwitchMaterial? = null
@@ -2958,10 +2963,10 @@ class SettingsActivity : AppCompatActivity() {
         tv.text = when (wp.source) {
             za.kilowatch.ultimatefilemanager.canvas.WallpaperSource.THEME_DEFAULT ->
                 getString(R.string.settings_wallpaper_subtitle)
-            za.kilowatch.ultimatefilemanager.canvas.WallpaperSource.SOLID_COLOR -> "Custom solid color"
-            za.kilowatch.ultimatefilemanager.canvas.WallpaperSource.GRADIENT_PRESET -> "Custom gradient preset"
+            za.kilowatch.ultimatefilemanager.canvas.WallpaperSource.BUILTIN -> "Built-in wallpaper"
+            za.kilowatch.ultimatefilemanager.canvas.WallpaperSource.SOLID_OR_GRADIENT -> "Custom solid or gradient"
+            za.kilowatch.ultimatefilemanager.canvas.WallpaperSource.SYSTEM_WALLPAPER -> "System wallpaper"
             za.kilowatch.ultimatefilemanager.canvas.WallpaperSource.GALLERY_IMAGE -> "Custom gallery image"
-            za.kilowatch.ultimatefilemanager.canvas.WallpaperSource.CUSTOM_CANVAS -> "Custom canvas backdrop"
         }
     }
 

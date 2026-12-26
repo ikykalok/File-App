@@ -46,6 +46,7 @@ class DlnaHostActivity : AppCompatActivity() {
     private lateinit var txtDlnaIndexStatus: TextView
     private lateinit var btnDlnaRescan: MaterialButton
 
+    private val isTv: Boolean get() = DeviceUtils.isTvDevice(this)
     private var handledFontChange = false
     private var handledLocaleChange = false
     private var pendingActionType: String? = null

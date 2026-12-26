@@ -94,6 +94,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 import kotlinx.coroutines.delay
 import za.kilowatch.ultimatefilemanager.network.LocalNetworkPermissionManager
 import za.kilowatch.ultimatefilemanager.network.NetworkBrowserActivity
@@ -109,7 +112,7 @@ import za.kilowatch.ultimatefilemanager.settings.LongPressDurationManager
 import za.kilowatch.ultimatefilemanager.settings.PlayerPreferencesManager
 import za.kilowatch.ultimatefilemanager.settings.ScrollingTextPreferenceManager
 import za.kilowatch.ultimatefilemanager.settings.ThemeHelper
-import za.kilowatch.ultimatefilemanager.settings.VideoEngineType
+import za.kilowatch.ultimatefilemanager.viewer.engine.VideoEngineType
 import za.kilowatch.ultimatefilemanager.storage.FileBrowserActivity
 import za.kilowatch.ultimatefilemanager.storage.LastLocationManager
 import za.kilowatch.ultimatefilemanager.storage.MainMenuViewModeManager
@@ -417,15 +420,17 @@ class WelcomeActivity : AppCompatActivity() {
     private fun navigateToConfiguredStartScreen(useFadeTransition: Boolean) {
         val startScreenId = DefaultStartScreenPreferenceManager.getStartScreenId(this)
         if (startScreenId == DefaultStartScreenPreferenceManager.ID_LAST_OPENED) {
-            val resolved = LastLocationManager.resolveStartupIntent(this)
-            if (resolved != null) {
-                val mainIntent = Intent(this, StorageBrowserActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                }
-                startActivities(arrayOf(mainIntent, resolved))
-                finish()
-                return
+            val resolved = LastLocationManager.resolveStartIntent(this)
+            val mainIntent = Intent(this, StorageBrowserActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             }
+            if (resolved.component?.className != StorageBrowserActivity::class.java.name) {
+                startActivities(arrayOf(mainIntent, resolved))
+            } else {
+                startActivity(mainIntent)
+            }
+            finish()
+            return
         }
 
         var intent: Intent? = null

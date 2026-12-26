@@ -58,6 +58,7 @@ class DlnaServerSettingsActivity : AppCompatActivity() {
     private lateinit var btnAddFolder: MaterialButton
     private lateinit var btnSave: MaterialButton
 
+    private val isTv: Boolean get() = za.kilowatch.ultimatefilemanager.util.DeviceUtils.isTvDevice(this)
     private var handledFontChange = false
     private var handledLocaleChange = false
 
