@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="14dp"
+    android:layout_height="14dp"
+    android:layout_gravity="center_vertical"
+    android:layout_marginHorizontal="1dp"
+    android:src="@drawable/ic_chevron_right_small"
+    android:alpha="0.45"
+    android:contentDescription="@null"
+    app:tint="@color/mobile_text_secondary" />

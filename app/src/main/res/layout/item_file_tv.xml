@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardFile"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/tv_file_item_height"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="false"
+    android:background="@drawable/selector_tv_list_item">
+    <!-- Usage-bars wash: very low opacity tint scaled horizontally by percentage (hidden unless Storage Usage Bars active) -->
+    <View
+        android:id="@+id/viewUsageWash"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_usage_wash"
+        android:visibility="gone"
+        android:importantForAccessibility="no"
+        android:focusable="false" />
+
+    <LinearLayout
+        android:id="@+id/layoutFileRow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/margin_md"
+        android:gravity="center_vertical"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Selection Checkbox (hidden by default) -->
+        <androidx.appcompat.widget.AppCompatCheckBox
+            android:id="@+id/checkSelect"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="@dimen/margin_sm"
+            android:buttonTint="?attr/ufmFocusAccent"
+            android:visibility="gone"
+            android:clickable="false"
+            android:focusable="false"
+            tools:visibility="visible" />
+
+        <!-- File/Folder Icon in glass circle -->
+        <FrameLayout
+            android:id="@+id/iconContainer"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_glass_card"
+            android:padding="8dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:transitionName="file_icon_placeholder">
+
+            <ImageView
+                android:id="@+id/imgFileIcon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_file_icon"
+                app:tint="@color/tv_accent"
+                tools:src="@drawable/ic_folder" />
+
+            <!-- Indexed Badge (Lightning Bolt) -->
+            <ImageView
+                android:id="@+id/imgIndexedBadge"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="bottom|end"
+                android:src="@drawable/ic_lightning"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <!-- Clipboard Badging (Cut / Copy Bubble) -->
+            <ImageView
+                android:id="@+id/imgClipboardBadge"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="-2dp"
+                android:layout_marginStart="-2dp"
+                android:padding="3dp"
+                android:elevation="4dp"
+                android:visibility="gone"
+                tools:background="@drawable/bg_badge_bubble_cut"
+                tools:src="@drawable/ic_cut"
+                tools:visibility="visible" />
+        </FrameLayout>
+
+        <!-- Name + Info -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="@dimen/margin_md">
+
+            <TextView
+                android:id="@+id/txtFileName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="20sp"
+                android:fontFamily="sans-serif-medium"
+                android:ellipsize="end"
+                android:maxLines="1"
+                tools:text="Documents" />
+
+            <TextView
+                android:id="@+id/txtFileInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="14sp"
+                android:layout_marginTop="2dp"
+                android:maxLines="2"
+                android:ellipsize="end"
+                tools:text="12 items · Modified 2 hours ago" />
+            <!-- Usage bar: thin rounded bar, 0..1000 scale (hidden unless Storage Usage Bars active) -->
+            <ProgressBar
+                android:id="@+id/barUsage"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_marginTop="4dp"
+                android:max="1000"
+                android:progressDrawable="@drawable/usage_bar_progress"
+                android:visibility="gone"
+                android:importantForAccessibility="no"
+                android:focusable="false" />
+        </LinearLayout>
+
+                <!-- Usage percentage pill (tabular numbers so values align down the list) -->
+        <TextView
+            android:id="@+id/txtUsagePercent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/margin_sm"
+            android:fontFeatureSettings="tnum"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif-medium"
+            android:visibility="gone"
+            android:importantForAccessibility="no"
+            android:focusable="false"
+            tools:text="42.5%"
+            tools:visibility="visible" />
+        <!-- Size -->
+        <TextView
+            android:id="@+id/txtFileSize"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/tv_text_hint"
+            android:textSize="16sp"
+            android:layout_marginEnd="@dimen/margin_sm"
+            tools:text="4.2 MB" />
+
+        <!-- Toggle switch (shown only for toggle items, right side) -->
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/switchToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <!-- Pinned Badge -->
+        <ImageView
+            android:id="@+id/imgPinnedBadge"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_paperclip"
+            android:alpha="0.8"
+            android:layout_marginEnd="@dimen/margin_sm"
+            android:visibility="gone"
+            app:tint="@color/tv_text_secondary"
+            tools:visibility="visible" />
+
+        <!-- Protected Badge -->
+        <ImageView
+            android:id="@+id/imgProtectedBadge"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_shield_protected"
+            android:alpha="0.8"
+            android:layout_marginEnd="@dimen/margin_sm"
+            android:visibility="gone"
+            app:tint="@color/tv_text_secondary"
+            tools:visibility="visible" />
+
+        <!-- Hidden Badge -->
+        <ImageView
+            android:id="@+id/imgHiddenBadge"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_eye_off"
+            android:alpha="0.5"
+            android:layout_marginEnd="@dimen/margin_sm"
+            android:visibility="gone"
+            app:tint="@color/tv_text_secondary"
+            tools:visibility="visible" />
+
+        <!-- Indexed badge removed: folder shows only indexed items -->
+
+        <!-- Focus chevron (always visible, highlights on focus) -->
+        <ImageView
+            android:id="@+id/imgChevron"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_arrow_back"
+            android:rotation="180"
+            android:alpha="0.4"
+            app:tint="@color/tv_text_secondary"
+            android:contentDescription="@null" />
+
+    </LinearLayout>
+
+    <!-- Bottom divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@color/tv_divider" />
+
+</FrameLayout>

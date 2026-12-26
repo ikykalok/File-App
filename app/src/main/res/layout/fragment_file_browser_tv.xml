@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- TV Header Bar -->
+    <LinearLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/tv_safe_horizontal"
+        android:background="@color/tv_glass_white_10"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Back Button -->
+        <ImageView
+            android:id="@+id/btnTvBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="@string/back"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:background="@drawable/selector_tv_icon_btn"
+            app:tint="@color/tv_text_primary" />
+
+        <View
+            android:id="@+id/divider_back"
+            android:layout_width="1.5dp"
+            android:layout_height="32dp"
+            android:layout_marginHorizontal="12dp"
+            android:background="@color/tv_divider" />
+
+        <!-- Breadcrumb / Title -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginHorizontal="@dimen/margin_md">
+
+            <TextView
+                android:id="@+id/txtTvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="22sp"
+                android:fontFamily="sans-serif-black"
+                android:maxLines="1"
+                android:ellipsize="end"
+                tools:text="Internal Storage" />
+
+            <TextView
+                android:id="@+id/txtTvSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:ellipsize="middle"
+                tools:text="/storage/emulated/0" />
+        </LinearLayout>
+
+        <!-- Sort Button -->
+        <ImageView
+            android:id="@+id/btnSort"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="10dp"
+            android:layout_marginEnd="4dp"
+            android:src="@drawable/ic_sort"
+            android:contentDescription="@string/sort_and_filter"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:background="@drawable/selector_tv_icon_btn"
+            app:tint="@color/tv_text_primary" />
+
+        <!-- View Toggle Button (TV) -->
+        <ImageView
+            android:id="@+id/btnViewToggle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="10dp"
+            android:layout_marginEnd="4dp"
+            android:src="@drawable/ic_view_list"
+            android:contentDescription="@string/view_mode"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:background="@drawable/selector_tv_icon_btn"
+            app:tint="@color/tv_text_primary" />
+
+        <!-- Create New -->
+        <ImageView
+            android:id="@+id/btnCreateNew"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="10dp"
+            android:layout_marginEnd="4dp"
+            android:src="@drawable/ic_create_new"
+            android:contentDescription="@string/cd_create_new"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:background="@drawable/selector_tv_icon_btn"
+            app:tint="@color/tv_text_primary" />
+
+        <!-- Drive Picker -->
+        <ImageView
+            android:id="@+id/btnDrivePicker"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_storage_internal"
+            android:contentDescription="@string/select_storage"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:background="@drawable/selector_tv_icon_btn"
+            app:tint="@color/tv_text_primary" />
+
+        <ImageView
+            android:id="@+id/btnSearchToggle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_search"
+            android:contentDescription="@string/search"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:background="@drawable/selector_tv_icon_btn"
+            app:tint="@color/tv_text_primary" />
+
+        <!-- Close Twin Window -->
+        <ImageView
+            android:id="@+id/btnCloseTwin"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="10dp"
+            android:layout_marginEnd="4dp"
+            android:src="@drawable/ic_twin_window_off"
+            android:contentDescription="@string/close_twin_window"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:background="@drawable/selector_tv_icon_btn"
+            android:visibility="gone"
+            app:tint="@color/tv_text_primary" />
+
+        <!-- Apps Switch icon (added to match Mobile/Compact) -->
+        <ImageView
+            android:id="@+id/btnAppsSwitch"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_apps"
+            android:contentDescription="@string/perm_query_apps_title"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:background="@drawable/selector_tv_icon_btn"
+            android:visibility="gone"
+            app:tint="@color/tv_text_primary" />
+
+        <ImageView
+            android:id="@+id/btnRefreshIndex"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="10dp"
+            android:layout_marginEnd="4dp"
+            android:src="@drawable/ic_refresh_custom"
+            android:contentDescription="@string/refresh"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:background="@drawable/selector_tv_icon_btn"
+            app:tint="@color/tv_text_primary" />
+
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/barrier_top_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="headerLayout,layoutSelectionBar" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/barrier_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="headerLayout,layoutSelectionBar,layoutSearchRow" />
+
+    <!-- Search Row (TV) -->
+    <LinearLayout
+        android:id="@+id/layoutSearchRow"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/tv_safe_horizontal"
+        android:background="#1AFFFFFF"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/barrier_top_bar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:visibility="visible">
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:src="@drawable/ic_search"
+            app:tint="@color/tv_text_primary" />
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="32dp"
+            android:layout_marginHorizontal="16dp"
+            android:background="#4DFFFFFF" />
+
+        <EditText
+            android:id="@+id/edtSearch"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="@string/type_here_to_search"
+            android:textColor="@color/tv_text_primary"
+            android:textColorHint="@color/tv_text_secondary"
+            android:textSize="20sp"
+            android:paddingVertical="8dp"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:focusable="true" />
+
+        <ImageView
+            android:id="@+id/btnSearchClear"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:src="@drawable/ic_close"
+            android:contentDescription="@string/search_clear"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/selector_tv_icon_btn"
+            app:tint="@color/tv_text_primary"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+    </LinearLayout>
+
+    <!-- Single 72dp Contextual Selection Header (replaces headerLayout in-place during selection mode) -->
+    <include
+        layout="@layout/view_tv_selection_header"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- File List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerFiles"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/tv_safe_horizontal"
+        android:paddingVertical="@dimen/margin_sm"
+        android:paddingBottom="120dp"
+        app:layout_constraintTop_toBottomOf="@id/barrier_header"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:listitem="@layout/item_file_tv" />
+
+    <!-- Paste FAB -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabPaste"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_md"
+        android:text="@string/action_paste"
+        android:textColor="@color/white"
+        app:icon="@drawable/ic_paste"
+        app:iconTint="@color/white"
+        app:backgroundTint="@color/tv_accent"
+        android:visibility="gone"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Empty State — Lottie animation + label (replicated from mobile) -->
+    <LinearLayout
+        android:id="@+id/layoutEmpty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/barrier_header"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ViewStub
+            android:id="@+id/stubLottieEmptyFolder"
+            android:inflatedId="@+id/lottieEmptyFolder"
+            android:layout="@layout/view_lottie_empty_folder"
+            android:layout_width="140dp"
+            android:layout_height="140dp" />
+
+        <TextView
+            android:id="@+id/txtEmptyFolder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_sm"
+            android:text="@string/file_empty_folder"
+            android:textColor="@color/tv_text_hint"
+            android:textSize="@dimen/tv_text_sm"
+            android:textAlignment="center" />
+
+        <LinearLayout
+            android:id="@+id/layoutProtectedPrompt"
+            android:layout_width="360dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_md"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txtProtectedTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/protected_folder_title"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textAlignment="center" />
+
+            <TextView
+                android:id="@+id/txtProtectedDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/protected_folder_desc"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="@dimen/tv_text_sm"
+                android:textAlignment="center" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEnableElevated"
+                app:backgroundTint="@null"
+                android:textColor="@color/tv_button_text_selector"
+                android:focusable="true"
+                android:background="@drawable/selector_tv_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/protected_folder_btn_shizuku"
+                app:icon="@drawable/ic_shield_protected" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGrantSaf"
+                style="@style/Widget.Material3.Button"
+                app:backgroundTint="@null"
+                android:textColor="@color/tv_button_text_selector"
+                android:focusable="true"
+                android:background="@drawable/selector_tv_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/protected_folder_btn_saf" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Twin Window Action Pills (TV Version) -->
+    <HorizontalScrollView
+        android:id="@+id/layoutActionPillsScroll"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:visibility="gone"
+        android:layout_marginBottom="24dp"
+        android:elevation="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/layoutActionPills"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:background="@drawable/bg_dialog_glass"
+            android:gravity="center">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPillCopy"
+                style="@style/Widget.Material3.Button"
+                app:backgroundTint="@null"
+                android:textColor="@color/tv_button_text_selector"
+                android:background="@drawable/selector_tv_button"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:layout_marginEnd="16dp"
+                android:paddingHorizontal="24dp"
+                android:text="@string/action_copy"
+                android:textSize="18sp"
+                android:focusable="true"
+                android:nextFocusRight="@+id/btnPillMove"
+                app:icon="@drawable/ic_copy"
+                app:iconSize="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPillMove"
+                style="@style/Widget.Material3.Button"
+                app:backgroundTint="@null"
+                android:textColor="@color/tv_button_text_selector"
+                android:background="@drawable/selector_tv_button"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:layout_marginEnd="16dp"
+                android:paddingHorizontal="24dp"
+                android:text="@string/action_move"
+                android:textSize="18sp"
+                android:focusable="true"
+                android:clickable="true"
+                android:nextFocusLeft="@+id/btnPillCopy"
+                android:nextFocusRight="@+id/btnPillDelete"
+                app:icon="@drawable/ic_move"
+                app:iconSize="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPillDelete"
+                style="@style/Widget.Material3.Button"
+                app:backgroundTint="@null"
+                android:background="@drawable/selector_tv_button_danger"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:paddingHorizontal="24dp"
+                android:text="@string/action_delete"
+                android:textSize="18sp"
+                android:focusable="true"
+                android:nextFocusLeft="@+id/btnPillMove"
+                app:icon="@drawable/ic_delete"
+                app:iconSize="24dp"
+                app:iconTint="?attr/ufmDenied"
+                android:textColor="@android:color/white" />
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,1477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Network Share Edit Activity — TV Standard
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_tv_gradient"
+    tools:context=".network.NetworkShareEditActivity">
+
+    <!-- TV Header -->
+    <LinearLayout
+        android:id="@+id/layerHeader"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="32dp"
+        android:background="@color/tv_glass_white_10"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_arrow_back"
+            android:background="@drawable/selector_tv_icon_btn"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:clickable="true"
+            android:contentDescription="@string/cd_back"
+            app:tint="@color/tv_text_primary" />
+
+        <TextView
+            android:id="@+id/txtToolbarTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="20dp"
+            android:text="@string/network_edit_title_add"
+            android:textColor="@color/tv_text_primary"
+            android:textSize="22sp"
+            android:fontFamily="sans-serif-black" />
+    </LinearLayout>
+
+    <!-- Two-column scrollable form on TV -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="32dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp"
+        android:gravity="top"
+        app:layout_constraintTop_toBottomOf="@id/layerHeader"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Left Column: Protocol Type + Connection Fields -->
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="12dp"
+            android:scrollbars="vertical"
+            android:fadeScrollbars="true"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Android 17 Local Network Permission Recovery Banner -->
+                <include layout="@layout/item_banner_local_network_permission_tv" />
+
+                <!-- 1. TV Protocol Selector Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/tv_glass_white_10"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/tv_glass_border">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/network_field_type"
+                            android:textColor="@color/tv_accent"
+                            android:textSize="12.5sp"
+                            android:fontFamily="sans-serif-black"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.05"
+                            android:layout_marginBottom="10dp" />
+
+                        <!-- Protocol Buttons Row 1: SMB, FTP, SFTP -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/chipSmb"
+                                style="@style/Widget.Material3.Button"
+                                android:background="@drawable/selector_tv_button"
+                                android:layout_width="0dp"
+                                android:layout_height="52dp"
+                                android:layout_weight="1"
+                                android:layout_margin="3dp"
+                                android:text="@string/network_type_smb"
+                                android:textSize="13sp"
+                                android:maxLines="1"
+                                android:ellipsize="end"
+                                app:icon="@drawable/ic_network"
+                                android:checkable="true"
+                                android:checked="true"
+                                app:backgroundTint="@null"
+                                app:iconTint="@color/tv_button_text_selector"
+                                android:textColor="@color/tv_button_text_selector"
+                                app:iconGravity="textStart"
+                                android:gravity="center"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="@color/tv_glass_border"
+                                android:focusable="true"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/chipFtp"
+                                style="@style/Widget.Material3.Button"
+                                android:background="@drawable/selector_tv_button"
+                                android:layout_width="0dp"
+                                android:layout_height="52dp"
+                                android:layout_weight="1"
+                                android:layout_margin="3dp"
+                                android:text="@string/network_type_ftp"
+                                android:textSize="13sp"
+                                android:maxLines="1"
+                                android:ellipsize="end"
+                                app:icon="@drawable/ic_remote_manage"
+                                android:checkable="true"
+                                app:backgroundTint="@null"
+                                app:iconTint="@color/tv_button_text_selector"
+                                android:textColor="@color/tv_button_text_selector"
+                                app:iconGravity="textStart"
+                                android:gravity="center"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="@color/tv_glass_border"
+                                android:focusable="true"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/chipSftp"
+                                style="@style/Widget.Material3.Button"
+                                android:background="@drawable/selector_tv_button"
+                                android:layout_width="0dp"
+                                android:layout_height="52dp"
+                                android:layout_weight="1"
+                                android:layout_margin="3dp"
+                                android:text="@string/network_type_sftp"
+                                android:textSize="13sp"
+                                android:maxLines="1"
+                                android:ellipsize="end"
+                                app:icon="@drawable/ic_lock"
+                                android:checkable="true"
+                                app:backgroundTint="@null"
+                                app:iconTint="@color/tv_button_text_selector"
+                                android:textColor="@color/tv_button_text_selector"
+                                app:iconGravity="textStart"
+                                android:gravity="center"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="@color/tv_glass_border"
+                                android:focusable="true"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp" />
+                        </LinearLayout>
+
+                        <!-- Protocol Buttons Row 2: SCP, NFS, DLNA -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/chipScp"
+                                style="@style/Widget.Material3.Button"
+                                android:background="@drawable/selector_tv_button"
+                                android:layout_width="0dp"
+                                android:layout_height="52dp"
+                                android:layout_weight="1"
+                                android:layout_margin="3dp"
+                                android:text="@string/network_type_scp"
+                                android:textSize="13sp"
+                                android:maxLines="1"
+                                android:ellipsize="end"
+                                app:icon="@drawable/ic_terminal"
+                                android:checkable="true"
+                                app:backgroundTint="@null"
+                                app:iconTint="@color/tv_button_text_selector"
+                                android:textColor="@color/tv_button_text_selector"
+                                app:iconGravity="textStart"
+                                android:gravity="center"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="@color/tv_glass_border"
+                                android:focusable="true"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/chipNfs"
+                                style="@style/Widget.Material3.Button"
+                                android:background="@drawable/selector_tv_button"
+                                android:layout_width="0dp"
+                                android:layout_height="52dp"
+                                android:layout_weight="1"
+                                android:layout_margin="3dp"
+                                android:text="@string/network_type_nfs"
+                                android:textSize="13sp"
+                                android:maxLines="1"
+                                android:ellipsize="end"
+                                app:icon="@drawable/ic_nfs"
+                                android:checkable="true"
+                                app:backgroundTint="@null"
+                                app:iconTint="@color/tv_button_text_selector"
+                                android:textColor="@color/tv_button_text_selector"
+                                app:iconGravity="textStart"
+                                android:gravity="center"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="@color/tv_glass_border"
+                                android:focusable="true"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/chipDlna"
+                                style="@style/Widget.Material3.Button"
+                                android:background="@drawable/selector_tv_button"
+                                android:layout_width="0dp"
+                                android:layout_height="52dp"
+                                android:layout_weight="1"
+                                android:layout_margin="3dp"
+                                android:text="@string/network_type_dlna"
+                                android:textSize="13sp"
+                                android:maxLines="1"
+                                android:ellipsize="end"
+                                app:icon="@drawable/ic_dlna"
+                                android:checkable="true"
+                                app:backgroundTint="@null"
+                                app:iconTint="@color/tv_button_text_selector"
+                                android:textColor="@color/tv_button_text_selector"
+                                app:iconGravity="textStart"
+                                android:gravity="center"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="@color/tv_glass_border"
+                                android:focusable="true"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 2. TV Connection Fields Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/tv_glass_white_10"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/tv_glass_border">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/network_field_name"
+                            android:textColor="@color/tv_accent"
+                            android:textSize="12.5sp"
+                            android:fontFamily="sans-serif-black"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.05"
+                            android:layout_marginBottom="10dp" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:hint="@string/network_field_name"
+                            android:textColorHint="@color/tv_text_primary"
+                            app:hintTextColor="@color/tv_text_primary"
+                            app:boxStrokeColor="@color/tv_accent">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etName"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/tv_text_primary"
+                                android:textColorHint="@color/tv_text_primary"
+                                android:focusable="true"
+                                android:imeOptions="actionNext" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <!-- DLNA Device Picker -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSelectDlnaDevice"
+                            style="@style/Widget.Material3.Button"
+                            app:backgroundTint="@null"
+                            android:background="@drawable/selector_tv_button"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginBottom="8dp"
+                            android:text="@string/dlna_scan_network"
+                            android:textColor="@color/tv_button_text_selector"
+                            android:visibility="gone"
+                            android:focusable="true"
+                            app:icon="@drawable/ic_dlna"
+                            app:iconTint="@color/tv_button_text_selector"
+                            app:iconGravity="textStart"
+                            app:cornerRadius="12dp"
+                            app:strokeColor="@color/tv_glass_border" />
+
+                        <TextView
+                            android:id="@+id/txtDlnaSelectedDevice"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:textColor="@color/tv_text_secondary"
+                            android:textSize="13sp"
+                            android:visibility="gone" />
+
+                        <!-- SMB Connection Type (Share / Server) -->
+                        <LinearLayout
+                            android:id="@+id/layerSmbConnectionType"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginBottom="12dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/network_field_connection_type"
+                                android:textColor="@color/tv_text_secondary"
+                                android:textSize="12sp"
+                                android:layout_marginBottom="6dp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipSmbShare"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="3dp"
+                                    android:text="@string/network_conn_type_share"
+                                    android:textSize="12.5sp"
+                                    android:maxLines="1"
+                                    android:ellipsize="end"
+                                    android:checkable="true"
+                                    android:checked="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp"
+                                    android:paddingStart="4dp"
+                                    android:paddingEnd="4dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipSmbServer"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="3dp"
+                                    android:text="@string/network_conn_type_server"
+                                    android:textSize="12.5sp"
+                                    android:maxLines="1"
+                                    android:ellipsize="end"
+                                    android:checkable="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp"
+                                    android:paddingStart="4dp"
+                                    android:paddingEnd="4dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Host field + Scan button -->
+                        <LinearLayout
+                            android:id="@+id/layerHost"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="12dp">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:hint="@string/network_field_host"
+                                android:textColorHint="@color/tv_text_hint"
+                                app:hintTextColor="@color/tv_text_hint"
+                                app:boxBackgroundColor="@android:color/transparent"
+                                app:boxStrokeColor="@color/tv_accent">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/etHost"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/tv_text_primary"
+                                    android:textColorHint="@color/tv_text_hint"
+                                    android:inputType="textUri"
+                                    android:focusable="true"
+                                    android:imeOptions="actionNext" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <ImageButton
+                                android:id="@+id/btnScanHosts"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/selector_tv_icon_btn"
+                                android:src="@drawable/ic_search"
+                                android:contentDescription="@string/smb_cd_scan"
+                                android:focusable="true"
+                                app:tint="@color/selector_tv_smb_icon_tint" />
+
+                            <ImageButton
+                                android:id="@+id/btnScanNfsHosts"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/selector_tv_icon_btn"
+                                android:src="@drawable/ic_search"
+                                android:contentDescription="@string/nfs_scan_btn"
+                                android:visibility="gone"
+                                android:focusable="true"
+                                app:tint="@color/selector_tv_smb_icon_tint" />
+                        </LinearLayout>
+
+                        <!-- Port Field -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/layerPort"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:hint="@string/network_field_port"
+                            android:textColorHint="@color/tv_text_hint"
+                            app:hintTextColor="@color/tv_text_hint"
+                            app:placeholderTextColor="@color/tv_text_hint"
+                            app:boxBackgroundColor="@android:color/transparent"
+                            app:boxStrokeColor="@color/tv_accent">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etPort"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/tv_text_primary"
+                                android:textColorHint="@color/tv_text_hint"
+                                android:inputType="number"
+                                android:focusable="true"
+                                android:imeOptions="actionNext" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:id="@+id/txtHostKeyFingerprint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/tv_button_text_selector"
+                            android:textSize="14sp"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="10dp"
+                            android:layout_marginBottom="12dp"
+                            android:visibility="gone"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:background="@drawable/selector_tv_button"
+                            android:text="@string/ssh_host_key_not_verified" />
+
+                        <!-- Remote Path Field + Browse Button -->
+                        <LinearLayout
+                            android:id="@+id/layerPath"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:hint="@string/network_field_path"
+                                android:textColorHint="@color/tv_text_hint"
+                                app:hintTextColor="@color/tv_text_hint"
+                                app:boxBackgroundColor="@android:color/transparent"
+                                app:boxStrokeColor="@color/tv_accent">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/etPath"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/tv_text_primary"
+                                    android:textColorHint="@color/tv_text_hint"
+                                    android:inputType="textUri"
+                                    android:focusable="true" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <ImageButton
+                                android:id="@+id/btnBrowseShares"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/selector_tv_icon_btn"
+                                android:src="@drawable/ic_folder"
+                                android:contentDescription="@string/smb_cd_browse_shares"
+                                android:focusable="true"
+                                app:tint="@color/selector_tv_smb_icon_tint" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Right Column: Credentials + Options + Test & Save -->
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:scrollbars="vertical"
+            android:fadeScrollbars="true"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- 3. TV Credentials Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardCredentials"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/tv_glass_white_10"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/tv_glass_border">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/network_section_credentials"
+                            android:textColor="@color/tv_accent"
+                            android:textSize="12.5sp"
+                            android:fontFamily="sans-serif-black"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.05"
+                            android:layout_marginBottom="10dp" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilUsername"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:hint="@string/network_field_username"
+                            android:textColorHint="@color/tv_text_primary"
+                            app:hintTextColor="@color/tv_text_primary"
+                            app:boxStrokeColor="@color/tv_accent">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etUsername"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/tv_text_primary"
+                                android:textColorHint="@color/tv_text_primary"
+                                android:focusable="true"
+                                android:imeOptions="actionNext" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilPassword"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:hint="@string/network_field_password"
+                            app:endIconMode="password_toggle"
+                            android:textColorHint="@color/tv_text_primary"
+                            app:hintTextColor="@color/tv_text_primary"
+                            app:boxStrokeColor="@color/tv_accent">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etPassword"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/tv_text_primary"
+                                android:textColorHint="@color/tv_text_primary"
+                                android:inputType="textPassword"
+                                android:focusable="true"
+                                android:imeOptions="actionNext" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilDomain"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:hint="@string/network_field_domain"
+                            android:textColorHint="@color/tv_text_primary"
+                            app:hintTextColor="@color/tv_text_primary"
+                            app:boxStrokeColor="@color/tv_accent">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etDomain"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/tv_text_primary"
+                                android:textColorHint="@color/tv_text_primary"
+                                android:focusable="true" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <!-- SSH Auth Toggle -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnToggleSshAuth"
+                            style="@style/Widget.Material3.Button"
+                            app:backgroundTint="@null"
+                            android:background="@drawable/selector_tv_button"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:text="@string/network_btn_show_ssh_auth"
+                            android:textColor="@color/tv_button_text_selector"
+                            android:focusable="true"
+                            android:visibility="gone" />
+
+                        <!-- SSH Authentication card -->
+                        <LinearLayout
+                            android:id="@+id/cardSshAuth"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingTop="8dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/network_header_ssh_auth"
+                                android:textColor="@color/tv_text_secondary"
+                                android:textSize="12sp"
+                                android:fontFamily="sans-serif-black"
+                                android:layout_marginBottom="8dp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:layout_marginBottom="8dp">
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:hint="@string/network_field_private_key"
+                                    android:textColorHint="@color/tv_text_primary"
+                                    app:hintTextColor="@color/tv_text_primary"
+                                    app:boxStrokeColor="@color/tv_accent">
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/etPrivateKey"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/tv_text_primary"
+                                        android:inputType="text"
+                                        android:focusable="true"
+                                        android:clickable="true" />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnPickKey"
+                                    style="@style/Widget.Material3.Button"
+                                    app:backgroundTint="@null"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="4dp"
+                                    android:text="@string/network_btn_pick_key"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:focusable="true" />
+                            </LinearLayout>
+
+                            <com.google.android.material.checkbox.MaterialCheckBox
+                                android:id="@+id/cbUseKeychain"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/network_label_use_keychain"
+                                android:textColor="@color/tv_text_primary"
+                                android:focusable="true"
+                                app:buttonTint="?attr/ufmFocusAccent" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 4. TV Protocol Options & Access Mode Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/tv_glass_white_10"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/tv_glass_border">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <!-- Transfer Threads Selector (FTP / SFTP / SCP) -->
+                        <LinearLayout
+                            android:id="@+id/layerTransferThreads"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:text="@string/network_field_threads"
+                                android:textColor="@color/tv_accent"
+                                android:textSize="12.5sp"
+                                android:fontFamily="sans-serif-black"
+                                android:textAllCaps="true"
+                                android:letterSpacing="0.05" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipThreadsDefault"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1.2"
+                                    android:layout_margin="2dp"
+                                    android:text="Default"
+                                    android:textSize="11.5sp"
+                                    android:checkable="true"
+                                    android:checked="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipThreads1"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="2dp"
+                                    android:text="1"
+                                    android:textSize="12.5sp"
+                                    android:checkable="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipThreads2"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="2dp"
+                                    android:text="2"
+                                    android:textSize="12.5sp"
+                                    android:checkable="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipThreads4"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="2dp"
+                                    android:text="4"
+                                    android:textSize="12.5sp"
+                                    android:checkable="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipThreads8"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="2dp"
+                                    android:text="8"
+                                    android:textSize="12.5sp"
+                                    android:checkable="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- NFS Version Selector (NFS only) -->
+                        <LinearLayout
+                            android:id="@+id/layerNfsVersion"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:text="@string/nfs_version"
+                                android:textColor="@color/tv_accent"
+                                android:textSize="12.5sp"
+                                android:fontFamily="sans-serif-black"
+                                android:textAllCaps="true"
+                                android:letterSpacing="0.05" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipNfsAuto"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="3dp"
+                                    android:text="@string/nfs_version_auto"
+                                    android:textSize="12.5sp"
+                                    android:checkable="true"
+                                    android:checked="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipNfs3"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="3dp"
+                                    android:text="@string/nfs_version_3"
+                                    android:textSize="12.5sp"
+                                    android:checkable="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipNfs4"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="3dp"
+                                    android:text="@string/nfs_version_4"
+                                    android:textSize="12.5sp"
+                                    android:checkable="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- FTP Encryption & TLS Options (FTP only) -->
+                        <LinearLayout
+                            android:id="@+id/layoutFtpOptions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="6dp"
+                                android:text="@string/ftp_encryption_label"
+                                android:textColor="@color/tv_accent"
+                                android:textSize="12.5sp"
+                                android:fontFamily="sans-serif-black"
+                                android:textAllCaps="true"
+                                android:letterSpacing="0.05" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="8dp">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipFtpPlain"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="3dp"
+                                    android:text="@string/ftp_mode_plain"
+                                    android:textSize="12sp"
+                                    android:maxLines="1"
+                                    android:ellipsize="end"
+                                    android:checkable="true"
+                                    android:checked="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipFtpExplicit"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="3dp"
+                                    android:text="@string/ftp_mode_explicit"
+                                    android:textSize="12sp"
+                                    android:maxLines="1"
+                                    android:ellipsize="end"
+                                    android:checkable="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipFtpImplicit"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:layout_margin="3dp"
+                                    android:text="@string/ftp_mode_implicit"
+                                    android:textSize="12sp"
+                                    android:maxLines="1"
+                                    android:ellipsize="end"
+                                    android:checkable="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/rowFtpAllowInsecureTls"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:background="@drawable/selector_tv_list_item"
+                                android:focusable="true"
+                                android:clickable="true"
+                                android:paddingStart="14dp"
+                                android:paddingEnd="14dp"
+                                android:paddingTop="10dp"
+                                android:paddingBottom="10dp"
+                                android:visibility="gone">
+
+                                <CheckBox
+                                    android:id="@+id/cbFtpAllowInsecureTls"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="10dp"
+                                    android:focusable="false"
+                                    android:clickable="false"
+                                    android:duplicateParentState="true"
+                                    app:buttonTint="@color/tv_button_text_selector" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:duplicateParentState="true">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/ftp_allow_insecure_tls"
+                                        android:textColor="@color/tv_button_text_selector"
+                                        android:duplicateParentState="true"
+                                        android:textSize="14sp"
+                                        android:fontFamily="sans-serif-medium" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/ftp_allow_insecure_tls_sub"
+                                        android:textColor="@color/tv_button_text_selector"
+                                        android:duplicateParentState="true"
+                                        android:alpha="0.8"
+                                        android:textSize="12sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- SMB Protocol Selection -->
+                        <LinearLayout
+                            android:id="@+id/layerSmbProtocol"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginBottom="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/network_field_smb_protocol"
+                                android:textColor="@color/tv_accent"
+                                android:textSize="12.5sp"
+                                android:fontFamily="sans-serif-black"
+                                android:textAllCaps="true"
+                                android:letterSpacing="0.05"
+                                android:layout_marginBottom="6dp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipSmbAuto"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="48dp"
+                                    android:layout_marginBottom="6dp"
+                                    android:text="@string/network_smb_protocol_auto"
+                                    android:textSize="12.5sp"
+                                    android:checkable="true"
+                                    android:checked="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipSmb2"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="48dp"
+                                    android:layout_marginBottom="6dp"
+                                    android:text="@string/network_smb_protocol_smb2"
+                                    android:textSize="12.5sp"
+                                    android:checkable="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/chipSmb3"
+                                    style="@style/Widget.Material3.Button"
+                                    android:background="@drawable/selector_tv_button"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="48dp"
+                                    android:text="@string/network_smb_protocol_smb3"
+                                    android:textSize="12.5sp"
+                                    android:checkable="true"
+                                    app:backgroundTint="@null"
+                                    app:iconTint="@color/tv_button_text_selector"
+                                    android:textColor="@color/tv_button_text_selector"
+                                    android:gravity="center"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/tv_glass_border"
+                                    android:focusable="true"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Access Mode -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/network_field_access"
+                            android:textColor="@color/tv_accent"
+                            android:textSize="12.5sp"
+                            android:fontFamily="sans-serif-black"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.05"
+                            android:layout_marginBottom="6dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/chipReadOnly"
+                                style="@style/Widget.Material3.Button"
+                                android:background="@drawable/selector_tv_button"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:layout_marginBottom="6dp"
+                                android:text="@string/network_access_readonly"
+                                android:textSize="12.5sp"
+                                android:checkable="true"
+                                android:checked="true"
+                                app:backgroundTint="@null"
+                                app:iconTint="@color/tv_button_text_selector"
+                                android:textColor="@color/tv_button_text_selector"
+                                android:gravity="center"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="@color/tv_glass_border"
+                                android:focusable="true"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/chipReadWrite"
+                                style="@style/Widget.Material3.Button"
+                                android:background="@drawable/selector_tv_button"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:text="@string/network_access_readwrite"
+                                android:textSize="12.5sp"
+                                android:checkable="true"
+                                app:backgroundTint="@null"
+                                app:iconTint="@color/tv_button_text_selector"
+                                android:textColor="@color/tv_button_text_selector"
+                                android:gravity="center"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="@color/tv_glass_border"
+                                android:focusable="true"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- 9. Expose to SAF Card (TV) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    app:cardBackgroundColor="@color/tv_glass_white_10"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/tv_glass_border">
+
+                    <LinearLayout
+                        android:id="@+id/layoutTvExposeToSaf"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="14dp"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:background="@drawable/selector_tv_list_item">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp"
+                            android:duplicateParentState="true">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/expose_to_saf_title"
+                                android:textColor="@color/tv_button_text_selector"
+                                android:textSize="14sp"
+                                android:fontFamily="sans-serif-black"
+                                android:duplicateParentState="true" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/expose_to_saf_subtitle"
+                                android:textColor="@color/tv_button_text_selector"
+                                android:alpha="0.8"
+                                android:textSize="12sp"
+                                android:layout_marginTop="2dp"
+                                android:duplicateParentState="true" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/swExposeToSaf"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:duplicateParentState="true" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Test Connection result -->
+                <TextView
+                    android:id="@+id/txtTestResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:padding="12dp"
+                    android:textSize="13sp"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:background="@drawable/bg_glass_card_dark" />
+
+                <!-- NFS Debug Log -->
+                <LinearLayout
+                    android:id="@+id/layerNfsDebugLog"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    android:visibility="gone"
+                    android:background="@drawable/bg_glass_card_dark">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/nfs_debug_log"
+                        android:textColor="@color/tv_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtNfsDebugLog"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:fontFamily="monospace"
+                        android:padding="8dp"
+                        android:textColor="@color/tv_text_primary"
+                        android:textSize="11sp"
+                        android:background="@android:color/black"
+                        android:alpha="0.8" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCopyDebugLog"
+                        style="@style/Widget.Material3.Button"
+                        android:focusable="true"
+                        android:background="@drawable/selector_tv_button"
+                        app:backgroundTint="@null"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/nfs_debug_log_copy"
+                        android:textColor="@color/tv_button_text_selector" />
+                </LinearLayout>
+
+                <!-- Test Connection Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTest"
+                    style="@style/Widget.Material3.Button"
+                    app:backgroundTint="@null"
+                    android:background="@drawable/selector_tv_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/network_btn_test"
+                    android:textColor="@color/tv_button_text_selector"
+                    android:textSize="14.5sp"
+                    android:fontFamily="sans-serif-bold"
+                    app:strokeColor="@color/tv_glass_border"
+                    app:cornerRadius="12dp"
+                    android:focusable="true"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp" />
+
+                <!-- Save Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSave"
+                    style="@style/Widget.Material3.Button"
+                    android:background="@drawable/selector_tv_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="16dp"
+                    android:text="@string/network_btn_save"
+                    android:textColor="@color/tv_button_text_selector"
+                    android:textSize="14.5sp"
+                    android:fontFamily="sans-serif-bold"
+                    android:focusable="true"
+                    app:backgroundTint="@null"
+                    app:cornerRadius="12dp"
+                    app:elevation="0dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp" />
+
+            </LinearLayout>
+        </ScrollView>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

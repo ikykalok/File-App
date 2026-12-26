@@ -1,0 +1,1843 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SHARED
+    ═══════════════════════════════════════════════════════════ -->
+    <string name="policy_app_name">
+File Manager
+</string>
+    <string name="policy_company">
+KiloWatch
+</string>
+    <string name="policy_last_updated">
+Terakhir Diperbarui: Desember 2026
+</string>
+    <string name="policy_play_store_url">
+https://play.google.com/store/apps/details?id=za.kilowatch.ultimatefilemanager
+</string>
+    <string name="policy_contact_email">
+support@kilowatch.co.za
+</string>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TERMS AND CONDITIONS
+    ═══════════════════════════════════════════════════════════ -->
+    <string name="tc_screen_title">
+Syarat &amp; Ketentuan
+</string>
+    <string name="tc_summary">
+Dengan mengunduh atau menggunakan File Manager, Anda menerima Ketentuan ini. Kami telah menulisnya dengan sejelas dan sebebas mungkin dari jargon.
+</string>
+
+    <!-- Section titles -->
+    <string name="tc_s1_title">
+1. Apa yang Anda Setujui
+</string>
+    <string name="tc_s2_title">
+2. Apa yang Dilakukan Aplikasi
+</string>
+    <string name="tc_s3_title">
+3. Risiko &amp; Tanggung Jawab — Kebenaran yang Jujur
+</string>
+    <string name="tc_s3a_title">
+3a. Pembelian Dalam Aplikasi &amp; Penagihan
+</string>
+    <string name="tc_s3b_title">
+3b. Integrasi Cloud RClone
+</string>
+    <string name="tc_s3c_title">
+3c. Perangkat yang Di-Root &amp; Hak Istimewa Pengguna Super
+</string>
+    <string name="tc_s4_title">
+4. Tanggung Jawab Anda
+</string>
+    <string name="tc_s5_title">
+5. Izin yang Kami Perlukan &amp; Alasannya
+</string>
+    <string name="tc_s6_title">
+6. Siapa Pemilik Apa
+</string>
+    <string name="tc_s7_title">
+7. Komponen Sumber Terbuka yang Kami Gunakan
+</string>
+    <string name="tc_s8_title">
+8. Perubahan pada Ketentuan Ini
+</string>
+    <string name="tc_s9_title">
+9. Jika Terjadi Masalah
+</string>
+    <string name="tc_s10_title">
+10. Hukum yang Berlaku
+</string>
+    <string name="tc_s11_title">
+11. Ada Pertanyaan? Hubungi Kami
+</string>
+
+    <!-- Section body text -->
+    <string name="tc_s1_body">
+Dengan mengunduh atau membuka File Manager dari Google Play Store, Anda menerima Ketentuan ini. Jika Anda tidak ingin menerimanya, cukup jangan instal atau gunakan aplikasi ini.
+</string>
+
+    <string name="tc_s2_body">
+File Manager adalah aplikasi Android gratis — tersedia di ponsel dan Android TV — dipenuhi dengan alat untuk menjaga file Anda tetap terorganisir dan aman.
+</string>
+
+    <string name="tc_s3_body">
+Kami telah membuat aplikasi ini dengan hati-hati, tetapi berikut adalah beberapa realitas penting yang harus Anda ketahui sebelum menggunakannya.
+</string>
+
+    <string name="tc_s3a_body">
+Aplikasi ini menawarkan opsional \"Fuel the Developer\" Tip Jar — tiga pembelian sukarela satu kali yang mendukung pengembangan. Tips tidak memberi Anda fitur tambahan; aplikasi ini selalu gratis sepenuhnya.
+</string>
+    <string name="tc_s3a_payment">
+Semua transaksi melalui Google Play Billing. Kami tidak pernah melihat detail kartu atau bank Anda.
+</string>
+    <string name="tc_s3a_refunds">
+Pembelian tip bersifat sukarela dan diproses oleh Google Play. Permintaan refund ditangani langsung oleh Google Play sesuai dengan kebijakan refund mereka dan hukum yang berlaku, termasuk Undang-Undang Perlindungan Konsumen Afrika Selatan. KiloWatch tidak memproses refund secara independen.
+</string>
+    <string name="tc_s3a_recurring">
+Tidak ada langganan. Setiap tip adalah pembelian sekali pakai. Anda tidak akan pernah dikenakan biaya secara otomatis.
+</string>
+    <string name="tc_s3a_no_obligation">
+Memberi tip sepenuhnya opsional. Semua fitur tetap tersedia tanpa biaya, selamanya.
+</string>
+
+    <string name="tc_s3b_body">
+Aplikasi ini mendukung koneksi ke berbagai penyedia penyimpanan cloud pihak ketiga menggunakan backend RClone terintegrasi. Saat Anda menggunakan fitur ini, ketentuan berikut berlaku:
+</string>
+    <string-array name="tc_rclone_labels">
+        <item>
+Komunikasi API Langsung
+</item>
+        <item>
+Keamanan Kredensial
+</item>
+        <item>
+Ketentuan Pihak Ketiga
+</item>
+        <item>
+Tanpa Jaminan Koneksi
+</item>
+    </string-array>
+    <string-array name="tc_rclone_details">
+        <item>
+Semua permintaan jaringan ke penyedia penyimpanan RClone (seperti Filen, Mega, dan lainnya) dilakukan langsung dari perangkat Anda ke titik akhir penyedia masing-masing. Tidak ada data yang melewati server KiloWatch.
+</item>
+        <item>
+Profil konfigurasi RClone dan kata sandi Anda dienkripsi di perangkat melalui backend RC RClone dan disimpan secara lokal sebagai rclone_encrypted.json di penyimpanan pribadi aplikasi. Anda sepenuhnya bertanggung jawab untuk mengamankan perangkat Anda untuk melindungi file ini.
+</item>
+        <item>
+Penggunaan Anda terhadap penyimpanan cloud yang terintegrasi dengan RClone diatur oleh persyaratan layanan dan kebijakan privasi dari penyedia cloud tersebut. Anda harus mematuhi ketentuan mereka saat mengakses file melalui aplikasi ini.
+</item>
+        <item>
+Karena API dan titik akhir penyedia cloud dapat berubah tanpa pemberitahuan, kami tidak dapat menjamin bahwa penyedia RClone tertentu akan tetap dapat diakses atau berfungsi tanpa gangguan.
+</item>
+    </string-array>
+    <string name="tc_s3b_summary">
+Menghubungkan ke drive cloud melalui RClone dilakukan langsung dari ponsel atau TV Anda. Kami tidak pernah melihat file atau kata sandi cloud Anda. Kata sandi Anda dienkripsi di ponsel Anda, dan Anda tunduk pada ketentuan penyedia cloud mana pun yang Anda konfigurasi.
+</string>
+    <string name="tc_s3c_body">
+Saat Anda memilih untuk mengaktifkan Akses Root pada perangkat seluler yang di-rooting, File Manager menggunakan perpustakaan libsu untuk meminta izin Pengguna Super dari manajer root yang Anda instal (Magisk, KernelSU, APatch, SuperSU). Akses pengguna super memberikan kemampuan membaca dan menulis tanpa batas di seluruh partisi sistem perangkat Anda (termasuk titik root/mount). Memodifikasi, mengganti nama, atau menghapus file sistem memiliki risiko besar, termasuk kerusakan OS permanen, bootloop, kehilangan data, atau bricking. Anda mengakui bahwa Anda menggunakan Akses Root sepenuhnya risiko Anda sendiri. KiloWatch tidak bertanggung jawab atas ketidakstabilan perangkat, kegagalan perangkat keras, atau kehilangan data yang timbul dari operasi root.
+</string>
+
+    <string name="tc_s4_body">
+Menggunakan aplikasi ini memiliki beberapa tanggung jawab sederhana dari pihak Anda.
+</string>
+
+    <string name="tc_s5_body">
+Aplikasi meminta izin Android tertentu agar berfungsi dengan baik. Berikut penjelasan untuk masing-masing izin.
+</string>
+
+    <string name="tc_s6_body">
+Anda dipersilakan untuk menggunakan aplikasi ini dengan bebas. Komponen edisi toko yang dipatenkan tidak boleh disalin, didistribusikan ulang, atau dijual, sedangkan edisi FOSS dan pustaka sumber terbuka yang dibundel diatur oleh lisensi masing-masing (seperti GPL-3.0 dan LGPL-2.1+).
+</string>
+
+    <string name="tc_s7_body">
+Kami membangun di atas bahu beberapa proyek sumber terbuka yang hebat. Masing-masing diatur oleh lisensinya sendiri — Anda dapat melihat teks lisensi lengkap untuk setiap perpustakaan di dalam aplikasi di Pengaturan → Legal → Lisensi Sumber Terbuka.
+</string>
+
+    <string name="tc_s8_body">
+Kami dapat memperbarui Ketentuan ini dari waktu ke waktu. Saat melakukannya, kami akan memperbarui tanggal di bagian atas dokumen ini. Terus menggunakan aplikasi setelah perubahan berarti Anda menerima Ketentuan yang diperbarui.
+</string>
+
+    <string name="tc_s9_body">
+Kami berhak menangguhkan atau menghentikan akses ke aplikasi jika Ketentuan ini dilanggar — misalnya, jika aplikasi digunakan untuk aktivitas ilegal, atau untuk mengakses perangkat orang lain tanpa izin.
+</string>
+
+    <string name="tc_s10_body">
+Ketentuan ini diatur oleh hukum Afrika Selatan. Setiap perselisihan akan diselesaikan di bawah yurisdiksi Afrika Selatan, tanpa memperhatikan ketentuan konflik hukum.
+</string>
+
+    <string name="tc_s11_body">
+Jika ada yang kurang jelas atau Anda memiliki pertanyaan tentang hak Anda, silakan hubungi kami.
+</string>
+
+    <string name="tc_footer">
+Dengan menggunakan File Manager, Anda mengonfirmasi bahwa Anda telah membaca dan memahami Syarat &amp; Ketentuan ini.
+</string>
+
+    <!-- Feature list (Section 2) -->
+    <string-array name="tc_features">
+        <item>
+File Browser — menelusuri, menyalin, memindahkan, mengganti nama, dan menghapus file di mana saja di perangkat Anda.
+</item>
+        <item>
+Gudang Terenkripsi — mengunci file sensitif di balik enkripsi AES-256-GCM dengan PIN Anda sendiri.
+</item>
+        <item>
+File Server — host FTP atau server SFTP aman langsung di perangkat Anda untuk berbagi file melalui jaringan lokal Anda.
+</item>
+        <item>
+Manajemen Jarak Jauh — kelola file melalui Wi-Fi lokal Anda melalui server HTTP internal yang mendukung pengunggahan, pengunduhan, dan pemasangan APK dari jarak jauh.
+</item>
+        <item>
+Berbagi Jaringan — terhubung ke server SMB, FTP, dan NFS di jaringan lokal Anda untuk menelusuri, mengunduh, dan mengelola file jarak jauh.
+</item>
+        <item>
+Sinkronisasi Folder — secara otomatis mencadangkan folder telepon lokal ke jaringan SMB atau FTP sesuai jadwal yang Anda pilih (interval atau waktu tertentu setiap hari, mingguan, atau bulanan).
+</item>
+        <item>
+Pemasangan Perangkat — pasangkan ponsel Anda dan Android TV melalui Wi-Fi lokal untuk mentransfer dan menginstal file.
+</item>
+        <item>
+Terminal ADB — sambungkan ke perangkat Android dalam Mode Pengembang melalui Wi-Fi lokal Anda menggunakan ADB (Android Debug Bridge) untuk akses shell langsung dan pemecahan masalah tingkat lanjut.
+</item>
+        <item>
+Penampil Bawaan — melihat file teks, PDF, gambar animasi (APNG, GIF, WebP animasi, AVIF, SVG, dan lainnya), arsip, dan format lain langsung di dalam aplikasi.
+</item>
+        <item>
+Dukungan ZIP Tingkat Lanjut — membuat dan mengekstrak arsip ZIP yang dilindungi kata sandi dan dienkripsi AES.
+</item>
+        <item>
+Tangkapan Layar Jarak Jauh — ambil layar TV Android pasangan Anda melalui Wi-Fi lokal melalui ADB dan simpan langsung ke penyimpanan ponsel Anda.
+</item>
+        <item>
+Dukungan Arsip 7Z — mengekstrak arsip 7Z dengan kompresi LZMA/LZMA2.
+</item>
+        <item>
+Pencarian File — temukan file dan folder dengan cepat di seluruh penyimpanan perangkat Anda.
+</item>
+        <item>
+Storage Analyzer — lihat perincian visual tentang apa yang menggunakan ruang penyimpanan Anda.
+</item>
+        <item>
+Manajer Aplikasi — melihat dan mengelola semua aplikasi yang terinstal di perangkat Anda, dengan rekomendasi debloat untuk aplikasi pra-instal.
+</item>
+        <item>
+Penginstal APK — instal aplikasi Android dan pisahkan APK (XAPK) langsung dari file yang disimpan secara lokal.
+</item>
+        <item>
+Akses yang Ditinggikan (Porter, Shizuku, Shevery &amp; ADB) — dapatkan akses seperti root untuk mengelola file sistem dan direktori terbatas tanpa benar-benar me-rooting perangkat Anda.
+</item>
+        <item>
+Akses Root (Seluler) — peningkatan akses Pengguna Super untuk perangkat yang di-rooting untuk menelusuri, mengelola, dan memeriksa partisi tingkat sistem dan direktori yang dilindungi.
+</item>
+        <item>
+Pengindeks Penyimpanan — membuat indeks lokal metadata file untuk pencarian instan dan penelusuran cepat.
+</item>
+        <item>
+Kerangka Akses Penyimpanan — aplikasi lain dapat mengakses file Anda melalui penyedia dokumen UFM.
+</item>
+        <item>
+Tip Jar — pembelian satu kali opsional untuk mendukung pengembang; aplikasi ini selalu gratis tanpa memberikan tip.
+</item>
+        <item>
+UFM Media Player — putar audio, video, dan file vektor SVG/SVGZ animasi SMIL dengan pemutaran latar belakang, kontrol notifikasi, mode Gambar dalam Gambar, dan pengelolaan daftar putar.
+</item>
+        <item>
+Pembuat GIF — buat file GIF animasi dari gambar yang dipilih dengan kecepatan bingkai kustom, opsi pengubahan ukuran, dan pengurutan ulang bingkai dengan cara seret dan lepas.
+</item>
+        <item>
+Alat EXIF Foto — periksa metadata EXIF dan GPS foto, hapus geotag pribadi dan informasi perangkat, serta ganti nama foto secara batch menggunakan stempel waktu pengambilan dan metadata kamera.
+</item>
+        <item>
+Music Tag Editor (Seluler) — periksa, edit, bersihkan, dan perbarui secara batch deskripsi metadata audio (judul, artis, album, tahun, genre, lirik) dan sampul album yang disematkan langsung di dalam file audio.
+</item>
+        <item>
+Pengelola Unduhan — unduh file melalui URL HTTP/HTTPS langsung dan tautan Magnet peer-to-peer atau file .torrent untuk distribusi sumber terbuka, media domain publik, dan konten resmi.
+</item>
+    </string-array>
+
+    <!-- Risk table (Section 3) — label|detail pairs -->
+    <string-array name="tc_risk_labels">
+        <item>
+Kehilangan Data
+</item>
+        <item>
+PIN Brankas
+</item>
+        <item>
+Berkas APK
+</item>
+        <item>
+Keamanan Server Berkas
+</item>
+        <item>
+Kredensial Berbagi Jaringan
+</item>
+        <item>
+Sinkronisasi Folder
+</item>
+        <item>
+Penghapusan Aplikasi Sistem
+</item>
+        <item>
+Pemasangan ADB
+</item>
+        <item>
+Porter, Shizuku, Shevery &amp; Akses yang Ditingkatkan
+</item>
+        <item>
+Tangkapan Layar TV
+</item>
+        <item>
+Akurasi Pengindeks
+</item>
+        <item>
+Bug &amp; Kesalahan
+</item>
+        <item>
+Tanggung Jawab Kami
+</item>
+        <item>
+Tanggung Jawab Kami
+</item>
+    </string-array>
+    <string-array name="tc_risk_details">
+        <item>
+Kami tidak dapat menjamin nol kehilangan data. Selalu buat cadangan berkas yang penting bagi Anda.
+</item>
+        <item>
+Jika Anda lupa PIN dan Kode Pemulihan, berkas terenkripsi Anda tidak dapat dipulihkan — oleh siapa pun.
+</item>
+        <item>
+Menginstal APK dari sumber tidak dikenal membawa risiko keamanan. Anda bertanggung jawab penuh atas berkas APK yang Anda instal.
+</item>
+        <item>
+Saat menghosting Server Berkas, koneksi FTP mentransmisikan data dan kredensial dalam teks biasa. Selalu gunakan SFTP jika Anda memerlukan transfer yang aman dan terenkripsi.
+</item>
+        <item>
+Kredensial berbagi jaringan Anda (host, nama pengguna, kata sandi) disimpan secara lokal di perangkat Anda. Anda bertanggung jawab menjaga keamanan perangkat Anda.
+</item>
+        <item>
+Operasi sinkronisasi berjalan di latar belakang dan dapat menghabiskan baterai dan data. Selalu verifikasi jalur jarak jauh Anda sebelum mengaktifkan sinkronisasi — menyinkronkan ke folder yang salah dapat menimpa berkas di berbagi jaringan Anda.
+</item>
+        <item>
+Menghapus aplikasi sistem berdasarkan rekomendasi debloat dapat memengaruhi stabilitas perangkat. Lanjutkan dengan hati-hati.
+</item>
+        <item>
+Pemasangan ADB memerlukan pertukaran sertifikat antara perangkat Anda dan perangkat target melalui Wi-Fi lokal. Hanya terhubung ke perangkat yang Anda miliki atau memiliki izin untuk mengakses. Siapa pun di jaringan Anda yang menangkap PIN pemasangan Anda dapat mengakses perangkat Anda — jaga kerahasiaan PIN ini.
+</item>
+        <item>
+Menggunakan Porter, Shizuku, Shevery, atau ADB untuk akses yang ditingkatkan memungkinkan aplikasi memodifikasi file yang dilindungi sistem. Penyalahgunaan fitur ini dapat memengaruhi stabilitas atau keamanan perangkat. Gunakan dengan hati-hati dan hanya berikan akses ke aplikasi ini.
+</item>
+        <item>
+Tangkapan layar dari TV yang dipasangkan diambil melalui ADB melalui jaringan lokal Anda dan disimpan langsung ke penyimpanan ponsel Anda. Kami tidak mentransmisikan, melihat, atau mengunggah tangkapan layar Anda. Pastikan Anda hanya menangkap layar pada perangkat yang Anda miliki atau memiliki izin untuk mengakses.
+</item>
+        <item>
+Indeks mencerminkan status penyimpanan Anda pada saat pemindaian. Anda mungkin perlu menyegarkan indeks jika berkas diubah oleh aplikasi lain.
+</item>
+        <item>
+Tidak ada perangkat lunak yang sempurna. Kami tidak dapat menjamin aplikasi akan selalu bebas kesalahan atau tidak terputus.
+</item>
+        <item>
+Total tanggung jawab kami dibatasi pada jumlah total yang Anda bayarkan untuk pembelian dalam aplikasi dalam 30 hari sebelum klaim. Kami tidak bertanggung jawab atas kehilangan data, kerusakan perangkat, atau kehilangan keuntungan yang timbul dari fitur gratis.
+</item>
+        <item>
+Tanggung jawab total kami dibatasi pada jumlah total yang Anda bayarkan untuk pembelian dalam aplikasi dalam 30 hari sebelum klaim apa pun. Kami tidak bertanggung jawab atas kehilangan data, kerusakan perangkat, atau hilangnya keuntungan yang timbul dari fitur gratis.
+</item>
+    </string-array>
+
+    <!-- Responsibilities list (Section 4) -->
+    <string-array name="tc_responsibilities">
+        <item>
+Simpan cadangan rutin file-file penting sebelum melakukan operasi massal.
+</item>
+        <item>
+Simpan PIN Vault dan Kode Pemulihan Anda di tempat yang aman — kami tidak dapat mengambilnya untuk Anda.
+</item>
+        <item>
+Jaga kerahasiaan PIN Anda. Siapa pun yang mengetahuinya dapat mengakses Vault Anda.
+</item>
+        <item>
+Jaga keamanan kredensial berbagi jaringan Anda — kredensial disimpan secara lokal di perangkat Anda.
+</item>
+        <item>
+Tinjau jalur jarak jauh Sinkronisasi Folder Anda dengan hati-hati — sinkronisasi ke folder jaringan yang salah dapat menimpa file yang ada.
+</item>
+        <item>
+Berhati-hatilah saat menghapus aplikasi sistem berdasarkan rekomendasi debloat.
+</item>
+        <item>
+Hanya terhubung melalui Terminal ADB ke perangkat yang Anda miliki atau memiliki izin eksplisit untuk mengakses. Jangan gunakan Terminal ADB untuk mendapatkan akses tidak sah ke perangkat apa pun.
+</item>
+        <item>
+Jaga kerahasiaan PIN penyandingan ADB, Porter, Shizuku, atau Shevery — bagikan ini hanya dengan orang yang Anda percayai yang memiliki akses ke perangkat Anda.
+</item>
+        <item>
+Amankan Porter, Shizuku, atau Manajer Shevery Anda — memberikan UFM akses yang lebih tinggi melalui salah satu manajer ini akan memberikannya kendali atas file yang dibatasi. Berikan akses ini hanya jika Anda memercayai aplikasi tersebut.
+</item>
+        <item>
+Berhati-hatilah saat Akses Root aktif — jangan pernah menghapus atau mengubah file sistem kecuali Anda memahami konsekuensinya terhadap OS perangkat Anda.
+</item>
+        <item>
+Hanya gunakan aplikasi untuk tujuan yang sah. Jangan menyimpan, membagikan, atau mendistribusikan konten ilegal.
+</item>
+        <item>
+Jangan gunakan Manajemen Jarak Jauh untuk mengakses perangkat orang lain tanpa izin mereka.
+</item>
+        <item>
+Jangan mencoba merekayasa balik, mendekompilasi, atau mengutak-atik aplikasi, kecuali sejauh diizinkan oleh hukum yang berlaku atau oleh lisensi komponen sumber terbuka (seperti perpustakaan LGPL/GPL) untuk melakukan debug atau memodifikasi perpustakaan tersebut.
+</item>
+        <item>
+Kelola catatan yang diindeks secara bertanggung jawab — Anda dapat menghapus catatan atau mengabaikan drive tertentu kapan saja melalui Pengaturan -&gt; Pengindeks Penyimpanan.
+</item>
+        <item>
+Verifikasi keaslian dan keamanan file APK apa pun sebelum menginstalnya.
+</item>
+        <item>
+Jangan gunakan Pengelola Unduhan, mesin BitTorrent, atau streamer HTTP untuk mengunduh, membagikan, mengirimkan, atau memfasilitasi pelanggaran materi berhak cipta tanpa izin dari pemegang hak cipta. Anda bertanggung jawab penuh atas konten yang diunduh.
+</item>
+    </string-array>
+
+    <!-- Permissions table (Section 5) — label|detail pairs -->
+    <string-array name="tc_permission_labels">
+        <item>
+Akses Semua Berkas
+</item>
+        <item>
+Akses Media
+</item>
+        <item>
+Notifikasi
+</item>
+        <item>
+Jaringan / Wi-Fi
+</item>
+        <item>
+Akses Jaringan Lokal (Android 17+)
+</item>
+        <item>
+Multicast
+</item>
+        <item>
+Status Jaringan
+</item>
+        <item>
+Permintaan Paket
+</item>
+        <item>
+Instal Paket
+</item>
+        <item>
+Penagihan
+</item>
+        <item>
+Jembatan Debug ADB
+</item>
+        <item>
+Akses Tinggi (Porter, Shizuku &amp; Shevery)
+</item>
+        <item>
+Akses Root / Pengguna Super
+</item>
+        <item>
+Mulai Booting
+</item>
+        <item>
+Optimasi Baterai
+</item>
+        <item>
+Layanan Latar Depan
+</item>
+        <item>
+Kunci Bangun
+</item>
+        <item>
+Pengindeks Penyimpanan
+</item>
+        <item>
+Bergetar
+</item>
+        <item>
+Bergetar
+</item>
+    </string-array>
+    <string-array name="tc_permission_details">
+        <item>
+Penting untuk menjelajahi, menyalin, memindahkan, dan menghapus berkas di semua penyimpanan Anda.
+</item>
+        <item>
+Diperlukan untuk mengatur dan mengelola foto, video, dan berkas audio Anda.
+</item>
+        <item>
+Digunakan untuk memberi tahu Anda saat operasi berkas selesai atau saat penyimpanan hampir penuh.
+</item>
+        <item>
+Mendukung manajemen berkas jarak jauh, akses berbagi jaringan (SMB/FTP/SFTP/SCP/NFS), sinkronisasi folder, pemasangan perangkat, dan akses terminal ADB di jaringan lokal Anda. Penemuan jaringan memindai perangkat di subnet lokal Anda (hingga 254 IP) pada port ADB 5555, 5037, dan 5038 untuk menemukan perangkat yang mendukung ADB.
+</item>
+        <item>
+Diperlukan di Android 17 (API 37)+ untuk menemukan dan terhubung ke perangkat di jaringan lokal (LAN) Anda untuk SMB, NFS, SFTP, FTP, WebDAV, transmisi DLNA, penyandingan perangkat, dan ADB Nirkabel.
+</item>
+        <item>
+Digunakan untuk penemuan perangkat jaringan lokal (NSD/mDNS) saat memasangkan perangkat.
+</item>
+        <item>
+Mendeteksi koneksi VPN selama Manajemen Jarak Jauh dan akses berbagi jaringan.
+</item>
+        <item>
+Memungkinkan Manajer Aplikasi menghitung semua aplikasi yang diinstal pada perangkat Anda. Data yang diakses meliputi: nama aplikasi, ID paket, versi, ukuran APK, stempel waktu pemasangan dan pembaruan, dan apakah setiap aplikasi merupakan aplikasi yang dipasang oleh sistem atau pengguna. Informasi ini digunakan secara eksklusif pada perangkat untuk menampilkan Manajer Aplikasi, menghitung penyimpanan per aplikasi, dan melakukan referensi silang nama paket terhadap daftar referensi debloat yang tersedia untuk umum yang diunduh dan disimpan dalam cache secara lokal. Tidak ada data aplikasi terinstal yang dikirimkan ke server KiloWatch atau pihak ketiga mana pun.
+</item>
+        <item>
+Diperlukan untuk menginstal file APK yang Anda pilih untuk dijalankan dari penyimpanan lokal.
+</item>
+        <item>
+Memproses pembelian Tip Jar opsional melalui Google Play.
+</item>
+        <item>
+Memungkinkan koneksi aman ke perangkat Android untuk akses shell tingkat lanjut. Menghasilkan sertifikat RSA unik pada perangkat Anda untuk dipasangkan; tidak ada sertifikat yang dikirimkan ke server eksternal.
+</item>
+        <item>
+Mengizinkan aplikasi menggunakan Porter / Shizuku / Shevery API (termasuk Pengaturan Aman) untuk mengelola file di direktori sistem terbatas tanpa rooting.
+</item>
+        <item>
+Diminta secara dinamis melalui root manager Anda (Magisk, KernelSU, APatch, SuperSU) hanya ketika Anda secara eksplisit mengaktifkan Akses Root di Pengaturan pada perangkat seluler. Digunakan secara ketat untuk operasi file root lokal.
+</item>
+        <item>
+Mengizinkan layanan Porter, Shizuku, dan Shevery dimulai secara otomatis saat perangkat Anda melakukan booting untuk memastikan ketersediaan segera.
+</item>
+        <item>
+Memungkinkan Anda memilih untuk tetap mengaktifkan layanan Porter, Shizuku, dan Shevery di latar belakang untuk kinerja yang andal.
+</item>
+        <item>
+Diperlukan untuk menjalankan Sinkronisasi Folder dan transfer file sebagai layanan latar depan sehingga dapat diselesaikan dengan andal bahkan saat layar mati.
+</item>
+        <item>
+Menjaga CPU dan Wi-Fi tetap aktif selama transfer file berukuran besar sehingga dapat diselesaikan dengan andal bahkan saat layar mati.
+</item>
+        <item>
+Menggunakan izin penyimpanan untuk memindai dan mengindeks metadata file untuk kinerja — dikelola melalui Pengaturan -&gt; Pengindeks Penyimpanan.
+</item>
+        <item>
+Terhubung ke TV Android pasangan Anda untuk bertindak sebagai keyboard dan mouse Bluetooth untuk kendali jarak jauh.
+</item>
+        <item>
+Memberikan umpan balik haptik saat menekan tombol di Remote TV.
+</item>
+    </string-array>
+
+    <!-- Open-source list (Section 7) -->
+    <string-array name="tc_opensource">
+        <item>
+NanoHTTPD — server HTTP ringan yang mendukung Manajemen Jarak Jauh. (Klausul BSD-3)
+</item>
+        <item>
+jcifs-ng (AgNO3 GmbH / eu.agno3.jcifs:jcifs-ng) — Pustaka klien SMB2/SMB3 untuk penjelajahan berbagi jaringan dan Sinkronisasi Folder. (LGPL-2.1)
+</item>
+        <item>
+smbj (hierynomus/smbj) — Implementasi Java SMB2/SMB3 yang digunakan untuk akses berbagi jaringan. (Apache-2.0)
+</item>
+        <item>
+Klien NFS EMC ECS (com.emc.ecs:nfs-client) — Pustaka klien NFS v3 untuk akses berbagi jaringan. (Apache-2.0)
+</item>
+        <item>
+libnfs (sahlberg/libnfs) — pustaka klien NFS asli yang mendukung NFSv2, NFSv3, dan NFSv4. (Klausul LGPL-2.1 / BSD-2)
+</item>
+        <item>
+LibRaw 0.22.3 (LibRaw/LibRaw — https://github.com/LibRaw/LibRaw/releases/tag/0.22.3) — kamera asli RAW dan perpustakaan decoding gambar Adobe DNG. (CDDL-1.0 / LGPL-2.1)
+</item>
+        <item>
+libmpv 0.41.0 (mpv-player/mpv) — mesin pemutaran video yang dibuat dengan -Dgpl=false dan terhubung secara dinamis. (LGPL-2.1-atau-lebih baru)
+</item>
+        <item>
+libass 0.17.5 (libass/libass) — penyaji subtitle ASS/SSA portabel. (ISC)
+</item>
+        <item>
+FFmpeg 8.1.2 (ffmpeg.org) — pustaka decoding dan thumbnail multimedia yang dibuat dengan --disable-gpl --disable-nonfree. (LGPL-2.1-atau-lebih baru)
+</item>
+        <item>
+libplacebo 7.351.0 (videolan/libplacebo) — Render video GPU dan pustaka shader terhubung secara statis ke libmpv. (LGPL-2.1-atau-lebih baru)
+</item>
+        <item>
+FreeType 2.13.3 (freetype.org) — pustaka rendering font yang terhubung secara statis ke libass. (FTL)
+</item>
+        <item>
+FriBidi 1.0.16 (fribidi/fribidi) — Pustaka algoritma dua arah unicode yang terhubung secara statis ke libass. (LGPL-2.1-atau-lebih baru)
+</item>
+        <item>
+HarfBuzz 10.4.0 (harfbuzz/harfbuzz) — pustaka pembentuk teks yang terhubung secara statis ke libass. (MIT)
+</item>
+        <item>
+shaderc / glslang / SPIRV-Tools 2024.1 (google/shaderc) — Kompiler shader Vulkan ditautkan secara statis ke libmpv. (Klausul Apache-2.0 / BSD-3)
+</item>
+        <item>
+fast_float 8.0.0 (fastfloat/fast_float) — pustaka penguraian nomor khusus header yang digunakan oleh libplacebo. (Apache-2.0/MIT)
+</item>
+        <item>
+Apache MINA SSHD (org.apache.sshd) — pustaka klien inti SSHD, SFTP, dan SCP yang komprehensif untuk akses berbagi jaringan dan hosting yang aman. (Apache-2.0)
+</item>
+        <item>
+Apache FtpServer (org.apache.ftpserver) — 100% server Java FTP murni. (Apache-2.0)
+</item>
+        <item>
+Apache POI — perpustakaan pemrosesan dokumen untuk melihat file kantor. (Apache-2.0)
+</item>
+        <item>
+Firebase Analytics — Platform analisis Google yang membantu kami memahami penggunaan aplikasi. (Apache-2.0)
+</item>
+        <item>
+Perpustakaan AndroidX (termasuk Leanback untuk Android TV) — Komponen Jetpack Google untuk pengembangan Android modern. (Apache-2.0)
+</item>
+        <item>
+Komponen Desain Material — Pustaka UI Google untuk antarmuka yang bersih dan konsisten. (Apache-2.0)
+</item>
+        <item>
+Perpustakaan Persistensi Ruangan — Lapisan abstraksi SQLite untuk pengindeksan metadata lokal. (Apache-2.0)
+</item>
+        <item>
+zip4j (net.lingala.zip4j) — pustaka ZIP tingkat lanjut untuk arsip yang dilindungi kata sandi dan dienkripsi AES. (Apache-2.0)
+</item>
+        <item>
+Apache Commons Compress — perpustakaan untuk membaca dan menulis berbagai format arsip (7z, zip, tar, dll). (Apache-2.0)
+</item>
+        <item>
+XZ untuk Java (org.tukaani.xz) — implementasi kompresi XZ dan LZMA. (Domain Publik)
+</item>
+        <item>
+zstd-jni (com.github.luben:zstd-jni) — Pengikatan JNI untuk pustaka kompresi dan ekstraksi Zstandard. (Klausul BSD-2)
+</item>
+        <item>
+rardecode (github.com/nwaples/rardecode/v2) — Pustaka dekompresi Pure-Go RAR4/RAR5. (Klausul BSD-2)
+</item>
+        <item>
+libadb-android (com.github.MuntashirAkon) — Pustaka Android Debug Bridge memungkinkan koneksi aman ke perangkat berkemampuan ADB untuk akses shell jarak jauh dan pemasangan berbasis sertifikat. (Apache-2.0)
+</item>
+        <item>
+Conscrypt Android (org.conscrypt:conscrypt-android) — Penyedia Keamanan Java menyediakan TLS 1.3 dan ekspor material kunci untuk pemasangan Wireless Debugging lokal; versi 2.10.0. (Apache-2.0)
+</item>
+        <item>
+libsu (com.github.topjohnwu.libsu) — menyelesaikan solusi su shell dan layanan root Android. (Apache-2.0)
+</item>
+        <item>
+Apache MINA SSHD (org.apache.sshd) — pustaka klien inti SSHD, SFTP, dan SCP yang komprehensif untuk akses berbagi jaringan yang aman. (Apache-2.0)
+</item>
+        <item>
+EdDSA untuk Java (net.i2p.crypto:eddsa) — implementasi EdDSA (Algoritma Tanda Tangan Digital kurva Edwards) untuk kunci SSH Ed25519. (CC0-1.0)
+</item>
+        <item>
+SLF4J Android (uk.uuid.slf4j:slf4j-android) — logging binding untuk Android yang digunakan oleh perpustakaan SSHD. (MIT)
+</item>
+        <item>
+BouncyCastle (org.bouncycastle) — perpustakaan kriptografi untuk pembuatan pasangan kunci RSA/EdDSA dan pembuatan sertifikat X.509; versi 1.83. (Lisensi gaya MIT)
+</item>
+        <item>
+Perpustakaan Penagihan Google Play — memproses pembelian tip opsional dalam aplikasi; diatur oleh Kebijakan Privasi Google Play. (Apache-2.0)
+</item>
+        <item>
+Pustaka Tinjauan Google Play — mendukung fungsi penilaian dan ulasan dalam aplikasi. (Apache-2.0)
+</item>
+        <item>
+Coil (io.coil-kt.coil3) — pustaka pemuatan gambar yang mendukung rendering gambar animasi (APNG, GIF, WebP animasi, AVIF, JXL, SVG) di penampil gambar bawaan. (Apache-2.0)
+</item>
+        <item>
+avif-coder (io.github.awxkee) — Pustaka decoding gambar AVIF yang menyediakan dukungan AVIF asli di Android API 24–30; API 31+ menggunakan ImageDecoder bawaan. (Apache-2.0)
+</item>
+        <item>
+jxl-coder (io.github.awxkee) — Pustaka decoding dan pengkodean gambar JPEG XL yang menyediakan dukungan JXL asli di Android API 21+. (Klausul Apache-2.0 / BSD-3)
+</item>
+        <item>
+APNG4Android (com.github.penfeizhou.android.animation) — perpustakaan inti untuk mendekode dan merender file PNG animasi di Android. (Apache-2.0)
+</item>
+        <item>
+Porter SDK (com.github.d4rken-org.porter-api) — Android SDK memungkinkan akses sistem file yang lebih tinggi melalui aplikasi Porter, Shizuku, atau Shevery Manager. Itu menyematkan Shizuku API (rikka.shizuku), berlisensi di bawah MIT. (Apache-2.0)
+</item>
+        <item>
+ViewPager2 — Pustaka Android untuk berpindah antar fragmen dan tata letak. (Apache-2.0)
+</item>
+        <item>
+Lottie (com.airbnb.android:lottie) v6.3.0 — pustaka animasi untuk merender animasi Adobe After Effects secara asli di Android, digunakan untuk animasi UI yang halus di seluruh aplikasi. (Apache-2.0)
+</item>
+        <item>
+Balloon (com.github.skydoves:balloon) v1.7.6 — tooltip Android ringan dan pustaka penunjuk arah yang digunakan untuk panduan UI interaktif. (Apache-2.0)
+</item>
+        <item>
+BlurView (com.github.Dimezis:BlurView) v4.0.0 — pustaka blur latar belakang dengan akselerasi perangkat keras real-time yang digunakan untuk floating bar kaca buram. (Apache-2.0)
+</item>
+        <item>
+Ktor (io.ktor) — kerangka web ringan yang digunakan untuk memberi daya pada Server File lokal. (Apache-2.0)
+</item>
+        <item>
+PDFBox-Android (com.tom-roush:pdfbox-android) — perpustakaan untuk merender dan melihat dokumen PDF secara asli. (Apache-2.0)
+</item>
+        <item>
+Tesseract4Android 4.9.0 (cz.adaptech.tesseract4android) — mesin OCR pada perangkat offline untuk PDF yang dapat dicari dan ekstraksi teks gambar. (Apache-2.0)
+</item>
+        <item>
+ONNX Runtime Android 1.20.0 (com.microsoft.onnxruntime) &amp; U2-Net-P — inferensi saraf pada perangkat offline untuk penghapusan latar belakang gambar. (MIT/Apache-2.0)
+</item>
+        <item>
+CommonMark 0.24.0 (org.commonmark) — Pengurai penurunan harga untuk konversi penurunan harga ke PDF offline. (Klausul BSD-2)
+</item>
+        <item>
+LAME 3.100 (libmp3lame) — perpustakaan pengkodean audio MP3 offline. (LGPL-2.0)
+</item>
+        <item>
+RNNoise (xiph/rnnoise) — pustaka penghilang suara saraf offline untuk Pembersih Suara. (Klausul BSD-3)
+</item>
+        <item>
+ExoPlayer / Media3 (androidx.media3) — pemutar media canggih untuk pemutaran video dan audio yang tangguh. (Apache-2.0)
+</item>
+        <item>
+Microsoft Authentication Library (MSAL) — menangani otentikasi OneDrive API secara asli. (MIT)
+</item>
+        <item>
+OkHttp (com.squareup.okhttp3) — klien HTTP &amp; HTTP/2 yang tangguh untuk permintaan jaringan penyimpanan cloud. (Apache-2.0)
+</item>
+        <item>
+Gson (com.google.code.gson) — Pustaka pemrosesan JSON yang digunakan untuk integrasi penyimpanan cloud. (Apache-2.0)
+</item>
+        <item>
+Browser AndroidX (androidx.browser) — Dukungan Tab Kustom Chrome untuk autentikasi API Google Drive. (Apache-2.0)
+</item>
+        <item>
+ZXing (com.google.zxing:core) — perpustakaan pemrosesan gambar kode batang. (Apache-2.0)
+</item>
+        <item>
+gifencoder (com.squareup:gifencoder) — pustaka pengkodean Java GIF murni untuk membuat file GIF animasi dari gambar yang dipilih. (Apache-2.0)
+</item>
+        <item>
+AndroidX ExifInterface (androidx.exifinterface:exifinterface) — perpustakaan untuk membaca, menulis, dan menghapus metadata EXIF ​​dan GPS dalam format gambar JPEG, PNG, WebP, HEIF, dan DNG. (Apache-2.0)
+</item>
+        <item>
+AndroidX HeifWriter (androidx.heifwriter:heifwriter) — pustaka untuk menyandikan gambar yang diedit ke format HEIF/HEIC pada perangkat Android 9+ yang didukung. (Apache-2.0)
+</item>
+        <item>
+Amazon Appstore SDK — memproses pembelian tip dalam aplikasi opsional di perangkat Amazon. (Hak milik)
+</item>
+        <item>
+jaudiotagger (com.github.AdrienPoupa:jaudiotagger) — perpustakaan penandaan audio untuk membaca dan mengedit metadata dan sampul dalam format MP3, FLAC, M4A, OGG, OPUS, WAV, dan WMA. (LGPL-3.0 / LGPL-2.1)
+</item>
+        <item>
+AndroidX WebKit (androidx.webkit) — pustaka yang menyediakan WebViewAssetLoader untuk rendering file SVG/SVGZ animasi SMIL yang aman dan hanya lokal di UFM Media Player tanpa akses jaringan eksternal atau kerentanan skema file. (Apache-2.0)
+</item>
+        <item>
+libtorrent4j (org.libtorrent4j) — Java dan Kotlin JNI membungkus Rasterbar libtorrent untuk pengunduhan BitTorrent peer-to-peer tanpa penyemaian. (Klausul BSD-3 / MIT)
+</item>
+        <item>
+libmpv 0.41.0 (mpv-player/mpv) — mesin pemutaran video asli berkinerja tinggi yang mendukung decoding perangkat keras/perangkat lunak, pemetaan nada HDR, debanding, chapter, dan shader GLSL khusus. (LGPL-2.1-atau-lebih baru)
+</item>
+        <item>
+libass 0.17.5 (libass/libass) — penyaji subtitle bergaya ASS/SSA portabel dengan font tertanam dan dukungan subtitle ganda. (ISC)
+</item>
+        <item>
+FFmpeg 8.1.2 (ffmpeg.org) — Kerangka kerja multimedia LGPL untuk demuxing audio/video, decoding, dan utilitas streaming. (LGPL-2.1-atau-lebih baru)
+</item>
+        <item>
+libplacebo 7.351.0 (code.videolan.org/videolan/libplacebo) — Render video dengan akselerasi GPU, pemetaan nada HDR, dan pipeline shader khusus yang digunakan oleh libmpv. (LGPL-2.1-atau-lebih baru)
+</item>
+        <item>
+FreeType 2.13.3 (freetype.org) — mesin rendering font yang digunakan oleh libass untuk font subtitle yang disematkan. (FTL/GPL-2.0)
+</item>
+        <item>
+FriBidi 1.0.16 (github.com/fribidi/fribidi) — Implementasi Algoritma Dua Arah Unicode yang digunakan oleh libass untuk subtitle RTL. (LGPL-2.1-atau-lebih baru)
+</item>
+        <item>
+HarfBuzz 10.4.0 (harfbuzz.github.io) — Mesin pembentuk teks OpenType yang digunakan oleh libass untuk skrip subtitle yang kompleks. (MIT)
+</item>
+        <item>
+Anime4K v4 (github.com/bloc97/Anime4K) — peningkatan dan restorasi shader GLSL waktu nyata untuk libmpv. (MIT)
+</item>
+    </string-array>
+
+    <!-- Contact items (Section 11) -->
+    <string-array name="tc_contact_labels">
+        <item>
+E-mail
+</item>
+    </string-array>
+    <string-array name="tc_contact_values">
+        <item>
+support@kilowatch.co.za
+</item>
+    </string-array>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PRIVACY POLICY
+    ═══════════════════════════════════════════════════════════ -->
+    <string name="pp_screen_title">
+Kebijakan Privasi
+</string>
+    <string name="pp_summary">
+File Anda tetap berada di perangkat Anda — kami tidak pernah melihatnya. Dengan persetujuan Anda, kami mengumpulkan analitik penggunaan anonim melalui Firebase untuk membuat aplikasi menjadi lebih baik. Tanpa iklan, tanpa penjualan data, tanpa hal yang mencurigakan.
+</string>
+
+    <!-- Section titles -->
+    <string name="pp_s1_title">
+1. Pendahuluan
+</string>
+    <string name="pp_s2_title">
+2. Informasi yang Kami Kumpulkan
+</string>
+    <string name="pp_s3_title">
+3. Bagaimana Kami Menggunakan Informasi Anda
+</string>
+    <string name="pp_s4_title">
+4. Izin &amp; Mengapa Kami Membutuhkannya
+</string>
+    <string name="pp_s5_title">
+5. Keamanan Data
+</string>
+    <string name="pp_s6_title">
+6. Layanan API Google — Pengungkapan Penggunaan Terbatas
+</string>
+    <string name="pp_s6b_title">
+6b. Integrasi Cloud RClone — Privasi &amp; Kepatuhan
+</string>
+    <string name="pp_s6c_title">
+6c. Perangkat yang Di-Root &amp; Akses Pengguna Super — Privasi &amp; Kepatuhan
+</string>
+    <string name="pp_s7_title">
+7. Berbagi Data &amp; Pihak Ketiga
+</string>
+    <string name="pp_s8_title">
+8. Berapa Lama Kami Menyimpan Data
+</string>
+    <string name="pp_s9_title">
+9. Hak Anda
+</string>
+    <string name="pp_s10_title">
+10. Privasi Anak-Anak
+</string>
+    <string name="pp_s11_title">
+11. Pengguna Internasional
+</string>
+    <string name="pp_s12_title">
+12. Perubahan pada Kebijakan Privasi Ini
+</string>
+    <string name="pp_s13_title">
+13. Kepatuhan Kebijakan Google Play
+</string>
+    <string name="pp_s13b_title">
+13b. Pengungkapan Menonjol — Informasi Aplikasi yang Terinstal
+</string>
+    <string name="pd_dialog_title">
+Pengungkapan Penting — Informasi Aplikasi Terinstal
+</string>
+    <string name="pd_dialog_body">
+File Manager mengakses daftar aplikasi yang terinstal di perangkat Anda melalui izin QUERY_ALL_PACKAGES untuk menyediakan tampilan App Manager, fitur Debloater, dan manajemen jarak jauh Remote File Server. Informasi ini diproses dan disimpan secara lokal di perangkat Anda. Saat Remote File Server diaktifkan, daftar aplikasi yang terinstal dan metadata dapat ditransmisikan melalui jaringan lokal Anda ke perangkat yang diautentikasi melalui koneksi HTTPS terenkripsi TLS. Untuk detail lengkap, silakan lihat Bagian 13b dari Kebijakan Privasi kami.
+</string>
+    <!-- File Server Remote Apps Disclosure (FR-03) -->
+    <string name="pd_remote_apps_title">
+Akses Aplikasi Jarak Jauh
+</string>
+    <string name="pd_remote_apps_body">
+Aplikasi ini dapat mengekspos daftar aplikasi yang terinstal di perangkat Anda melalui jaringan lokal saat fitur Kelola Jarak Jauh (File Server) aktif. Jika Anda mengaktifkan server, perangkat terautentikasi apa pun di jaringan lokal Anda dapat mengakses daftar aplikasi dan metadata — termasuk nama aplikasi, ID paket, versi, ukuran, tanggal instalasi, dan ikon aplikasi — melalui REST API File Server. Koneksi ini dienkripsi dengan TLS dan memerlukan autentikasi. Anda dapat menonaktifkannya kapan saja dengan menghentikan File Server. Untuk detail lengkap, lihat Bagian 13b dari Kebijakan Privasi kami.
+</string>
+    <string name="pd_remote_apps_accept">
+Aktifkan Akses Aplikasi
+</string>
+    <string name="pd_remote_apps_decline">
+Tetap Nonaktif
+</string>
+    <string name="pp_s14_title">
+14. Hubungi Kami
+</string>
+
+    <!-- Section body text -->
+    <string name="pp_s1_body">
+File Manager adalah aplikasi Android independen dan tidak berafiliasi dengan, diizinkan oleh, disponsori oleh, atau didukung oleh proyek Ultimate File Manager untuk Windows (ultimatefilemanager.pl) atau produk lain dengan nama serupa. Semua nama produk dan merek dagang lainnya adalah milik pemiliknya masing-masing.\n
+\n
+Kebijakan Privasi ini menjelaskan informasi apa yang kami kumpulkan saat Anda menggunakan File Manager, bagaimana kami menggunakannya, dan bagaimana kami menjaganya tetap aman. Dengan menggunakan aplikasi ini, Anda menyetujui praktik yang dijelaskan di sini.
+</string>
+
+    <string name="pp_s2_local_heading">
+Disimpan Secara Lokal di Perangkat Anda Saja
+</string>
+    <string name="pp_s2_local_body">
+Data berikut disimpan di perangkat Anda dan tidak pernah meninggalkannya. Kami tidak memiliki akses sama sekali ke data ini.
+</string>
+    <string name="pp_s2_local_alert">
+Kami tidak pernah memiliki akses ke PIN, kode pemulihan, kunci enkripsi, atau file apa pun yang disimpan di Vault Anda — selamanya.
+</string>
+
+    <string name="pp_s2_analytics_heading">
+Dikumpulkan melalui Firebase Analytics (Anonim)
+</string>
+    <string name="pp_s2_analytics_body">
+Kami menggunakan Google Firebase Analytics untuk mengumpulkan data penggunaan anonim untuk meningkatkan aplikasi. Data analitik tidak pernah dikaitkan dengan identitas pribadi Anda. Sakelar Analitik Penggunaan di Pengaturan aplikasi (atau pengaturan perangkat Android Anda) adalah kontrol persetujuan: secara default aktif, dan mematikannya akan mencabut persetujuan Anda serta menghentikan pengumpulan kapan saja. Bagi pengguna di Wilayah Ekonomi Eropa, Inggris Raya, dan Swiss, hal ini mengikuti Kebijakan Persetujuan Pengguna UE dan hukum perlindungan data yang berlaku.
+</string>
+
+    <string name="pp_s2_billing_heading">
+Diproses melalui Google Play Billing (Hanya Tips Opsional)
+</string>
+    <string name="pp_s2_billing_body">
+Saat Anda melakukan pembelian Tip Jar opsional, Google Play memproses transaksi. Kami tidak pernah melihat detail kartu atau bank Anda. Kami menerima sementara token pembelian dan ID produk — keduanya ditangani hanya di perangkat dan tidak pernah disimpan di server kami.
+</string>
+    <string name="pp_s2_billing_note">
+Token pembelian anonim dari Google Play Billing diproses sementara di perangkat untuk mengonfirmasi tip Anda — token tersebut tidak pernah disimpan oleh kami dan tidak dikaitkan dengan identitas Anda.
+</string>
+
+    <string name="pp_s2_crash_heading">
+Pelaporan Crash &amp; ANR (Diagnostik) UFM dapat menangkap informasi diagnostik saat terjadi crash atau freeze sehingga kami dapat memperbaiki masalah. Ini mencakup versi aplikasi, versi Android, model dan pabrikan perangkat, jenis dan pesan pengecualian, serta stack trace. Informasi ini tidak pernah menyertakan file, nama, alamat email, atau informasi akun Anda.\n
+\n
+Tidak ada yang dikirim secara otomatis: setelah crash atau freeze, akan muncul pertanyaan apakah Anda ingin mengirim laporan ke KiloWatch (kilowatch.co.za). Memilih \'Tidak, terima kasih\' akan menghapusnya secara lokal. Anda dapat menonaktifkan deteksi crash dan freeze kapan saja melalui Pengaturan → Pelaporan Crash &amp; ANR; menonaktifkannya juga akan menghapus laporan yang tertunda.
+</string>
+    <string name="pp_s2_crash_body">
+UFM dapat menangkap informasi diagnostik ketika crash atau macet sehingga kami dapat memperbaiki masalahnya. Ini mencakup versi aplikasi, versi Android, model dan produsen perangkat, jenis dan pesan pengecualian, serta pelacakan tumpukan. Itu tidak pernah menyertakan file, nama, alamat email, atau informasi akun Anda.\n
+\n
+Tidak ada yang dikirim secara otomatis: setelah crash atau macet, pesan akan menanyakan apakah Anda ingin mengirim laporan ke KiloWatch (kilowatch.co.za). Memilih \'Tidak, Terima kasih\' akan menghapusnya secara lokal. Anda dapat menonaktifkan deteksi kerusakan dan pembekuan kapan saja melalui Pengaturan → Pelaporan Kerusakan &amp; ANR; menonaktifkannya juga akan menghapus laporan yang tertunda.
+</string>
+
+    <string name="pp_s2_nocollect_heading">
+Apa yang Tidak Pernah Kami Kumpulkan
+</string>
+
+    <string name="pp_s3_local_heading">
+Data Lokal Digunakan Untuk
+</string>
+    <string name="pp_s3_analytics_heading">
+Data Analitik Digunakan Untuk
+</string>
+
+    <string name="pp_s4_storage_heading">
+Izin Penyimpanan
+</string>
+    <string name="pp_s4_network_heading">
+Izin Jaringan
+</string>
+    <string name="pp_s4_network_alert">
+Server Remote Management, hosting File Server, koneksi berbagi jaringan SMB/FTP/SFTP/SCP, sinkronisasi folder, pemasangan perangkat, dan koneksi ADB Terminal semuanya beroperasi hanya di jaringan Wi-Fi lokal Anda. Server Remote Management dan FTP menggunakan protokol tidak terenkripsi; koneksi SFTP dan ADB Terminal menggunakan protokol aman dan terenkripsi. API penyimpanan cloud (Google Drive, OneDrive, Dropbox, kompatibel S3) berkomunikasi dengan aman dengan server masing-masing melalui HTTPS terenkripsi. Tidak ada data lain yang dikirimkan ke server eksternal.
+</string>
+    <string name="pp_s4_other_heading">
+Izin Lainnya
+</string>
+
+    <string name="pp_s5_vault_heading">
+Enkripsi Vault
+</string>
+    <string name="pp_s5_vault_body">
+Vault Terenkripsi menggunakan enkripsi tingkat militer untuk melindungi file Anda.
+</string>
+    <string name="pp_s5_vault_alert">
+Jika Anda lupa PIN dan kode pemulihan, data terenkripsi Anda tidak dapat diakses secara permanen — bahkan kami tidak dapat memulihkannya. Harap simpan ini di tempat yang aman.
+</string>
+    <string name="pp_s5_local_heading">
+Perlindungan Data Lokal
+</string>
+    <string name="pp_s5_remote_heading">
+Keamanan Remote Management
+</string>
+
+    <!-- Section 6 — Google API Limited Use -->
+    <string name="pp_s6_compliance_banner">
+Penggunaan File Manager atas informasi yang diterima dari Google API mematuhi Kebijakan Data Pengguna Layanan Google API, termasuk persyaratan Penggunaan Terbatas.
+</string>
+    <string name="pp_s6_intro">
+Saat Anda menghubungkan akun Google Drive, aplikasi mengakses data pengguna Google Anda hanya untuk menyediakan fitur manajemen file yang Anda gunakan langsung di dalam aplikasi.
+</string>
+    <string name="pp_s6_google_data_heading">
+Data Pengguna Google — Google Drive API
+</string>
+    <string name="pp_s6_google_never_heading">
+Apa yang Tidak Pernah Kami Akses dari Akun Google Anda
+</string>
+    <string name="pp_s6_google_never">
+Kami tidak mengakses Gmail, Kontak Google, Kalender Google, Google Foto (di luar Drive), atau data layanan Google lainnya. Hanya data file Drive minimum yang diperlukan untuk tindakan yang Anda minta yang pernah diakses.
+</string>
+    <string name="pp_s6_permitted_heading">
+Penggunaan yang Diizinkan dari Data Pengguna Google
+</string>
+    <string name="pp_s6_prohibited_heading">
+Penggunaan yang Dilarang — Kami Tidak Pernah Menggunakan Data Pengguna Google Untuk
+</string>
+    <string name="pp_s6_minimum_access">
+File Manager hanya meminta izin Google Drive minimum yang diperlukan untuk melakukan tindakan manajemen file yang Anda pilih. Kami tidak pernah meminta akses ke Gmail, Kontak Google, Kalender Google, atau data layanan Google lainnya.
+</string>
+    <!-- Section 6b — RClone Integration -->
+    <string name="pp_s6b_compliance_banner">
+File Manager mengintegrasikan backend RClone untuk mendukung koneksi ke lebih dari 100 penyedia penyimpanan cloud. Semua konfigurasi dan kredensial dikelola langsung di perangkat Anda.
+</string>
+    <string name="pp_s6b_intro">
+Saat Anda menggunakan integrasi penyimpanan RClone di File Manager, aplikasi memproses kredensial penyimpanan cloud dan metadata file Anda secara lokal. Aplikasi berkomunikasi langsung dengan titik akhir API penyedia penyimpanan cloud pilihan Anda. Kami tidak memediasi koneksi ini, dan kami tidak pernah mengumpulkan, menyimpan, atau mengirimkan kredensial cloud atau file Anda ke server kami.
+</string>
+    <string name="pp_s6b_local_heading">
+Enkripsi Kredensial Lokal
+</string>
+    <string name="pp_s6b_local_body">
+Kata sandi, token, atau kunci API apa pun yang dimasukkan untuk konfigurasi penyimpanan RClone dienkripsi menggunakan kriptografi pada perangkat melalui backend RClone RC dan disimpan dengan aman sebagai rclone_encrypted.json di direktori pribadi aplikasi. File ini tidak dapat diakses oleh aplikasi lain dan akan dihapus secara permanen saat Anda menghapus instalasi aplikasi.
+</string>
+    <string name="pp_s6b_permitted_heading">
+Penggunaan yang Diizinkan dari Data Cloud
+</string>
+    <string-array name="pp_s6b_permitted">
+        <item>
+Penjelajahan Jarak Jauh: Mengambil struktur folder dan metadata file untuk menampilkan konten penyimpanan cloud jarak jauh Anda.
+</item>
+        <item>
+Operasi File: Mengunggah, mengunduh, mengganti nama, menyalin, memindahkan, atau menghapus file di penyimpanan jarak jauh Anda atas permintaan eksplisit Anda.
+</item>
+    </string-array>
+    <!-- Section 6c — Rooted Devices & Superuser Access -->
+    <string name="pp_s6c_compliance_banner">
+Akses Root pada perangkat seluler yang didukung beroperasi secara ketat pada perangkat menggunakan kerangka libsu. Tidak ada data perintah atau file sistem yang ditinggikan yang dikumpulkan atau dikirimkan.
+</string>
+    <string name="pp_s6c_intro">
+Ketika Akses Root diaktifkan pada perangkat seluler yang di-rooting, semua perintah pengguna super, sesi shell root, dan operasi partisi dijalankan secara ketat di perangkat. File Manager tidak mengirimkan, mencatat, mengunggah, atau membagikan file partisi root, biner sistem, atau kredensial pengguna super apa pun ke server KiloWatch atau pihak ketiga mana pun. Hak istimewa root hanya dipanggil atas tindakan pengguna eksplisit dan dapat dicabut kapan saja melalui Pengaturan → Akses Root.
+</string>
+    <string name="pp_s6c_local_heading">
+Eksekusi Root Pada Perangkat
+</string>
+    <string name="pp_s6c_local_body">
+Semua perintah root dan aliran I/O ditangani melalui proses root lokal yang dikelola oleh libsu dan root manager yang Anda instal (Magisk, KernelSU, APatch, SuperSU). Tidak ada kredensial root, kunci su, atau log perintah yang disimpan dari jarak jauh atau dikirimkan ke luar perangkat Anda.
+</string>
+    <string name="pp_s6c_permitted_heading">
+Penggunaan Akses Root yang Diizinkan
+</string>
+    <string-array name="pp_s6c_permitted">
+        <item>
+Penjelajahan Partisi Sistem: Menjelajah dan memeriksa file di partisi root (/) dan direktori yang dilindungi sesuai instruksi eksplisit Anda.
+</item>
+        <item>
+Operasi File yang Ditinggikan: Melakukan penyalinan, pemindahan, pengeditan, atau penghapusan file di lokasi penyimpanan yang dilindungi bila diminta oleh pengguna.
+</item>
+    </string-array>
+    <!-- Section 7 — Data Sharing -->
+    <string name="pp_s7_nosell_alert">
+Kami tidak menjual, menyewakan, memperdagangkan, mentransfer, atau mengungkapkan informasi pribadi atau data pengguna Google Anda kepada pihak ketiga mana pun untuk tujuan apa pun yang tidak terkait langsung dengan penyediaan fitur manajemen file File Manager — titik.
+</string>
+    <string name="pp_s7_third_heading">
+Layanan Pihak Ketiga yang Kami Gunakan
+</string>
+    <string name="pp_s7_saf_note">
+Saat Anda memilih untuk membuka atau membagikan file dengan aplikasi lain — termasuk melalui penyedia dokumen Storage Access Framework (SAF) — kebijakan privasi aplikasi itu sendiri yang mengatur apa yang dilakukannya dengan file tersebut.
+</string>
+    <string name="pp_s7_legal_note">
+Kami juga dapat mengungkapkan informasi jika diwajibkan oleh hukum, perintah pengadilan, atau permintaan pemerintah, sejauh diizinkan oleh hukum yang berlaku. Kami tidak mentransfer atau mengungkapkan informasi pribadi atau data pengguna Google Anda kepada pihak ketiga untuk tujuan selain yang dijelaskan dalam Kebijakan Privasi ini.
+</string>
+
+    <string name="pp_s9_body">
+Anda mengendalikan data Anda. Berikut adalah apa yang dapat Anda lakukan kapan saja.
+</string>
+    <string name="pp_s9_delete_heading">
+Cara Menghapus Semua Data Aplikasi
+</string>
+    <string name="pp_s9_delete_alert">
+Menghapus data atau menghapus instalasi akan menghapus PIN Vault, kode pemulihan, dan kunci enkripsi Anda — membuat konten Vault apa pun tidak dapat diakses secara permanen. Dekripsi semua yang ingin Anda simpan terlebih dahulu.
+</string>
+
+    <string name="pp_s10_body">
+File Manager tidak ditujukan untuk anak-anak di bawah usia 13 tahun. Kami tidak dengan sengaja mengumpulkan informasi pribadi dari anak-anak di bawah 13 tahun. Jika Anda adalah orang tua atau wali dan yakin anak Anda telah memberikan informasi pribadi, silakan hubungi kami.
+</string>
+
+    <string name="pp_s11_body">
+File Manager dikembangkan di Afrika Selatan. Jika Anda menggunakan aplikasi dari negara lain, harap diperhatikan bahwa informasi apa pun dapat diproses di Afrika Selatan atau di negara tempat penyedia layanan pihak ketiga kami (seperti Google) beroperasi.
+</string>
+
+    <string name="pp_s12_body">
+Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Saat melakukannya, kami akan memperbarui tanggal di bagian atas. Untuk perubahan signifikan, kami juga akan memberi tahu Anda di dalam aplikasi. Terus menggunakan aplikasi setelah perubahan berarti Anda menerima Kebijakan yang diperbarui.
+</string>
+
+    <string name="pp_s13_body">
+Aplikasi ini dibuat untuk memenuhi standar Google Play. Semua izin yang diminta diperlukan untuk fungsi aplikasi inti. Sebelum meminta izin sensitif apa pun, aplikasi dengan jelas menjelaskan mengapa izin tersebut diperlukan dan bagaimana akan digunakan. Terkait pembaruan Kebijakan Foto dan Video Oktober 2024: akses luas diperlukan karena ini adalah pengelola file komprehensif yang dirancang untuk operasi massal (memindahkan, mengganti nama, dan menyinkronkan) di semua volume penyimpanan, yang tidak dapat dilakukan secara efisien menggunakan pemilih sistem standar.
+</string>
+
+    <!-- Section 13b — Installed Application Information Prominent Disclosure -->
+    <string name="pp_s13b_intro">
+File Manager mengakses daftar lengkap aplikasi yang terinstal di perangkat Anda melalui izin QUERY_ALL_PACKAGES untuk menyediakan fitur App Manager, Debloater, dan Remote File Server. Penjelasan ini menjelaskan data apa yang diakses, mengapa, dan di mana data tersebut disimpan.
+</string>
+    <string name="pp_s13b_data_heading">
+Data Apa yang Diakses
+</string>
+    <string-array name="pp_s13b_data_items">
+        <item>
+Nama aplikasi dan pengidentifikasi paket (ID paket)
+</item>
+        <item>
+Nama versi dan kode versi
+</item>
+        <item>
+Ukuran file APK
+</item>
+        <item>
+Waktu instalasi pertama dan waktu pembaruan terakhir
+</item>
+        <item>
+Klasifikasi aplikasi sistem vs. aplikasi yang diinstal pengguna
+</item>
+        <item>
+Keberadaan file ekspansi OBB
+</item>
+        <item>
+Ikon aplikasi (ditransmisikan sebagai base64 saat Server File Jarak Jauh aktif)
+</item>
+        <item>
+Metadata file ekspansi Split APK / OBB
+</item>
+    </string-array>
+    <string name="pp_s13b_purpose_heading">
+Mengapa Data Ini Diakses
+</string>
+    <string-array name="pp_s13b_purpose_items">
+        <item>
+Pengelola Aplikasi: Menampilkan daftar lengkap aplikasi yang terinstal beserta detailnya (nama, versi, ukuran, tanggal instalasi) sehingga Anda dapat menjelajah, mencari, dan mengelola aplikasi dari satu tempat.
+</item>
+        <item>
+Perhitungan Penyimpanan Per-Aplikasi: Membaca ukuran file APK dan ukuran direktori data (upaya terbaik) untuk menunjukkan berapa banyak penyimpanan yang digunakan setiap aplikasi.
+</item>
+        <item>
+Debloater: Mencocokkan silang nama paket yang terinstal dengan daftar referensi debloat yang tersedia untuk umum (diunduh dan disimpan dalam cache secara lokal di perangkat Anda) untuk mengidentifikasi aplikasi sistem yang sudah terinstal sebelumnya yang dapat dihapus atau dinonaktifkan dengan aman.
+</item>
+        <item>
+Server File Jarak Jauh: Mengekspos daftar aplikasi terinstal dan metadata melalui REST API di jaringan lokal ke perangkat yang terautentikasi untuk manajemen jarak jauh saat Server File diaktifkan.
+</item>
+    </string-array>
+    <string name="pp_s13b_location_heading">
+Di Mana Data Ini Disimpan
+</string>
+    <string name="pp_s13b_location_body">
+<b>Di perangkat Anda dan jaringan lokal.</b> Semua data aplikasi yang terinstal diproses dan disimpan secara lokal di penyimpanan pribadi aplikasi. Data tersebut tidak pernah diunggah ke server KiloWatch, tidak pernah dibagikan kepada pihak ketiga mana pun, dan tidak pernah digunakan untuk iklan, pembuatan profil, analitik, atau pelatihan AI. Saat fitur Remote File Server diaktifkan, daftar aplikasi yang terinstal dan metadata dapat dikirimkan melalui jaringan lokal Anda ke perangkat yang terautentikasi melalui koneksi HTTPS terenkripsi TLS. Server hanya menerima koneksi dari perangkat di jaringan lokal yang sama, dan semua permintaan memerlukan autentikasi.
+</string>
+
+    <string name="pp_s14_body">
+Jika Anda memiliki pertanyaan atau kekhawatiran tentang Kebijakan Privasi ini, silakan hubungi kami.
+</string>
+
+    <string name="pp_footer">
+Dengan menggunakan File Manager, Anda mengonfirmasi bahwa Anda telah membaca dan memahami Kebijakan Privasi ini.
+</string>
+
+    <!-- Local storage table (Section 2) -->
+    <string-array name="pp_local_data_labels">
+        <item>
+PIN Brankas (di-hash)
+</item>
+        <item>
+Kode Pemulihan (di-hash)
+</item>
+        <item>
+Metadata Brankas
+</item>
+        <item>
+Kunci Enkripsi
+</item>
+        <item>
+Preferensi Aplikasi
+</item>
+        <item>
+Profil Server Berkas
+</item>
+        <item>
+Kredensial Berbagi Jaringan
+</item>
+        <item>
+Info Perangkat yang Dipasangkan
+</item>
+        <item>
+Kunci Otentikasi ADB
+</item>
+        <item>
+Status Otorisasi Porter / Shizuku / Shevery
+</item>
+        <item>
+Tangkapan Layar TV
+</item>
+        <item>
+Profil Sinkronisasi
+</item>
+        <item>
+Token Penyimpanan Cloud (Google Drive, OneDrive, Dropbox)
+</item>
+        <item>
+Kredensial Penyimpanan S3 / Kompatibel S3 (AWS S3, MinIO, IDrive E2, dll.)
+</item>
+        <item>
+Metadata Berkas yang Diindeks (SQLite/Room)
+</item>
+        <item>
+Pilihan Bahasa (Cookie)
+</item>
+        <item>
+Status Pemutaran Media
+</item>
+        <item>
+Status Pemutaran Media
+</item>
+        <item>
+Metadata Audio &amp; Tag Musik
+</item>
+    </string-array>
+    <string-array name="pp_local_data_details">
+        <item>
+Akses aman ke file terenkripsi · Android SharedPreferences
+</item>
+        <item>
+Pemulihan akun jika PIN terlupakan · Android SharedPreferences
+</item>
+        <item>
+Daftar folder &amp; file terenkripsi Anda · Penyimpanan pribadi aplikasi
+</item>
+        <item>
+Enkripsi AES-256-GCM untuk Vault · Android Keystore (didukung perangkat keras)
+</item>
+        <item>
+Tema, pengaturan urutan, preferensi tampilan · Android SharedPreferences
+</item>
+        <item>
+Konfigurasi (nama pengguna, direktori, kata sandi hash) untuk Server File yang dihosting · Penyimpanan pribadi aplikasi
+</item>
+        <item>
+Menghubungkan ke share SMB/FTP Anda (host, nama pengguna, kata sandi) · Penyimpanan pribadi aplikasi
+</item>
+        <item>
+Nama perangkat, ID, dan IP untuk pemasangan perangkat · Penyimpanan pribadi aplikasi
+</item>
+        <item>
+Kunci RSA dan sertifikat yang dihasilkan untuk koneksi ADB aman · Penyimpanan pribadi aplikasi
+</item>
+        <item>
+Status pemberian akses yang ditingkatkan dari aplikasi Porter, Shizuku, atau Shevery Manager · Penyimpanan privat aplikasi
+</item>
+        <item>
+Tangkapan layar yang diambil dari TV yang dipasangkan melalui ADB · Folder Pictures/Screenshots lokal ponsel Anda
+</item>
+        <item>
+URI folder lokal dan jalur jarak jauh untuk setiap profil sinkronisasi · Penyimpanan pribadi aplikasi
+</item>
+        <item>
+Token OAuth untuk mengakses Google Drive, OneDrive, dan Dropbox · Penyimpanan pribadi aplikasi
+</item>
+        <item>
+Access Key ID dan Secret Access Key untuk terhubung ke bucket S3 · Penyimpanan pribadi aplikasi
+</item>
+        <item>
+Metadata file (nama, ukuran, tanggal) untuk penjelajahan dan pencarian cepat yang disimpan dalam database SQLite/Room lokal — dapat dikelola melalui Pengaturan -> Pengindeks Penyimpanan · Penyimpanan pribadi aplikasi
+</item>
+        <item>
+Antrean saat ini, posisi pemutaran, dan pengaturan pemutar untuk melanjutkan dari yang terakhir · Android SharedPreferences
+</item>
+        <item>
+Cookie (ufm_lang) mengingat pilihan bahasa Anda selama sesi dan di seluruh restart browser · Penyimpanan peramban web
+</item>
+        <item>
+Cookie (ufm_lang) mengingat pilihan bahasa Anda sepanjang sesi dan saat browser dimulai ulang · Penyimpanan browser web
+</item>
+        <item>
+Judul, artis, album, tahun, genre, lirik, dan sampul album ditulis langsung ke file audio lokal · Penyimpanan perangkat pengguna (langsung di dalam file audio)
+</item>
+    </string-array>
+
+    <!-- Analytics table (Section 2) -->
+    <string-array name="pp_analytics_labels">
+        <item>
+Informasi Perangkat
+</item>
+        <item>
+Data Penggunaan Aplikasi
+</item>
+        <item>
+Lokasi Umum
+</item>
+    </string-array>
+    <string-array name="pp_analytics_details">
+        <item>
+Model perangkat, versi OS, ukuran layar
+</item>
+        <item>
+Fitur yang digunakan, durasi sesi
+</item>
+        <item>
+Negara/wilayah berdasarkan IP — bukan lokasi pasti Anda
+</item>
+    </string-array>
+
+    <!-- What we never collect (Section 2) -->
+    <string-array name="pp_never_collect">
+        <item>
+File, dokumen, foto, video, atau media Anda
+</item>
+        <item>
+Isi Vault atau kunci enkripsi Anda
+</item>
+        <item>
+PIN atau kode pemulihan Anda
+</item>
+        <item>
+Lokasi pasti Anda
+</item>
+        <item>
+Kontak, pesan, atau log panggilan Anda
+</item>
+        <item>
+Informasi identifikasi pribadi (nama, email, nomor telepon)
+</item>
+        <item>
+Data akun Google apa pun di luar yang Anda minta secara eksplisit di penjelajah file
+</item>
+    </string-array>
+
+    <!-- How we use data (Section 3) -->
+    <string-array name="pp_use_local">
+        <item>
+Autentikasi akses ke Vault Terenkripsi
+</item>
+        <item>
+Enkripsi dan dekripsi file pribadi Anda
+</item>
+        <item>
+Ingat preferensi dan pengaturan Anda
+</item>
+        <item>
+Gunakan akses yang ditingkatkan (Porter/Shizuku/Shevery/ADB) untuk mengelola file yang dilindungi sistem di direktori terbatas
+</item>
+        <item>
+Membuat dan memelihara pengindeksan file untuk penjelajahan dan pencarian cepat (dapat dikelola melalui Pengaturan -> Pengindeks Penyimpanan)
+</item>
+        <item>
+Menyediakan fungsionalitas inti aplikasi
+</item>
+        <item>
+Menyediakan fungsionalitas aplikasi inti
+</item>
+        <item>
+Membaca dan menulis metadata audio dan sampul album yang disematkan langsung di dalam file audio lokal
+</item>
+    </string-array>
+    <string-array name="pp_use_analytics">
+        <item>
+Memahami bagaimana fitur digunakan
+</item>
+        <item>
+Mengidentifikasi dan memperbaiki bug dan kerusakan
+</item>
+        <item>
+Meningkatkan fitur dan pengalaman pengguna
+</item>
+        <item>
+Membuat keputusan pengembangan yang tepat
+</item>
+    </string-array>
+
+    <!-- Storage permissions (Section 4) -->
+    <string-array name="pp_storage_perm_labels">
+        <item>
+MANAGE_EXTERNAL_STORAGE
+</item>
+        <item>
+BACA_EXTERNAL_STORAGE
+</item>
+        <item>
+TULIS_EXTERNAL_STORAGE
+</item>
+    </string-array>
+    <string-array name="pp_storage_perm_details">
+        <item>
+API 30+ · Manajemen file penuh di semua penyimpanan
+</item>
+        <item>
+Di bawah API 33 · Akses file warisan di perangkat lama
+</item>
+        <item>
+Di bawah API 29 · Modifikasi file warisan di perangkat lama
+</item>
+    </string-array>
+
+    <!-- Network permissions (Section 4) -->
+    <string-array name="pp_network_perm_labels">
+        <item>
+INTERNET
+</item>
+        <item>
+ACCESS_LOCAL_NETWORK
+</item>
+        <item>
+ACCESS_WIFI_STATE
+</item>
+        <item>
+ACCESS_NETWORK_STATE
+</item>
+        <item>
+CHANGE_WIFI_MULTICAST_STATE
+</item>
+    </string-array>
+    <string-array name="pp_network_perm_details">
+        <item>
+Memungkinkan manajemen file jarak jauh, hosting File Server lokal, akses berbagi jaringan SMB/FTP/SFTP/SCP/NFS, dan pemasangan perangkat
+</item>
+        <item>
+Memungkinkan penemuan perangkat jaringan lokal, berbagi file LAN (SMB/NFS/WebDAV/FTP/SFTP), streaming media DLNA, dan ADB Nirkabel di Android 17+
+</item>
+        <item>
+Menampilkan alamat IP lokal Anda untuk akses jarak jauh
+</item>
+        <item>
+Mendeteksi jaringan aktif dan status VPN untuk Manajemen Jarak Jauh dan berbagi jaringan
+</item>
+        <item>
+Mengaktifkan penemuan perangkat jaringan lokal (NSD/mDNS) untuk pemasangan perangkat
+</item>
+    </string-array>
+
+    <!-- Other permissions (Section 4) -->
+    <string-array name="pp_other_perm_labels">
+        <item>
+POST_NOTIFICATIONS
+</item>
+        <item>
+moe.shizuku.manager.permission.API_V23 / eu.darken.porter.permission.API
+</item>
+        <item>
+RECEIVE_BOOT_COMPLETED
+</item>
+        <item>
+REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+</item>
+        <item>
+REQUEST_INSTALL_PACKAGES
+</item>
+        <item>
+QUERY_ALL_PACKAGES
+</item>
+        <item>
+FOREGROUND_SERVICE / FOREGROUND_SERVICE_DATA_SYNC
+</item>
+        <item>
+BANGUN_LOCK
+</item>
+    </string-array>
+    <string-array name="pp_other_perm_details">
+        <item>
+Memberi tahu Anda saat operasi file selesai atau penyimpanan hampir penuh
+</item>
+        <item>
+Memungkinkan komunikasi dengan Porter, Shizuku, atau Shevery Manager untuk akses file yang ditingkatkan
+</item>
+        <item>
+Memungkinkan layanan Porter, Shizuku, atau Shevery untuk mulai secara otomatis saat boot untuk ketersediaan segera
+</item>
+        <item>
+Memungkinkan Anda untuk memilih agar Porter, Shizuku, atau Shevery tetap aktif di latar belakang untuk performa yang andal
+</item>
+        <item>
+Memungkinkan instalasi file APK yang Anda pilih
+</item>
+        <item>
+Diperlukan oleh fitur Pengelola Aplikasi dan Debloater. Membaca: nama aplikasi, ID paket, versi, ukuran APK, stempel waktu instalasi dan pembaruan, serta flag sistem vs. aplikasi pengguna — diproses sepenuhnya di perangkat. Tab Debloater mengunduh daftar referensi debloat yang tersedia untuk umum dan mencocokkannya secara lokal dengan nama paket yang terinstal. Tidak ada data aplikasi yang terinstal yang pernah dikirimkan secara eksternal.
+</item>
+        <item>
+Menjalankan Sinkronisasi Folder, transfer file, dan pemutaran media sebagai layanan latar depan sehingga selesai dengan andal dan terus diputar meskipun layar mati atau Anda menggunakan aplikasi lain
+</item>
+        <item>
+Menjaga CPU dan Wi-Fi tetap aktif selama transfer file besar dan pemutaran media sehingga selesai dengan andal meskipun layar mati
+</item>
+    </string-array>
+
+    <!-- Encryption spec (Section 5) -->
+    <string-array name="pp_encryption_labels">
+        <item>
+Algoritma
+</item>
+        <item>
+Penyimpanan Kunci
+</item>
+        <item>
+Ukuran Kunci
+</item>
+        <item>
+Otentikasi
+</item>
+    </string-array>
+    <string-array name="pp_encryption_details">
+        <item>
+AES-256-GCM (Standar Enkripsi Tingkat Lanjut dengan Mode Galois/Penghitung)
+</item>
+        <item>
+Android Keystore — penyimpanan aman yang didukung perangkat keras
+</item>
+        <item>
+256-bit
+</item>
+        <item>
+PIN yang ditentukan pengguna
+</item>
+    </string-array>
+
+    <!-- Local data protection (Section 5) -->
+    <string-array name="pp_local_protection">
+        <item>
+Semua data lokal disimpan di area penyimpanan pribadi aplikasi — aplikasi lain tidak dapat mengaksesnya.
+</item>
+        <item>
+PIN Anda di-hash sebelum disimpan — kami tidak pernah melihatnya dalam teks biasa.
+</item>
+        <item>
+Kredensial berbagi jaringan disimpan di penyimpanan pribadi aplikasi dan tidak pernah dikirimkan secara eksternal.
+</item>
+        <item>
+Token OAuth untuk Google Drive, OneDrive, dan Dropbox disimpan di penyimpanan pribadi aplikasi dan tidak pernah dikirimkan ke server kami atau pihak ketiga mana pun.
+</item>
+        <item>
+Kredensial akses S3 / Kompatibel S3 (Access Key ID dan Secret Access Key) disimpan di penyimpanan pribadi aplikasi dan digunakan secara eksklusif untuk mengautentikasi permintaan ke titik akhir yang Anda konfigurasi — kredensial tersebut tidak pernah dikirimkan ke server kami.
+</item>
+        <item>
+Prosedur keamanan diterapkan untuk melindungi kerahasiaan semua data yang disimpan secara lokal.
+</item>
+        <item>
+Semua data secara otomatis dihapus saat Anda mencopot pemasangan aplikasi.
+</item>
+    </string-array>
+
+    <!-- Remote security (Section 5) -->
+    <string-array name="pp_remote_security">
+        <item>
+Akses yang dilindungi PIN — hanya orang yang Anda otorisasi yang dapat terhubung.
+</item>
+        <item>
+Otentikasi berbasis sesi pada setiap koneksi.
+</item>
+        <item>
+Beroperasi hanya di jaringan lokal Anda — tanpa akses internet eksternal.
+</item>
+        <item>
+Server mati secara otomatis saat Anda keluar dari layar Manajemen Jarak Jauh.
+</item>
+        <item>
+Penting: Manajemen Jarak Jauh menggunakan HTTP tidak terenkripsi. Akses Vault melalui Manajemen Jarak Jauh (termasuk entri PIN) dikirimkan tanpa enkripsi melalui jaringan lokal Anda. Gunakan hanya di jaringan yang Anda percayai, seperti Wi-Fi rumah Anda.
+</item>
+    </string-array>
+
+    <!-- Google Drive user data table (Section 6) -->
+    <string-array name="pp_google_data_labels">
+        <item>
+Metadata File &amp; Folder (nama, ukuran, tipe MIME, tanggal modifikasi, ID Drive)
+</item>
+        <item>
+Konten Biner File
+</item>
+        <item>
+Token Akses OAuth &amp; Token Penyegaran
+</item>
+    </string-array>
+    <string-array name="pp_google_data_when">
+        <item>
+Saat Anda menjelajahi Google Drive dalam aplikasi
+</item>
+        <item>
+Hanya saat Anda secara eksplisit membuka, mengunduh, mengunggah, menyalin, memindahkan, atau menyinkronkan file
+</item>
+        <item>
+Disimpan secara lokal setelah Anda masuk ke Google Drive
+</item>
+    </string-array>
+    <string-array name="pp_google_data_purposes">
+        <item>
+Menampilkan konten Drive Anda di penjelajah file
+</item>
+        <item>
+Melakukan operasi file spesifik yang Anda minta
+</item>
+        <item>
+Mempertahankan sesi terautentikasi Anda tanpa perlu masuk berulang kali
+</item>
+    </string-array>
+    <!-- Permitted uses of Google data (Section 6) -->
+    <string-array name="pp_google_permitted">
+        <item>
+Menelusuri Drive Anda: Mengambil metadata file dan folder untuk menampilkan konten Drive Anda.
+</item>
+        <item>
+Mengunggah file: Mengirim file lokal ke Drive Anda saat Anda secara eksplisit memintanya.
+</item>
+        <item>
+Mengunduh file: Mengambil file Drive ke perangkat Anda saat Anda secara eksplisit memintanya.
+</item>
+        <item>
+Memindahkan &amp; menyalin file: Melakukan operasi file di sisi Drive yang Anda mulai secara eksplisit.
+</item>
+        <item>
+Menghapus file: Menghapus file Drive yang Anda pilih secara eksplisit untuk dihapus.
+</item>
+        <item>
+Sinkronisasi Folder: Menyinkronkan folder lokal dengan folder Drive sesuai dengan profil sinkronisasi yang Anda konfigurasi.
+</item>
+    </string-array>
+    <!-- Prohibited uses of Google data (Section 6) -->
+    <string-array name="pp_google_prohibited">
+        <item>
+Periklanan yang ditargetkan, dipersonalisasi, ditargetkan ulang, atau berbasis minat
+</item>
+        <item>
+Menjual ke pialang data atau memberikan kepada penjual kembali informasi
+</item>
+        <item>
+Menentukan kelayakan kredit atau untuk tujuan pinjaman apa pun
+</item>
+        <item>
+Melatih kecerdasan buatan atau model pembelajaran mesin
+</item>
+        <item>
+Membuat database atau profil pengguna yang tidak terkait dengan manajemen file
+</item>
+        <item>
+Penambangan data, pengikisan, atau agregasi apa pun untuk tujuan eksternal
+</item>
+        <item>
+Mentransfer data pengguna Google ke pihak ketiga mana pun dengan alasan apa pun selain menyediakan atau meningkatkan fitur manajemen file aplikasi, atau sebagaimana diwajibkan oleh hukum
+</item>
+    </string-array>
+    <!-- Third parties (Section 7) -->
+    <string-array name="pp_third_party_names">
+        <item>
+Analisis Firebase
+</item>
+        <item>
+Layanan Google Play
+</item>
+        <item>
+Penagihan Google Play
+</item>
+        <item>
+API Microsoft OneDrive
+</item>
+        <item>
+API Google Drive
+</item>
+        <item>
+API Dropbox
+</item>
+        <item>
+AWS S3 / API Kompatibel S3 (misal AWS S3, MinIO, IDrive E2)
+</item>
+    </string-array>
+    <string-array name="pp_third_party_providers">
+        <item>
+Google LLC
+</item>
+        <item>
+Google LLC
+</item>
+        <item>
+Google LLC
+</item>
+        <item>
+Perusahaan Microsoft
+</item>
+        <item>
+Google LLC
+</item>
+        <item>
+Dropbox, Inc.
+</item>
+        <item>
+Amazon Web Services &amp; penyedia kompatibel
+</item>
+    </string-array>
+    <string-array name="pp_third_party_purposes">
+        <item>
+Analitik penggunaan anonim
+</item>
+        <item>
+Distribusi aplikasi, pembaruan, dan ulasan dalam aplikasi
+</item>
+        <item>
+Memproses pembelian tip opsional dalam aplikasi (hanya token pembelian, di perangkat)
+</item>
+        <item>
+Mengautentikasi dan memproses permintaan pengguna untuk integrasi Microsoft OneDrive
+</item>
+        <item>
+Mengautentikasi dan memproses permintaan manajemen file yang dimulai pengguna untuk integrasi Google Drive
+</item>
+        <item>
+Mengautentikasi dan memproses permintaan pengguna untuk integrasi Dropbox
+</item>
+        <item>
+Mengautentikasi dan memproses permintaan manajemen file yang dimulai pengguna untuk penyimpanan cloud kompatibel S3 melalui titik akhir yang Anda konfigurasi
+</item>
+    </string-array>
+
+    <!-- Data retention (Section 8) -->
+    <string-array name="pp_retention_labels">
+        <item>
+Data Aplikasi Lokal
+</item>
+        <item>
+Kunci Enkripsi Vault
+</item>
+        <item>
+Metadata File yang Diindeks
+</item>
+        <item>
+Token OAuth Google Drive / OneDrive / Dropbox
+</item>
+        <item>
+Kredensial Akses S3 / Kompatibel S3
+</item>
+        <item>
+Data Analytics Firebase
+</item>
+    </string-array>
+    <string-array name="pp_retention_details">
+        <item>
+Sampai Anda mencopot pemasangan aplikasi
+</item>
+        <item>
+Sampai Anda mencopot pemasangan aplikasi
+</item>
+        <item>
+Sampai dihapus melalui Pengaturan -> Indeks Penyimpanan, atau sampai pencopotan pemasangan aplikasi
+</item>
+        <item>
+Sampai Anda memutuskan akun di Pengaturan, atau sampai pencopotan pemasangan aplikasi
+</item>
+        <item>
+Sampai Anda menghapus profil S3 di Pengaturan, atau sampai pencopotan pemasangan aplikasi
+</item>
+        <item>
+14 bulan (periode penyimpanan bawaan Google)
+</item>
+    </string-array>
+
+    <!-- Your rights (Section 9) -->
+    <string-array name="pp_rights">
+        <item>
+Akses data yang tersimpan secara lokal langsung melalui aplikasi.
+</item>
+        <item>
+Hapus data Vault dengan menghapus item dari Vault.
+</item>
+        <item>
+Kelola dan hapus metadata file yang diindeks melalui Pengaturan -> Pengindeks Penyimpanan.
+</item>
+        <item>
+Putuskan koneksi akun Google Drive, OneDrive, atau Dropbox Anda kapan saja untuk mencabut akses dan menghapus token OAuth yang tersimpan.
+</item>
+        <item>
+Hapus profil penyimpanan S3 / S3-Kompatibel Anda kapan saja melalui Pengaturan untuk menghapus kredensial akses yang tersimpan.
+</item>
+        <item>
+Ekspor file Anda menggunakan fitur bagikan atau salin.
+</item>
+        <item>
+Berikan atau tarik persetujuan untuk Firebase Analytics kapan saja melalui Pengaturan → Analitik Penggunaan di dalam aplikasi; atau gunakan pengaturan perangkat Android Anda.
+</item>
+    </string-array>
+
+    <!-- Delete steps (Section 8) -->
+    <string-array name="pp_delete_steps">
+        <item>
+Buka Pengaturan Android dan masuk ke Aplikasi.
+</item>
+        <item>
+Temukan dan ketuk File Manager.
+</item>
+        <item>
+Ketuk Penyimpanan → Hapus Data, atau cukup copot pemasangan aplikasi.
+</item>
+    </string-array>
+
+    <!-- Play Store compliance table (Section 12) -->
+    <string-array name="pp_compliance_labels">
+        <item>
+Izin Penyimpanan
+</item>
+        <item>
+Izin Jaringan
+</item>
+        <item>
+Status Jaringan
+</item>
+        <item>
+Multicast
+</item>
+        <item>
+Notifikasi
+</item>
+        <item>
+Instal Paket
+</item>
+        <item>
+Akses yang Ditingkatkan (Porter, Shizuku &amp; Shevery)
+</item>
+        <item>
+Pengindeks Penyimpanan
+</item>
+        <item>
+Kueri Paket
+</item>
+        <item>
+Ulasan Dalam Aplikasi
+</item>
+        <item>
+Dukungan Gambar AVIF
+</item>
+        <item>
+Animasi Lottie
+</item>
+        <item>
+Tooltip &amp; Panduan Interaktif
+</item>
+        <item>
+Latar Belakang Buram Waktu Nyata
+</item>
+    </string-array>
+    <string-array name="pp_compliance_details">
+        <item>
+Penjelajahan dan pengelolaan file
+</item>
+        <item>
+Pengelolaan file jarak jauh, berbagi jaringan SMB/FTP/SFTP/SCP/NFS, dan pemasangan perangkat melalui Wi-Fi lokal
+</item>
+        <item>
+Deteksi VPN untuk Manajemen Jarak Jauh dan konektivitas berbagi jaringan
+</item>
+        <item>
+Penemuan perangkat jaringan lokal (NSD/mDNS) untuk pemasangan perangkat
+</item>
+        <item>
+Peringatan penyelesaian operasi dan peringatan penyimpanan
+</item>
+        <item>
+Instalasi APK dari penyimpanan lokal
+</item>
+        <item>
+Manajemen file tingkat lanjut di direktori sistem yang dibatasi melalui API Porter / Shizuku
+</item>
+        <item>
+Mengindeks metadata file secara lokal untuk pencarian cepat
+</item>
+        <item>
+Fitur Manajer Aplikasi dan Debloater — membaca nama paket, versi, ukuran, dan bendera sistem/pengguna yang terinstal hanya di perangkat. Tidak diunggah atau dibagikan. Debloater melakukan referensi silang nama paket secara lokal dengan daftar referensi debloat yang tersedia untuk umum.
+</item>
+        <item>
+Google Play In-App Review API untuk mengumpulkan umpan balik pengguna
+</item>
+        <item>
+Merender animasi UI yang mulus di seluruh aplikasi melalui pustaka Lottie v6.3.0 (com.airbnb.android:lottie)
+</item>
+        <item>
+Merender animasi UI yang halus di seluruh aplikasi melalui pustaka Lottie v6.3.0 (com.airbnb.android:lottie)
+</item>
+        <item>
+Menampilkan tooltip arah lokal pada perangkat dan panduan interaktif melalui perpustakaan Balloon v1.7.6 (com.github.skydoves:balloon); tidak mengumpulkan data
+</item>
+        <item>
+Merender keburaman latar belakang kaca buram lokal pada bilah mengambang melalui perpustakaan BlurView v4.0.0 (com.github.Dimezis:BlurView); tidak mengumpulkan data
+</item>
+    </string-array>
+
+
+    <!-- Contact (Section 14) -->
+    <string-array name="pp_contact_labels">
+        <item>
+E-mail
+</item>
+    </string-array>
+    <string-array name="pp_contact_values">
+        <item>
+support@kilowatch.co.za
+</item>
+    </string-array>
+
+</resources>

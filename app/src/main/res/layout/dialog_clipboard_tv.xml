@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="28dp"
+    android:background="@drawable/bg_dialog_glass">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="12dp">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_paste"
+            app:tint="?attr/colorPrimary"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:id="@+id/txtClipboardTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:text="@string/clipboard"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/tv_text_primary" />
+
+        <!-- Clear all button in Header -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnClearClipboard"
+            style="@style/Widget.Material3.Button"
+            app:backgroundTint="@null"
+            android:background="@drawable/selector_tv_button_danger"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="@string/clear_all"
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            app:icon="@drawable/ic_delete"
+            app:iconTint="?attr/ufmDenied"
+            app:iconSize="16dp"
+            app:strokeColor="#55FF5252"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="12dp"
+            android:focusable="true"
+            android:focusableInTouchMode="true" />
+    </LinearLayout>
+
+    <!-- Slot Tabs (visible when more than 1 slot) -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabClipboardSlots"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:visibility="gone"
+        app:tabMode="scrollable"
+        app:tabGravity="start"
+        app:tabIndicatorHeight="3dp"
+        app:tabIndicatorColor="?attr/ufmFocusFill"
+        app:tabTextColor="@color/tv_text_secondary"
+        app:tabSelectedTextColor="@color/tv_text_primary" />
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#33FFFFFF"
+        android:layout_marginTop="4dp" />
+
+    <!-- ViewPager2 for slot items -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/vpClipboardSlots"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:nestedScrollingEnabled="true" />
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#33FFFFFF"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Action Buttons Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Slot actions group (Remove Slot + Paste This Slot) -->
+        <LinearLayout
+            android:id="@+id/layoutSlotActions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <!-- Remove Slot button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRemoveSlot"
+                style="@style/Widget.Material3.Button"
+                app:backgroundTint="@null"
+                android:background="@drawable/selector_tv_button_danger"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:minWidth="140dp"
+                android:layout_marginEnd="10dp"
+                android:text="@string/remove_slot"
+                android:textColor="@android:color/white"
+                android:textSize="14sp"
+                app:icon="@drawable/ic_delete"
+                app:iconTint="?attr/ufmDenied"
+                app:iconSize="18dp"
+                app:strokeColor="#55FF5252"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="14dp"
+                android:focusable="true"
+                android:focusableInTouchMode="true" />
+
+            <!-- Paste This Slot button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPasteSlot"
+                style="@style/Widget.Material3.Button"
+                app:backgroundTint="@null"
+                android:background="@drawable/selector_tv_button"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:minWidth="150dp"
+                android:layout_marginEnd="10dp"
+                android:text="@string/paste_this_slot"
+                android:textColor="@color/tv_button_text_selector"
+                android:textSize="14sp"
+                app:icon="@drawable/ic_paste"
+                app:iconSize="18dp"
+                app:strokeColor="#33FFFFFF"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="14dp"
+                android:focusable="true"
+                android:focusableInTouchMode="true" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Paste All / Paste Here Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPasteHere"
+            style="@style/Widget.Material3.Button"
+            android:textColor="@color/tv_button_text_selector"
+            android:background="@drawable/selector_tv_button"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:minWidth="160dp"
+            android:text="@string/paste_all_slots"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            app:icon="@drawable/ic_paste"
+            app:iconSize="18dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="16dp"
+            app:backgroundTint="@null" />
+    </LinearLayout>
+
+</LinearLayout>

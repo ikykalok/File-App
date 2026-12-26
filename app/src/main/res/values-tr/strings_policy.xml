@@ -1,0 +1,1845 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SHARED
+    ═══════════════════════════════════════════════════════════ -->
+    <string name="policy_app_name">
+File Manager
+</string>
+    <string name="policy_company">
+Kiloİzle
+</string>
+    <string name="policy_last_updated">
+Son Güncelleme: Aralık 2026
+</string>
+    <string name="policy_play_store_url">
+https://play.google.com/store/apps/details?id=za.kilowatch.ultimatefilemanager
+</string>
+    <string name="policy_contact_email">
+support@kilowatch.co.za
+</string>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TERMS AND CONDITIONS
+    ═══════════════════════════════════════════════════════════ -->
+    <string name="tc_screen_title">
+Şartlar ve Koşullar
+</string>
+    <string name="tc_summary">
+File Manager\'yu indirerek veya kullanarak bu Şartları kabul etmiş olursunuz. Bunları olabildiğince açık ve jargondan uzak yazdık.
+</string>
+
+    <!-- Section titles -->
+    <string name="tc_s1_title">
+1. Ne Kadar Anlaşıyorsunuz
+</string>
+    <string name="tc_s2_title">
+2. Uygulama Ne Yapar?
+</string>
+    <string name="tc_s3_title">
+3. Risk ve Sorumluluk — Açık Gerçek
+</string>
+    <string name="tc_s3a_title">
+3a. Uygulama İçi Satın Almalar ve Fatura
+</string>
+    <string name="tc_s3b_title">
+3b. RClone Bulut Entegrasyonu
+</string>
+    <string name="tc_s3c_title">
+3c. Köklü Cihazlar ve Süper Kullanıcı Ayrıcalıkları
+</string>
+    <string name="tc_s4_title">
+4. Sorumluluklarınız
+</string>
+    <string name="tc_s5_title">
+5. İhtiyacımız Olan İzinler ve Nedenleri
+</string>
+    <string name="tc_s6_title">
+6. Kim Neye Sahip?
+</string>
+    <string name="tc_s7_title">
+7. Kullandığımız Açık Kaynak Bileşenler
+</string>
+    <string name="tc_s8_title">
+8. Bu Şartlarda Değişiklikler
+</string>
+    <string name="tc_s9_title">
+9. Bir Şey Ters Giderse
+</string>
+    <string name="tc_s10_title">
+10. Geçerli Kanun
+</string>
+    <string name="tc_s11_title">
+11. Sorularınız mı Var? Bize Ulaşın
+</string>
+
+    <!-- Section body text -->
+    <string name="tc_s1_body">
+File Manager\'yu Google Play Store\'dan indirerek veya açarak bu Şartları kabul etmiş olursunuz. Kabul etmek istemiyorsanız uygulamayı yüklemeyin veya kullanmayın.
+</string>
+
+    <string name="tc_s2_body">
+File Manager, telefonlar ve Android TV\'de kullanılabilen, dosyalarınızı düzenli ve güvende tutmak için araçlarla dolu ücretsiz bir Android uygulamasıdır.
+</string>
+
+    <string name="tc_s3_body">
+Bu uygulamayı özenle geliştirdik, ancak kullanmadan önce bilmeniz gereken bazı önemli gerçekler var.
+</string>
+
+    <string name="tc_s3a_body">
+Uygulama, isteğe bağlı bir \"Geliştiriciyi Destekle\" Bahşiş Kutusu sunar — geliştirmeyi destekleyen üç tek seferlik gönüllü satın alma. Bahşişler size ek özellik kazandırmaz; uygulama her zaman tamamen ücretsizdir.
+</string>
+    <string name="tc_s3a_payment">
+Tüm işlemler Google Play Faturalama üzerinden gerçekleşir. Kart veya banka bilgilerinizi asla görmeyiz.
+</string>
+    <string name="tc_s3a_refunds">
+Bahşiş satın alımları gönüllüdür ve Google Play tarafından işlenir. Geri ödeme talepleri, Google Play\'in geri ödeme politikası ve geçerli yasalar (Güney Afrika Tüketiciyi Koruma Yasası dahil) uyarınca doğrudan Google Play tarafından ele alınır. KiloWatch geri ödemeleri bağımsız olarak işlemez.
+</string>
+    <string name="tc_s3a_recurring">
+Abonelik yoktur. Her bahşiş, tek seferlik tüketilebilir bir satın almadır. Asla otomatik olarak ücretlendirilmezsiniz.
+</string>
+    <string name="tc_s3a_no_obligation">
+Bahşiş vermek tamamen isteğe bağlıdır. Tüm özellikler her zaman ücretsiz olarak kullanılabilir.
+</string>
+
+    <string name="tc_s3b_body">
+Uygulama, entegre RClone arka ucu kullanarak çok çeşitli üçüncü taraf bulut depolama sağlayıcılarına bağlanmayı destekler. Bu özelliği kullandığınızda aşağıdaki koşullar geçerlidir:
+</string>
+    <string-array name="tc_rclone_labels">
+        <item>
+Doğrudan API İletişimi
+</item>
+        <item>
+Kimlik Bilgisi Güvenliği
+</item>
+        <item>
+Üçüncü Taraf Koşulları
+</item>
+        <item>
+Bağlantı Garantisi Yok
+</item>
+    </string-array>
+    <string-array name="tc_rclone_details">
+        <item>
+RClone depolama sağlayıcılarına (Filen, Mega ve diğerleri gibi) yapılan tüm ağ istekleri, cihazınızdan doğrudan ilgili sağlayıcının uç noktalarına gerçekleştirilir. Hiçbir veri KiloWatch sunucularından geçmez.
+</item>
+        <item>
+RClone yapılandırma profilleriniz ve şifreleriniz, RClone RC arka ucu aracılığıyla cihazda şifrelenir ve uygulamanın özel deposunda rclone_encrypted.json olarak yerel olarak saklanır. Bu dosyayı korumak için cihazınızın güvenliğini sağlamak tamamen sizin sorumluluğunuzdadır.
+</item>
+        <item>
+Herhangi bir RClone entegreli bulut depolama kullanımınız, ilgili bulut sağlayıcısının hizmet şartlarına ve gizlilik politikasına tabidir. Bu uygulama aracılığıyla dosyalara erişirken onların şartlarına uymalısınız.
+</item>
+        <item>
+Bulut sağlayıcı API\'leri ve uç noktaları bildirim yapılmadan değişebileceğinden, belirli bir RClone sağlayıcısının erişilebilir kalacağını veya kesintisiz çalışacağını garanti edemeyiz.
+</item>
+    </string-array>
+    <string name="tc_s3b_summary">
+RClone üzerinden bulut sürücülerine bağlanma işlemi doğrudan telefonunuzdan veya TV\'nizden yapılır. Bulut dosyalarınızı veya şifrelerinizi asla görmeyiz. Şifreleriniz telefonunuzda şifrelenir ve yapılandırdığınız bulut sağlayıcısının şartlarına tabisiniz.
+</string>
+    <string name="tc_s3c_body">
+Root erişimli bir mobil cihazda Root Erişimini etkinleştirmeyi seçtiğinizde File Manager, kurulu kök yöneticinizden (Magisk, KernelSU, APatch, SuperSU) Süper Kullanıcı izinleri istemek için libsu kitaplığını kullanır. Süper kullanıcı erişimi, cihazınızın sistem bölümlerinde (kök / bağlama noktası dahil) sınırsız okuma ve yazma yetenekleri sağlar. Sistem dosyalarını değiştirmek, yeniden adlandırmak veya silmek, kalıcı işletim sistemi bozulması, önyükleme döngüleri, veri kaybı veya tuğla oluşturma gibi ciddi riskler taşır. Root Erişimini kullanma riskinin tamamen size ait olduğunu kabul edersiniz. KiloWatch, root işlemlerinden kaynaklanan cihaz kararsızlığı, donanım arızası veya veri kaybı konusunda hiçbir sorumluluk kabul etmez.
+</string>
+
+    <string name="tc_s4_body">
+Bu uygulamayı kullanmak, sizin tarafınızdan birkaç basit sorumluluk gerektirir.
+</string>
+
+    <string name="tc_s5_body">
+Uygulama, düzgün çalışmak için belirli Android izinleri ister. İşte her birinin tam olarak ne için olduğu.
+</string>
+
+    <string name="tc_s6_body">
+Uygulamayı özgürce kullanabilirsiniz. Tescilli mağaza sürümü bileşenleri kopyalanamaz, yeniden dağıtılamaz veya satılamaz; FOSS sürümü ve paket halindeki açık kaynak kitaplıklar ise ilgili lisanslara (GPL-3.0 ve LGPL-2.1+ gibi) tabidir.
+</string>
+
+    <string name="tc_s7_body">
+Büyük açık kaynak projelerin omuzlarında yükseldik. Her biri kendi lisansına tabidir — her kitaplık için tam lisans metnini uygulama içinde Ayarlar → Yasal → Açık Kaynak Lisansları altında görüntüleyebilirsiniz.
+</string>
+
+    <string name="tc_s8_body">
+Bu Şartları zaman zaman güncelleyebiliriz. Güncellediğimizde, bu belgenin başındaki tarihi güncelleriz. Herhangi bir değişiklikten sonra uygulamayı kullanmaya devam etmeniz, güncellenmiş Şartları kabul ettiğiniz anlamına gelir.
+</string>
+
+    <string name="tc_s9_body">
+Bu Şartlar ihlal edilirse — örneğin uygulama yasadışı faaliyetler için veya bir başkasının cihazına izinsiz erişmek için kullanılırsa — uygulamaya erişimi askıya alma veya sonlandırma hakkını saklı tutarız.
+</string>
+
+    <string name="tc_s10_body">
+Bu Şartlar, Güney Afrika Cumhuriyeti yasalarına tabidir. Herhangi bir anlaşmazlık, kanun ihtilafı hükümlerine bakılmaksızın Güney Afrika yargı yetkisi altında çözülecektir.
+</string>
+
+    <string name="tc_s11_body">
+Burada net olmayan bir şey varsa veya haklarınızla ilgili sorularınız varsa lütfen bizimle iletişime geçin.
+</string>
+
+    <string name="tc_footer">
+File Manager\'yu kullanarak bu Şartlar ve Koşulları okuduğunuzu ve anladığınızı onaylamış olursunuz.
+</string>
+
+    <!-- Feature list (Section 2) -->
+    <string-array name="tc_features">
+        <item>
+Dosya Tarayıcı — Cihazınızın herhangi bir yerindeki dosyalara göz atın, kopyalayın, taşıyın, yeniden adlandırın ve silin.
+</item>
+        <item>
+Şifreli Kasa — hassas dosyaları kendi PIN\'inizle AES-256-GCM şifrelemesinin arkasına kilitleyin.
+</item>
+        <item>
+Dosya Sunucusu — Dosyaları yerel ağınız üzerinden paylaşmak için doğrudan cihazınızda bir FTP veya güvenli SFTP sunucusu barındırın.
+</item>
+        <item>
+Uzaktan Yönetim — APK\'ların uzaktan yüklenmesini, indirilmesini ve kurulmasını destekleyen yerleşik bir HTTP sunucusu aracılığıyla dosyaları yerel Wi-Fi\'niz üzerinden yönetin.
+</item>
+        <item>
+Ağ Paylaşımları — uzak dosyalara göz atmak, indirmek ve yönetmek için yerel ağınızdaki SMB, FTP ve NFS sunucularına bağlanın.
+</item>
+        <item>
+Klasör Senkronizasyonu — yerel telefon klasörlerini seçtiğiniz bir programa göre (aralık veya belirli bir zaman, günlük, haftalık veya aylık) bir SMB veya FTP ağ paylaşımına otomatik olarak yedekleyin.
+</item>
+        <item>
+Cihaz Eşleştirme — Dosyaları aktarmak ve yüklemek için cep telefonunuzu ve Android TV\'nizi yerel Wi-Fi üzerinden eşleştirin.
+</item>
+        <item>
+ADB Terminali — doğrudan kabuk erişimi ve gelişmiş sorun giderme için ADB\'yi (Android Hata Ayıklama Köprüsü) kullanarak yerel Wi-Fi\'niz üzerinden Geliştirici Modunda Android cihazlara bağlanın.
+</item>
+        <item>
+Yerleşik Görüntüleyiciler — metin dosyalarını, PDF\'leri, animasyonlu görüntüleri (APNG, GIF, animasyonlu WebP, AVIF, SVG ve daha fazlası), arşivleri ve diğer formatları doğrudan uygulamanın içinden görüntüleyin.
+</item>
+        <item>
+Gelişmiş ZIP ​​Desteği — parola korumalı ve AES şifreli ZIP arşivleri oluşturun ve çıkarın.
+</item>
+        <item>
+Uzak Ekran Görüntüleri — eşleştirilmiş Android TV\'nizin ekranını ADB aracılığıyla yerel Wi-Fi üzerinden yakalayın ve doğrudan telefonunuzun depolama alanına kaydedin.
+</item>
+        <item>
+7Z Arşiv Desteği — LZMA/LZMA2 sıkıştırmasıyla 7Z arşivlerini çıkarın.
+</item>
+        <item>
+Dosya Arama — cihazınızın depolama alanındaki dosyaları ve klasörleri hızlı bir şekilde bulun.
+</item>
+        <item>
+Depolama Analizörü — depolama alanınızı nelerin kullandığının görsel bir dökümünü görün.
+</item>
+        <item>
+Uygulama Yöneticisi — önceden yüklenmiş uygulamalar için blokaj kaldırma önerileriyle birlikte cihazınızda yüklü tüm uygulamaları görüntüleyin ve yönetin.
+</item>
+        <item>
+APK Yükleyici — Android uygulamalarını yükleyin ve APK\'ları (XAPK) doğrudan yerel olarak kaydedilen dosyalardan bölün.
+</item>
+        <item>
+Yükseltilmiş Erişim (Porter, Shizuku, Shevery ve ADB) — cihazınızı rootlamadan sistem dosyalarını ve kısıtlı dizinleri yönetmek için root benzeri erişim elde edin.
+</item>
+        <item>
+Kök Erişimi (Mobil) — Kök erişimli cihazların sistem düzeyindeki bölümlere ve korumalı dizinlere göz atması, yönetmesi ve incelemesi için yükseltilmiş Süper Kullanıcı erişimi.
+</item>
+        <item>
+Depolama Dizini Oluşturucu — anında arama ve olağanüstü hızlı tarama için yerel bir dosya meta veri dizini oluşturun.
+</item>
+        <item>
+Depolama Erişim Çerçevesi — diğer uygulamalar dosyalarınıza UFM\'nin belge sağlayıcısı aracılığıyla erişebilir.
+</item>
+        <item>
+İpucu Kavanozu — geliştiriciyi desteklemek için isteğe bağlı tek seferlik satın alımlar; Uygulama bahşiş vermeden her zaman ücretsizdir.
+</item>
+        <item>
+UFM Medya Oynatıcı — arka planda oynatma, bildirim kontrolleri, Resim İçinde Resim modu ve çalma listesi yönetimi ile ses, video ve SMIL animasyonlu SVG/SVGZ vektör dosyalarını oynatın.
+</item>
+        <item>
+GIF Oluşturucu — özel kare hızı, yeniden boyutlandırma seçenekleri ve sürükleyip bırakarak çerçeve yeniden sıralaması ile seçilen görüntülerden animasyonlu GIF dosyaları oluşturun.
+</item>
+        <item>
+Fotoğraf EXIF ​​Araçları — fotoğraf EXIF ​​ve GPS meta verilerini inceleyin, özel coğrafi etiketleri ve cihaz bilgilerini temizleyin ve yakalama zaman damgalarını ve kamera meta verilerini kullanarak fotoğrafları toplu olarak yeniden adlandırın.
+</item>
+        <item>
+Müzik Etiketi Düzenleyicisi (Mobil) — ses meta verisi açıklamalarını (başlık, sanatçı, albüm, yıl, tür, şarkı sözleri) ve doğrudan ses dosyalarının içine yerleştirilmiş albüm resmini inceleyin, düzenleyin, temizleyin ve toplu olarak güncelleyin.
+</item>
+        <item>
+İndirme Yöneticisi — dosyaları doğrudan HTTP/HTTPS URL\'leri ve eşler arası Mıknatıs bağlantıları veya açık kaynak dağıtımları, kamuya açık medya ve yetkili içerik için .torrent dosyaları aracılığıyla indirin.
+</item>
+    </string-array>
+
+    <!-- Risk table (Section 3) — label|detail pairs -->
+    <string-array name="tc_risk_labels">
+        <item>
+Veri Kaybı
+</item>
+        <item>
+Kasa PIN\'i
+</item>
+        <item>
+APK Dosyaları
+</item>
+        <item>
+Dosya Sunucusu Güvenliği
+</item>
+        <item>
+Ağ Paylaşımı Kimlik Bilgileri
+</item>
+        <item>
+Klasör Senkronizasyonu
+</item>
+        <item>
+Sistem Uygulaması Kaldırma
+</item>
+        <item>
+ADB Eşleme
+</item>
+        <item>
+Porter, Shizuku, Shevery ve Yükseltilmiş Erişim
+</item>
+        <item>
+TV Ekran Görüntüleri
+</item>
+        <item>
+Dizinleyici Doğruluğu
+</item>
+        <item>
+Hatalar ve Sorunlar
+</item>
+        <item>
+Sorumluluğumuz
+</item>
+        <item>
+Sorumluluğumuz
+</item>
+    </string-array>
+    <string-array name="tc_risk_details">
+        <item>
+Sıfır veri kaybını garanti edemeyiz. Önem verdiğiniz dosyaların her zaman yedeklerini bulundurun.
+</item>
+        <item>
+PIN\'inizi ve Kurtarma Kodunuzu unutursanız, şifrelenmiş dosyalarınız hiç kimse tarafından kurtarılamaz.
+</item>
+        <item>
+Bilinmeyen kaynaklardan APK yüklemek güvenlik riskleri taşır. Yüklediğiniz tüm APK dosyalarının sorumluluğunu tamamen siz üstlenirsiniz.
+</item>
+        <item>
+Bir Dosya Sunucusu barındırırken, FTP bağlantıları veri ve kimlik bilgilerini düz metin olarak iletir. Güvenli, şifreli aktarımlar gerekiyorsa her zaman SFTP kullanın.
+</item>
+        <item>
+Ağ paylaşımı kimlik bilgileriniz (sunucu, kullanıcı adı, parola) cihazınızda yerel olarak saklanır. Cihazınızı güvende tutmak sizin sorumluluğunuzdadır.
+</item>
+        <item>
+Senkronizasyon işlemleri arka planda çalışır ve pil ve veri tüketebilir. Senkronizasyonu etkinleştirmeden önce uzak yolunuzu her zaman doğrulayın — yanlış bir klasöre senkronizasyon yapmak ağ paylaşımınızdaki dosyaların üzerine yazabilir.
+</item>
+        <item>
+Bloatware kaldırma önerilerine dayanarak sistem uygulamalarını kaldırmak cihaz kararlılığını etkileyebilir. Dikkatli ilerleyin.
+</item>
+        <item>
+ADB eşleme, cihazınız ile hedef cihaz arasında yerel Wi-Fi üzerinden sertifika değişimi gerektirir. Yalnızca sahibi olduğunuz veya erişim izniniz olan cihazlara bağlanın. Ağınızdaki eşleme PIN\'inizi ele geçiren herkes cihazınıza erişebilir — bu PIN\'i gizli tutun.
+</item>
+        <item>
+Porter, Shizuku, Shevery veya ADB\'yi yükseltilmiş erişim için kullanmak, uygulamanın sistem tarafından korunan dosyaları değiştirmesine olanak tanır. Bu özelliklerin kötüye kullanımı cihaz kararlılığını veya güvenliğini etkileyebilir. Dikkatli kullanın ve bu erişimi yalnızca bu uygulamaya verin.
+</item>
+        <item>
+Eşleştirilmiş TV\'lerin ekran görüntüleri, ADB aracılığıyla yerel ağınız üzerinden yakalanır ve doğrudan telefonunuzun depolamasına kaydedilir. Ekran görüntülerinizi iletmeyiz, görüntülemeyiz veya yüklemeyiz. Yalnızca sahibi olduğunuz veya erişim izniniz olan cihazlarda ekran yakaladığınızdan emin olun.
+</item>
+        <item>
+Dizin, tarama anındaki depolama durumunuzu yansıtır. Dosyalar diğer uygulamalar tarafından değiştirilirse dizini yenilemeniz gerekebilir.
+</item>
+        <item>
+Hiçbir yazılım mükemmel değildir. Uygulamanın her zaman hatasız veya kesintisiz olacağını garanti edemeyiz.
+</item>
+        <item>
+Toplam sorumluluğumuz, herhangi bir talepten önceki 30 gün içinde uygulama içi satın almalar için ödediğiniz toplam tutarla sınırlıdır. Ücretsiz özelliklerden kaynaklanan veri kaybı, cihaz hasarı veya kar kaybından sorumlu değiliz.
+</item>
+        <item>
+Toplam sorumluluğumuz, herhangi bir talepten önceki 30 gün içinde uygulama içi satın alımlar için ödediğiniz toplam tutarla sınırlıdır. Ücretsiz özelliklerden kaynaklanan veri kaybı, cihaz hasarı veya kar kaybından sorumlu değiliz.
+</item>
+    </string-array>
+
+    <!-- Responsibilities list (Section 4) -->
+    <string-array name="tc_responsibilities">
+        <item>
+Toplu işlemleri gerçekleştirmeden önce önemli dosyaların düzenli yedeklerini alın.
+</item>
+        <item>
+Kasa PIN\'inizi ve Kurtarma Kodunuzu güvenli bir yerde saklayın; bunları sizin için alamayız.
+</item>
+        <item>
+PIN\'inizi gizli tutun. Bunu bilen herkes Kasanıza erişebilir.
+</item>
+        <item>
+Ağ paylaşımı kimlik bilgilerinizi güvende tutun; bunlar cihazınızda yerel olarak depolanır.
+</item>
+        <item>
+Klasör Senkronizasyonu uzak yollarınızı dikkatlice inceleyin; yanlış bir ağ klasörüne senkronizasyon mevcut dosyaların üzerine yazılabilir.
+</item>
+        <item>
+Debloat önerilerine göre sistem uygulamalarını kaldırırken dikkatli olun.
+</item>
+        <item>
+Yalnızca sahip olduğunuz veya açık erişim iznine sahip olduğunuz cihazlara ADB Terminali aracılığıyla bağlanın. ADB Terminalini herhangi bir cihaza yetkisiz erişim sağlamak için kullanmayın.
+</item>
+        <item>
+Tüm ADB, Porter, Shizuku veya Shevery eşleştirme PIN\'lerini gizli tutun; bunları yalnızca cihazınıza erişmesine güvendiğiniz kişilerle paylaşın.
+</item>
+        <item>
+Porter, Shizuku veya Shevery Manager\'ınızı güvence altına alın; bu yöneticilerin herhangi biri aracılığıyla UFM\'ye yükseltilmiş erişim vermek, ona kısıtlı dosyalar üzerinde güç sağlar. Bu erişimi yalnızca uygulamaya güveniyorsanız verin.
+</item>
+        <item>
+Kök Erişimi etkinken son derece dikkatli olun; cihazınızın işletim sistemi üzerindeki sonuçlarını anlamadığınız sürece sistem dosyalarını asla silmeyin veya değiştirmeyin.
+</item>
+        <item>
+Uygulamayı yalnızca yasal amaçlarla kullanın. Yasadışı içeriği saklamayın, paylaşmayın veya dağıtmayın.
+</item>
+        <item>
+Başka bir kişinin cihazına onun izni olmadan erişmek için Uzaktan Yönetim\'i kullanmayın.
+</item>
+        <item>
+Yürürlükteki yasaların veya açık kaynak bileşenlerin (LGPL/GPL kitaplıkları gibi) lisanslarının bu kitaplıklarda hata ayıklamak veya değiştirmek için izin verdiği durumlar dışında, uygulamada tersine mühendislik yapmaya, kaynak koda dönüştürmeye veya kurcalamaya çalışmayın.
+</item>
+        <item>
+Dizine alınmış kayıtlarınızı sorumlu bir şekilde yönetin; Ayarlar -&gt; Depolama Dizini Oluşturucu aracılığıyla istediğiniz zaman kayıtları silebilir veya belirli sürücüleri yok sayabilirsiniz.
+</item>
+        <item>
+Herhangi bir APK dosyasını yüklemeden önce orijinalliğini ve güvenliğini doğrulayın.
+</item>
+        <item>
+Telif hakkı sahibinin izni olmadan telif hakkıyla korunan materyali indirmek, paylaşmak, iletmek veya ihlalini kolaylaştırmak için İndirme Yöneticisini, BitTorrent motorunu veya HTTP aktarıcıyı kullanmayın. İndirilen içeriğin yegane sorumluluğunu üstlenirsiniz.
+</item>
+    </string-array>
+
+    <!-- Permissions table (Section 5) — label|detail pairs -->
+    <string-array name="tc_permission_labels">
+        <item>
+Tüm Dosyalara Erişim
+</item>
+        <item>
+Medya Erişimi
+</item>
+        <item>
+Bildirimler
+</item>
+        <item>
+Ağ / Wi-Fi
+</item>
+        <item>
+Yerel Ağ Erişimi (Android 17+)
+</item>
+        <item>
+Çok noktaya yayın
+</item>
+        <item>
+Ağ Durumu
+</item>
+        <item>
+Paket Sorgulama
+</item>
+        <item>
+Paketleri Yükle
+</item>
+        <item>
+Faturalandırma
+</item>
+        <item>
+ADB Hata Ayıklama Köprüsü
+</item>
+        <item>
+Yükseltilmiş Erişim (Porter, Shizuku ve Shevery)
+</item>
+        <item>
+Kök / Süper Kullanıcı Erişimi
+</item>
+        <item>
+Önyükleme Başlatma
+</item>
+        <item>
+Pil Optimizasyonu
+</item>
+        <item>
+Ön Plan Hizmeti
+</item>
+        <item>
+Uyandırma Kilidi
+</item>
+        <item>
+Depolama Dizini Oluşturucu
+</item>
+        <item>
+Titreşim
+</item>
+        <item>
+Titreşim
+</item>
+    </string-array>
+    <string-array name="tc_permission_details">
+        <item>
+Tüm depolama alanınızda dosyalara göz atmak, kopyalamak, taşımak ve silmek için gereklidir.
+</item>
+        <item>
+Fotoğraflarınızı, videolarınızı ve ses dosyalarınızı düzenlemek ve yönetmek için gereklidir.
+</item>
+        <item>
+Dosya işlemleri tamamlandığında veya depolama alanı azaldığında sizi uyarmak için kullanılır.
+</item>
+        <item>
+Uzaktan dosya yönetimi, ağ paylaşımı erişimi (SMB/FTP/SFTP/SCP/NFS), klasör senkronizasyonu, cihaz eşleme ve yerel ağınızda ADB terminal erişimini sağlar. Ağ keşfi, ADB özellikli cihazları bulmak için yerel alt ağınızdaki cihazları (254 IP\'ye kadar) ADB bağlantı noktaları 5555, 5037 ve 5038\'de tarar.
+</item>
+        <item>
+Android 17 (API 37)+ sürümünde SMB, NFS, SFTP, FTP, WebDAV, DLNA yayını, cihaz eşleştirme ve Kablosuz ADB için yerel ağınızdaki (LAN) cihazları keşfetmek ve bunlara bağlanmak için gereklidir.
+</item>
+        <item>
+Cihazları eşleştirirken yerel ağ cihazı keşfi (NSD/mDNS) için kullanılır.
+</item>
+        <item>
+Uzaktan Yönetim ve ağ paylaşım erişimi sırasında VPN bağlantılarını algılar.
+</item>
+        <item>
+Uygulama Yöneticisinin cihazınızda yüklü tüm uygulamaları numaralandırmasına izin verir. Erişilen veriler şunları içerir: uygulama adı, paket kimliği, sürüm, APK boyutu, yükleme ve güncelleme zaman damgaları ve her uygulamanın bir sistem mi yoksa kullanıcı tarafından yüklenen bir uygulama mı olduğu. Bu bilgiler yalnızca cihaz üzerinde Uygulama Yöneticisini görüntülemek, uygulama başına depolamayı hesaplamak ve paket adlarını, yerel olarak indirilen ve önbelleğe alınan, herkese açık bir debloat referans listesiyle çapraz referans olarak kullanmak için kullanılır. Yüklü hiçbir uygulama verisi hiçbir zaman KiloWatch sunucularına veya herhangi bir üçüncü tarafa iletilmez.
+</item>
+        <item>
+Yerel depolamadan çalıştırmayı seçtiğiniz APK dosyalarını yüklemek için gereklidir.
+</item>
+        <item>
+İsteğe bağlı İpucu Kavanozu satın alımlarını Google Play aracılığıyla işler.
+</item>
+        <item>
+Gelişmiş kabuk erişimi için Android cihazlara güvenli bağlantı sağlar. Eşleştirme için cihazınızda benzersiz bir RSA sertifikası oluşturur; harici sunuculara hiçbir sertifika aktarılmaz.
+</item>
+        <item>
+Uygulamaya, kısıtlı sistem dizinlerindeki dosyaları köklendirme yapmadan yönetmek için Porter / Shizuku / Shevery API\'sini (Güvenli Ayarlar dahil) kullanma izni verir.
+</item>
+        <item>
+Yalnızca mobil cihazlarda Ayarlar\'da Kök Erişimini açıkça etkinleştirdiğinizde kök yöneticiniz (Magisk, KernelSU, APatch, SuperSU) aracılığıyla dinamik olarak talep edilir. Kesinlikle yerel kök dosya işlemleri için kullanılır.
+</item>
+        <item>
+Anında kullanılabilirliği sağlamak için cihazınız başlatıldığında Porter, Shizuku ve Shevery hizmetlerinin otomatik olarak başlatılmasına olanak tanır.
+</item>
+        <item>
+Güvenilir performans için Porter, Shizuku ve Shevery hizmetlerini arka planda aktif tutmayı tercih etmenize olanak tanır.
+</item>
+        <item>
+Klasör Senkronizasyonunu ve dosya aktarımlarını ön plan hizmeti olarak çalıştırmak için gereklidir, böylece ekran kapalıyken bile güvenilir bir şekilde tamamlanırlar.
+</item>
+        <item>
+Büyük dosya aktarımları sırasında CPU ve Wi-Fi\'yi aktif tutar, böylece ekran kapansa bile aktarımlar güvenilir bir şekilde tamamlanır.
+</item>
+        <item>
+Performans için dosya meta verilerini taramak ve indekslemek amacıyla depolama izinlerini kullanır; Ayarlar -&gt; Depolama Dizini Oluşturucu aracılığıyla yönetilir.
+</item>
+        <item>
+Uzaktan kumanda için Bluetooth klavye ve fare görevi görmek üzere eşleştirilmiş Android TV\'nize bağlanır.
+</item>
+        <item>
+TV Uzaktan Kumandasındaki düğmelere basıldığında dokunsal geri bildirim sağlar.
+</item>
+    </string-array>
+
+    <!-- Open-source list (Section 7) -->
+    <string-array name="tc_opensource">
+        <item>
+NanoHTTPD — Uzaktan Yönetime güç veren hafif HTTP sunucusu. (BSD-3-Madde)
+</item>
+        <item>
+jcifs-ng (AgNO3 GmbH / eu.agno3.jcifs:jcifs-ng) — Ağ paylaşımında gezinme ve Klasör Senkronizasyonu için SMB2/SMB3 istemci kitaplığı. (LGPL-2.1)
+</item>
+        <item>
+smbj (hierynomus/smbj) — Ağ paylaşımı erişimi için kullanılan SMB2/SMB3 Java uygulaması. (Apache-2.0)
+</item>
+        <item>
+EMC ECS NFS İstemcisi (com.emc.ecs:nfs-client) — Ağ paylaşım erişimi için NFS v3 istemci kitaplığı. (Apache-2.0)
+</item>
+        <item>
+libnfs (sahlberg/libnfs) — NFSv2, NFSv3 ve NFSv4\'ü destekleyen yerel NFS istemci kitaplığı. (LGPL-2.1 / BSD-2-Maddesi)
+</item>
+        <item>
+LibRaw 0.22.3 (LibRaw/LibRaw — https://github.com/LibRaw/LibRaw/releases/tag/0.22.3) — yerel kamera RAW ve Adobe DNG görüntü kod çözme kitaplığı. (CDDL-1.0 / LGPL-2.1)
+</item>
+        <item>
+libmpv 0.41.0 (mpv-player/mpv) — -Dgpl=false ile oluşturulmuş ve dinamik olarak bağlanmış video oynatma motoru. (LGPL-2.1-veya üzeri)
+</item>
+        <item>
+libass 0.17.5 (libass/libass) — taşınabilir ASS/SSA altyazı oluşturucu. (ISC)
+</item>
+        <item>
+FFmpeg 8.1.2 (ffmpeg.org) — --disable-gpl --disable-nonfree ile oluşturulmuş multimedya kod çözme ve küçük resim oluşturma kitaplıkları. (LGPL-2.1-veya üzeri)
+</item>
+        <item>
+libplacebo 7.351.0 (videolan/libplacebo) — libmpv\'ye statik olarak bağlanan GPU video oluşturma ve gölgelendirici kitaplığı. (LGPL-2.1-veya üzeri)
+</item>
+        <item>
+FreeType 2.13.3 (freetype.org) — libass\'a statik olarak bağlı yazı tipi oluşturma kitaplığı. (FTL)
+</item>
+        <item>
+FriBidi 1.0.16 (fribidi/fribidi) — Libass\'a statik olarak bağlı tek kodlu çift yönlü algoritma kitaplığı. (LGPL-2.1-veya üzeri)
+</item>
+        <item>
+HarfBuzz 10.4.0 (harfbuzz/harfbuzz) — libass\'a statik olarak bağlı metin şekillendirme kütüphanesi. (MİT)
+</item>
+        <item>
+shaderc / glslang / SPIRV-Tools 2024.1 (google/shaderc) — Vulkan gölgelendirici derleyicisi libmpv\'ye statik olarak bağlı. (Apache-2.0 / BSD-3-Cümle)
+</item>
+        <item>
+fast_float 8.0.0 (fastfloat/fast_float) — libplacebo tarafından kullanılan yalnızca başlık sayı ayrıştırma kitaplığı. (Apache-2.0 / MİT)
+</item>
+        <item>
+Apache MINA SSHD (org.apache.sshd) — güvenli ağ paylaşımı erişimi ve barındırma için kapsamlı SSHD çekirdeği, SFTP ve SCP istemci kitaplığı. (Apache-2.0)
+</item>
+        <item>
+Apache FtpServer (org.apache.ftpserver) — %100 saf Java FTP sunucusu. (Apache-2.0)
+</item>
+        <item>
+Apache POI — ofis dosyalarını görüntülemek için belge işleme kitaplığı. (Apache-2.0)
+</item>
+        <item>
+Firebase Analytics — Google\'ın uygulama kullanımını anlamamıza yardımcı olan analiz platformu. (Apache-2.0)
+</item>
+        <item>
+AndroidX Kitaplıkları (Android TV için Leanback dahil) — Google\'ın modern Android geliştirmeye yönelik Jetpack bileşenleri. (Apache-2.0)
+</item>
+        <item>
+Materyal Tasarımı Bileşenleri — Temiz, tutarlı bir arayüz için Google\'ın kullanıcı arayüzü kitaplığı. (Apache-2.0)
+</item>
+        <item>
+Room Persistence Library — Yerel meta veri indeksleme için SQLite soyutlama katmanı. (Apache-2.0)
+</item>
+        <item>
+zip4j (net.lingala.zip4j) — parola korumalı ve AES şifreli arşivler için gelişmiş ZIP ​​kitaplığı. (Apache-2.0)
+</item>
+        <item>
+Apache Commons Compress — çeşitli arşiv formatlarını (7z, zip, tar vb.) okumak ve yazmak için kütüphane. (Apache-2.0)
+</item>
+        <item>
+Java için XZ (org.tukaani.xz) — XZ ve LZMA sıkıştırmasının uygulanması. (Kamu malı)
+</item>
+        <item>
+zstd-jni (com.github.luben:zstd-jni) — Zstandard sıkıştırma ve çıkarma kitaplığı için JNI bağlamaları. (BSD-2-Madde)
+</item>
+        <item>
+rardecode (github.com/nwaples/rardecode/v2) — Pure-Go RAR4/RAR5 açma kitaplığı. (BSD-2-Madde)
+</item>
+        <item>
+libadb-android (com.github.MuntashirAkon) — Uzaktan kabuk erişimi ve sertifika tabanlı eşleştirme için ADB özellikli cihazlara güvenli bağlantılar sağlayan Android Hata Ayıklama Köprüsü kitaplığı. (Apache-2.0)
+</item>
+        <item>
+Concrypt Android (org.conscrypt:conscrypt-android) — Yerel Kablosuz Hata Ayıklama eşleştirmesi için TLS 1.3 ve anahtar malzemesi aktarımı sağlayan Java Güvenlik Sağlayıcısı; sürüm 2.10.0. (Apache-2.0)
+</item>
+        <item>
+libsu (com.github.topjohnwu.libsu) — eksiksiz Android su kabuğu ve kök hizmet çözümü. (Apache-2.0)
+</item>
+        <item>
+Apache MINA SSHD (org.apache.sshd) — güvenli ağ paylaşım erişimi için kapsamlı SSHD çekirdeği, SFTP ve SCP istemci kitaplığı. (Apache-2.0)
+</item>
+        <item>
+Java için EdDSA (net.i2p.crypto:eddsa) — Ed25519 SSH anahtarları için EdDSA\'nın (Edwards eğrisi Dijital İmza Algoritması) uygulanması. (CC0-1.0)
+</item>
+        <item>
+SLF4J Android (uk.uuid.slf4j:slf4j-android) — SSHD kitaplığı tarafından kullanılan Android için günlük bağlama. (MİT)
+</item>
+        <item>
+BouncyCastle (org.bouncycastle) — RSA/EdDSA anahtar çifti üretimi ve X.509 sertifikası oluşturmaya yönelik şifreleme kitaplığı; sürüm 1.83. (MIT tarzı Lisans)
+</item>
+        <item>
+Google Play Faturalandırma Kitaplığı — isteğe bağlı uygulama içi ipucu satın alımlarını işler; Google Play\'in Gizlilik Politikası\'na tabidir. (Apache-2.0)
+</item>
+        <item>
+Google Play İnceleme Kitaplığı — uygulamanın uygulama içi derecelendirme ve inceleme işlevselliğini destekler. (Apache-2.0)
+</item>
+        <item>
+Bobin (io.coil-kt.coil3) — yerleşik resim görüntüleyicide animasyonlu resim oluşturmaya (APNG, GIF, animasyonlu WebP, AVIF, JXL, SVG) güç veren resim yükleme kitaplığı. (Apache-2.0)
+</item>
+        <item>
+avif-coder (io.github.awxkee) — Android API 24–30\'da yerel AVIF desteği sağlayan AVIF görüntü kod çözme kitaplığı; API 31+ yerleşik ImageDecoder\'ı kullanır. (Apache-2.0)
+</item>
+        <item>
+jxl-coder (io.github.awxkee) — Android API 21+ üzerinde yerel JXL desteği sağlayan JPEG XL görüntü kod çözme ve kodlama kitaplığı. (Apache-2.0 / BSD-3-Cümle)
+</item>
+        <item>
+APNG4Android (com.github.penfeizhou.android.animation) — Android\'de animasyonlu PNG dosyalarının kodunu çözmek ve oluşturmak için temel kitaplık. (Apache-2.0)
+</item>
+        <item>
+Porter SDK (com.github.d4rken-org.porter-api) — Porter, Shizuku veya Shevery Manager uygulamaları aracılığıyla yükseltilmiş dosya sistemi erişimine olanak tanıyan Android SDK. MIT kapsamında lisanslanan Shizuku API\'sini (rikka.shizuku) içerir. (Apache-2.0)
+</item>
+        <item>
+ViewPager2 — Parçalar ve düzenler arasında geçiş yapmak için Android kitaplığı. (Apache-2.0)
+</item>
+        <item>
+Lottie (com.airbnb.android:lottie) v6.3.0 — Adobe After Effects animasyonlarını Android\'de yerel olarak oluşturmaya yönelik animasyon kitaplığı, uygulama genelinde sorunsuz kullanıcı arayüzü animasyonları için kullanılır. (Apache-2.0)
+</item>
+        <item>
+Balon (com.github.skydoves:balloon) v1.7.6 — Etkileşimli kullanıcı arayüzü kılavuzları için kullanılan hafif Android araç ipucu ve yön işaretçisi kitaplığı. (Apache-2.0)
+</item>
+        <item>
+BlurView (com.github.Dimezis:BlurView) v4.0.0 — real-time hardware-accelerated backdrop blur library used for frosted glass floating bars. (Apache-2.0)
+</item>
+        <item>
+Ktor (io.ktor) — yerel Dosya Sunucusuna güç sağlamak için kullanılan hafif web çerçevesi. (Apache-2.0)
+</item>
+        <item>
+PDFBox-Android (com.tom-roush:pdfbox-android) — PDF belgelerini yerel olarak oluşturmak ve görüntülemek için kitaplık. (Apache-2.0)
+</item>
+        <item>
+Tesseract4Android 4.9.0 (cz.adaptech.tesseract4android) — aranabilir PDF\'ler ve resim metni çıkarma için çevrimdışı cihaz içi OCR motoru. (Apache-2.0)
+</item>
+        <item>
+ONNX Çalışma Zamanı Android 1.20.0 (com.microsoft.onnxruntime) ve U2-Net-P — görüntü arka planının kaldırılması için çevrimdışı cihaz üzerinde sinirsel çıkarım. (MİT / Apache-2.0)
+</item>
+        <item>
+CommonMark 0.24.0 (org.commonmark) — Çevrimdışı Markdown\'dan PDF\'ye dönüşüm için Markdown ayrıştırıcısı. (BSD-2-Madde)
+</item>
+        <item>
+LAME 3.100 (libmp3lame) — çevrimdışı MP3 ses kodlama kitaplığı. (LGPL-2.0)
+</item>
+        <item>
+RNNoise (xiph/rnnoise) — Voice Cleaner için çevrimdışı sinirsel konuşma gürültüsünü giderme kitaplığı. (BSD-3-Madde)
+</item>
+        <item>
+ExoPlayer / Media3 (androidx.media3) — güçlü video ve ses oynatımı için gelişmiş medya oynatıcı. (Apache-2.0)
+</item>
+        <item>
+Microsoft Kimlik Doğrulama Kitaplığı (MSAL) — OneDrive API kimlik doğrulamasını yerel olarak yönetir. (MİT)
+</item>
+        <item>
+OkHttp (com.squareup.okhttp3) — bulut depolama ağı istekleri için güçlü HTTP ve HTTP/2 istemcisi. (Apache-2.0)
+</item>
+        <item>
+Gson (com.google.code.gson) — Bulut depolama entegrasyonu için kullanılan JSON işleme kitaplığı. (Apache-2.0)
+</item>
+        <item>
+AndroidX Tarayıcı (androidx.browser) — Google Drive API kimlik doğrulaması için Chrome Özel Sekmeler desteği. (Apache-2.0)
+</item>
+        <item>
+ZXing (com.google.zxing:core) — barkod görüntü işleme kitaplığı. (Apache-2.0)
+</item>
+        <item>
+gifencoder (com.squareup:gifencoder) — seçilen görüntülerden animasyonlu GIF dosyaları oluşturmak için saf Java GIF kodlama kitaplığı. (Apache-2.0)
+</item>
+        <item>
+AndroidX ExifInterface (androidx.exifinterface:exifinterface) — JPEG, PNG, WebP, HEIF ve DNG görüntü formatlarında EXIF ​​ve GPS meta verilerini okumak, yazmak ve çıkarmak için kitaplık. (Apache-2.0)
+</item>
+        <item>
+AndroidX HeifWriter (androidx.heifwriter:heifwriter) — desteklenen Android 9+ cihazlarda düzenlenen görüntüleri HEIF/HEIC biçiminde kodlamak için kitaplık. (Apache-2.0)
+</item>
+        <item>
+Amazon Appstore SDK — Amazon cihazlarında isteğe bağlı uygulama içi ipucu satın alımlarını işler. (Tescilli)
+</item>
+        <item>
+jaudiotagger (com.github.AdrienPoupa:jaudiotagger) — MP3, FLAC, M4A, OGG, OPUS, WAV ve WMA formatlarında meta verileri ve kapak resmini okumak ve düzenlemek için ses etiketleme kitaplığı. (LGPL-3.0 / LGPL-2.1)
+</item>
+        <item>
+AndroidX WebKit (androidx.webkit) — SMIL animasyonlu SVG/SVGZ dosyalarının harici ağ erişimi veya dosya şeması güvenlik açıkları olmadan UFM Media Player\'da güvenli, yalnızca yerel olarak oluşturulması için WebViewAssetLoader sağlayan kitaplık. (Apache-2.0)
+</item>
+        <item>
+libtorrent4j (org.libtorrent4j) — Sıfır tohumlamalı eşler arası BitTorrent indirmesi için Rasterbar libtorrent\'in etrafındaki Java ve Kotlin JNI sarmalayıcısı. (BSD-3-Madde / MİT)
+</item>
+        <item>
+libmpv 0.41.0 (mpv-player/mpv) — donanım/yazılım kod çözme, HDR ton eşleme, bant kaldırma, bölümler ve özel GLSL gölgelendiricileri destekleyen yüksek performanslı yerel video oynatma motoru. (LGPL-2.1-veya üzeri)
+</item>
+        <item>
+libass 0.17.5 (libass/libass) — gömülü yazı tipi ve çift altyazı desteğine sahip taşınabilir ASS/SSA tarzı altyazı oluşturucu. (ISC)
+</item>
+        <item>
+FFmpeg 8.1.2 (ffmpeg.org) — Ses/video demuxing, kod çözme ve akış yardımcı programları için LGPL multimedya çerçevesi. (LGPL-2.1-veya üzeri)
+</item>
+        <item>
+libplacebo 7.351.0 (code.videolan.org/videolan/libplacebo) — GPU ile hızlandırılmış video oluşturma, HDR ton eşleme ve libmpv tarafından kullanılan özel gölgelendirici ardışık düzeni. (LGPL-2.1-veya üzeri)
+</item>
+        <item>
+FreeType 2.13.3 (freetype.org) — libass tarafından gömülü altyazı yazı tipleri için kullanılan yazı tipi oluşturma motoru. (FTL / GPL-2.0)
+</item>
+        <item>
+FriBidi 1.0.16 (github.com/fribidi/fribidi) — Libass tarafından RTL altyazıları için kullanılan Unicode Çift Yönlü Algoritma uygulaması. (LGPL-2.1-veya üzeri)
+</item>
+        <item>
+HarfBuzz 10.4.0 (harfbuzz.github.io) — Libass tarafından karmaşık altyazı komut dosyaları için kullanılan OpenType metin şekillendirme motoru. (MİT)
+</item>
+        <item>
+Anime4K v4 (github.com/bloc97/Anime4K) — libmpv için gerçek zamanlı GLSL yükseltme ve restorasyon gölgelendiricileri. (MİT)
+</item>
+    </string-array>
+
+    <!-- Contact items (Section 11) -->
+    <string-array name="tc_contact_labels">
+        <item>
+E-posta
+</item>
+    </string-array>
+    <string-array name="tc_contact_values">
+        <item>
+support@kilowatch.co.za
+</item>
+    </string-array>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PRIVACY POLICY
+    ═══════════════════════════════════════════════════════════ -->
+    <string name="pp_screen_title">
+Gizlilik Politikası
+</string>
+    <string name="pp_summary">
+Dosyalarınız cihazınızda kalır — biz onları asla görmeyiz. Rızanızla, uygulamayı geliştirmek için Firebase üzerinden anonim kullanım analizleri topluyoruz. Reklam yok, veri satışı yok, art niyet yok.
+</string>
+
+    <!-- Section titles -->
+    <string name="pp_s1_title">
+1. Giriş
+</string>
+    <string name="pp_s2_title">
+2. Topladığımız Bilgiler
+</string>
+    <string name="pp_s3_title">
+3. Bilgilerinizi Nasıl Kullanıyoruz
+</string>
+    <string name="pp_s4_title">
+4. İzinler ve Neden İhtiyacımız Var
+</string>
+    <string name="pp_s5_title">
+5. Veri Güvenliği
+</string>
+    <string name="pp_s6_title">
+6. Google API Hizmetleri — Sınırlı Kullanım Bildirimi
+</string>
+    <string name="pp_s6b_title">
+6b. RClone Bulut Entegrasyonu — Gizlilik ve Uyumluluk
+</string>
+    <string name="pp_s6c_title">
+6c. Root Erişimli Cihazlar ve Süper Kullanıcı Erişimi — Gizlilik ve Uyumluluk
+</string>
+    <string name="pp_s7_title">
+7. Veri Paylaşımı ve Üçüncü Taraflar
+</string>
+    <string name="pp_s8_title">
+8. Verileri Ne Kadar Süre Saklıyoruz
+</string>
+    <string name="pp_s9_title">
+9. Haklarınız
+</string>
+    <string name="pp_s10_title">
+10. Çocukların Gizliliği
+</string>
+    <string name="pp_s11_title">
+11. Uluslararası Kullanıcılar
+</string>
+    <string name="pp_s12_title">
+12. Bu Gizlilik Politikasında Değişiklikler
+</string>
+    <string name="pp_s13_title">
+13. Google Play Politikasına Uygunluk
+</string>
+    <string name="pp_s13b_title">
+13b. Önemli Açıklama — Yüklü Uygulama Bilgileri
+</string>
+    <string name="pd_dialog_title">
+Önemli Açıklama — Yüklü Uygulama Bilgileri
+</string>
+    <string name="pd_dialog_body">
+File Manager, QUERY_ALL_PACKAGES iznini kullanarak cihazınızdaki yüklü uygulamaların listesine erişir; bu sayede Uygulama Yöneticisi görünümünü, Debloater özelliklerini ve Uzaktan Dosya Sunucusu uzaktan yönetimini sağlar. Bu bilgiler işlenir ve cihazınızda yerel olarak saklanır. Uzaktan Dosya Sunucusu etkinleştirildiğinde, yüklü uygulama listesi ve meta verileri, TLS şifreli bir HTTPS bağlantısı aracılığıyla yerel ağınız üzerinden kimliği doğrulanmış cihazlara iletilebilir. Tam ayrıntılar için lütfen Gizlilik Politikamızın 13b bölümüne bakın.
+</string>
+    <!-- File Server Remote Apps Disclosure (FR-03) -->
+    <string name="pd_remote_apps_title">
+Uygulamalara Uzaktan Erişim
+</string>
+    <string name="pd_remote_apps_body">
+Bu uygulama, Uzaktan Yönetim (Dosya Sunucusu) özelliği etkin olduğunda, cihazınızdaki yüklü uygulamaların listesini yerel ağ üzerinden açığa çıkarabilir. Sunucuyu etkinleştirdiğinizde, yerel ağınızdaki kimliği doğrulanmış herhangi bir cihaz, Dosya Sunucusu\'nun REST API\'si aracılığıyla uygulama listesine ve meta verilere (uygulama adları, paket kimlikleri, sürümler, boyutlar, yükleme tarihleri ve uygulama simgeleri dahil) erişebilir. Bu bağlantı TLS ile şifrelenir ve kimlik doğrulaması gerektirir. Dosya Sunucusu\'nu durdurarak bu özelliği istediğiniz zaman devre dışı bırakabilirsiniz. Tam ayrıntılar için Gizlilik Politikamızın 13b bölümüne bakın.
+</string>
+    <string name="pd_remote_apps_accept">
+Uygulama Erişimini Etkinleştir
+</string>
+    <string name="pd_remote_apps_decline">
+Devre Dışı Tut
+</string>
+    <string name="pp_s14_title">
+14. Bize Ulaşın
+</string>
+
+    <!-- Section body text -->
+    <string name="pp_s1_body">
+File Manager, bağımsız bir Android uygulamasıdır ve Windows için Ultimate File Manager projesi (ultimatefilemanager.pl) veya benzer ad kullanan başka bir ürünle bağlantılı, yetkili, sponsor veya onaylı değildir. Diğer tüm ürün adları ve ticari markalar ilgili sahiplerinin mülkiyetindedir.\n
+\n
+Bu Gizlilik Politikası, File Manager\'yu kullandığınızda hangi bilgileri topladığımızı, bunları nasıl kullandığımızı ve nasıl güvende tuttuğumuzu açıklar. Uygulamayı kullanarak burada açıklanan uygulamaları kabul etmiş olursunuz.
+</string>
+
+    <string name="pp_s2_local_heading">
+Yalnızca Cihazınızda Yerel Olarak Saklanır
+</string>
+    <string name="pp_s2_local_body">
+Aşağıdaki veriler cihazınıza kaydedilir ve asla cihazı terk etmez. Bunların hiçbirine erişimimiz yoktur.
+</string>
+    <string name="pp_s2_local_alert">
+PIN\'inize, kurtarma kodunuza, şifreleme anahtarlarınıza veya Kasanızda saklanan herhangi bir dosyaya asla erişimimiz yoktur.
+</string>
+
+    <string name="pp_s2_analytics_heading">
+Firebase Analytics (Anonim) ile Toplanır
+</string>
+    <string name="pp_s2_analytics_body">
+Uygulamayı geliştirmek için Google Firebase Analytics kullanarak anonim kullanım verileri topluyoruz. Analiz verileri asla kişisel kimliğinizle ilişkilendirilmez. Uygulama Ayarlarındaki (veya Android cihaz ayarlarınızdaki) Kullanım Analizi anahtarı onay kontrolüdür: varsayılan olarak açıktır; kapatmak, onayınızı geri çeker ve toplamayı istediğiniz zaman durdurur. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre\'deki kullanıcılar için bu, AB Kullanıcı Onay Politikası\'na ve geçerli veri koruma yasalarına uygundur.
+</string>
+
+    <string name="pp_s2_billing_heading">
+Google Play Faturalama (Yalnızca İsteğe Bağlı Bahşişler) ile İşlenir
+</string>
+    <string name="pp_s2_billing_body">
+İsteğe bağlı bir Bahşiş Kutusu satın alımı yaptığınızda işlem Google Play tarafından işlenir. Kart veya banka bilgilerinizi asla görmeyiz. Geçici olarak bir satın alma belirteci ve ürün kimliği alırız — her ikisi de yalnızca cihazda işlenir ve sunucularımızda asla saklanmaz.
+</string>
+    <string name="pp_s2_billing_note">
+Google Play Faturalama\'dan gelen anonim satın alma belirteçleri, bahşişinizi onaylamak için geçici olarak cihazda işlenir — bunlar tarafımızdan asla saklanmaz ve kimliğinizle ilişkilendirilmez.
+</string>
+
+    <string name="pp_s2_crash_heading">
+Çökme ve ANR Raporlama (Tanılama)\n
+\n
+UFM, çöktüğünde veya donduğunda teşhis bilgilerini yakalayabilir, böylece sorunu düzeltebiliriz. Bu bilgiler; uygulama sürümü, Android sürümü, cihaz modeli ve üreticisi, istisna türü ve mesajı ile yığın izini içerir. Dosyalarınızı, adlarınızı, e-posta adreslerinizi veya hesap bilgilerinizi asla içermez.\n
+\n
+Hiçbir şey otomatik olarak gönderilmez: bir çökme veya donma sonrasında, raporu KiloWatch\'a (kilowatch.co.za) göndermek isteyip istemediğinizi soran bir iletişim kutusu belirir. \'Hayır, teşekkürler\' seçeneği raporu yerel olarak siler. Çökme ve donma algılamayı istediğiniz zaman Ayarlar → Çökme ve ANR Raporlama üzerinden devre dışı bırakabilirsiniz; devre dışı bırakmak bekleyen raporları da siler.
+</string>
+    <string name="pp_s2_crash_body">
+UFM, çöktüğünde veya donduğunda teşhis bilgilerini yakalayabilir, böylece sorunu çözebiliriz. Buna uygulama sürümü, Android sürümü, cihaz modeli ve üreticisi, istisna türü ve mesajı ile yığın izleme dahildir. Hiçbir zaman dosyalarınızı, adlarınızı, e-posta adreslerinizi veya hesap bilgilerinizi içermez.\n
+\n
+Hiçbir şey otomatik olarak gönderilmez: Bir kilitlenme veya donma sonrasında, raporu KiloWatch\'a (kilowatch.co.za) göndermek isteyip istemediğiniz sorulur. \'Hayır, Teşekkürler\'i seçtiğinizde yerel olarak silinir. Kilitlenme ve donma algılamasını istediğiniz zaman Ayarlar → Kilitlenme ve ANR Raporlaması aracılığıyla devre dışı bırakabilirsiniz; devre dışı bırakılması, bekleyen raporları da siler.
+</string>
+
+    <string name="pp_s2_nocollect_heading">
+Asla Toplamadığımız Bilgiler
+</string>
+
+    <string name="pp_s3_local_heading">
+Yerel Verilerin Kullanım Amaçları
+</string>
+    <string name="pp_s3_analytics_heading">
+Analiz Verilerinin Kullanım Amaçları
+</string>
+
+    <string name="pp_s4_storage_heading">
+Depolama İzinleri
+</string>
+    <string name="pp_s4_network_heading">
+Ağ İzinleri
+</string>
+    <string name="pp_s4_network_alert">
+Uzaktan Yönetim sunucusu, Dosya Sunucusu barındırma, SMB/FTP/SFTP/SCP ağ paylaşım bağlantıları, klasör senkronizasyonu, cihaz eşleştirme ve ADB Terminal bağlantılarının tümü yalnızca yerel Wi-Fi ağınızda çalışır. Uzaktan Yönetim ve FTP sunucuları şifrelenmemiş protokoller kullanır; SFTP ve ADB Terminal bağlantıları güvenli, şifrelenmiş protokoller kullanır. Bulut depolama API\'leri (Google Drive, OneDrive, Dropbox, S3 uyumlu), şifrelenmiş HTTPS üzerinden ilgili sunucularıyla güvenli bir şekilde iletişim kurar. Harici sunuculara başka hiçbir veri iletilmez.
+</string>
+    <string name="pp_s4_other_heading">
+Diğer İzinler
+</string>
+
+    <string name="pp_s5_vault_heading">
+Kasa Şifrelemesi
+</string>
+    <string name="pp_s5_vault_body">
+Şifrelenmiş Kasa, dosyalarınızı korumak için askeri düzeyde şifreleme kullanır.
+</string>
+    <string name="pp_s5_vault_alert">
+PIN\'inizi ve kurtarma kodunuzu unutursanız, şifrelenmiş verilerinize kalıcı olarak erişilemez — biz bile kurtaramayız. Lütfen bunları güvenli bir yerde saklayın.
+</string>
+    <string name="pp_s5_local_heading">
+Yerel Veri Koruması
+</string>
+    <string name="pp_s5_remote_heading">
+Uzaktan Yönetim Güvenliği
+</string>
+
+    <!-- Section 6 — Google API Limited Use -->
+    <string name="pp_s6_compliance_banner">
+File Manager\'nun Google API\'lerinden alınan bilgileri kullanımı, Sınırlı Kullanım gereksinimleri de dahil olmak üzere Google API Hizmetleri Kullanıcı Verileri Politikasına uygundur.
+</string>
+    <string name="pp_s6_intro">
+Google Drive hesabınızı bağladığınızda uygulama, Google kullanıcı verilerinize yalnızca uygulama içinde doğrudan kullandığınız dosya yönetimi özelliklerini sağlamak için erişir.
+</string>
+    <string name="pp_s6_google_data_heading">
+Google Kullanıcı Verileri — Google Drive API
+</string>
+    <string name="pp_s6_google_never_heading">
+Google Hesabınızdan Asla Erişmediğimiz Bilgiler
+</string>
+    <string name="pp_s6_google_never">
+Gmail\'inize, Google Kişilerinize, Google Takviminize, Google Fotoğraflarınıza (Drive dışındaki) veya diğer Google hizmet verilerine erişmeyiz. Yalnızca istediğiniz eylem için gerekli olan minimum Drive dosya verisine erişilir.
+</string>
+    <string name="pp_s6_permitted_heading">
+Google Kullanıcı Verilerinin İzin Verilen Kullanımları
+</string>
+    <string name="pp_s6_prohibited_heading">
+Yasaklı Kullanımlar — Google Kullanıcı Verilerini Asla Kullanmadığımız Amaçlar
+</string>
+    <string name="pp_s6_minimum_access">
+File Manager, yalnızca seçtiğiniz dosya yönetimi işlemlerini gerçekleştirmek için gerekli olan minimum Google Drive izinlerini ister. Gmail\'inize, Google Kişilerinize, Google Takviminize veya diğer Google hizmet verilerine asla erişim talep etmeyiz.
+</string>
+    <!-- Section 6b — RClone Integration -->
+    <string name="pp_s6b_compliance_banner">
+File Manager, 100\'den fazla bulut depolama sağlayıcısına bağlanmayı desteklemek için RClone arka ucunu entegre eder. Tüm yapılandırmalar ve kimlik bilgileri doğrudan cihazınızda yönetilir.
+</string>
+    <string name="pp_s6b_intro">
+File Manager\'da RClone depolama entegrasyonunu kullandığınızda, uygulama bulut depolama kimlik bilgilerinizi ve dosya meta verilerini yerel olarak işler. Uygulama, seçtiğiniz bulut depolama sağlayıcısının API uç noktasıyla doğrudan iletişim kurar. Bu bağlantıya aracılık etmeyiz ve bulut kimlik bilgilerinizi veya dosyalarınızı asla toplamaz, saklamaz veya sunucularımıza iletmeyiz.
+</string>
+    <string name="pp_s6b_local_heading">
+Yerel Kimlik Bilgisi Şifrelemesi
+</string>
+    <string name="pp_s6b_local_body">
+RClone depolama yapılandırmaları için girilen tüm şifreler, belirteçler veya API anahtarları, RClone RC arka ucu aracılığıyla cihaz üzerinde kriptografi kullanılarak gizlenir ve şifrelenir ve uygulamanın özel dizininde rclone_encrypted.json olarak güvenli bir şekilde saklanır. Bu dosyaya diğer uygulamalar erişemez ve uygulamayı kaldırdığınızda kalıcı olarak silinir.
+</string>
+    <string name="pp_s6b_permitted_heading">
+Bulut Verilerinin İzin Verilen Kullanımları
+</string>
+    <string-array name="pp_s6b_permitted">
+        <item>
+Uzaktan Gezinme: Uzak bulut depolama içeriğinizi görüntülemek için klasör yapılarını ve dosya meta verilerini alma.
+</item>
+        <item>
+Dosya İşlemleri: Açık talebiniz üzerine uzak depolama alanınızda dosyaları yükleme, indirme, yeniden adlandırma, kopyalama, taşıma veya silme.
+</item>
+    </string-array>
+    <!-- Section 6c — Rooted Devices & Superuser Access -->
+    <string name="pp_s6c_compliance_banner">
+Desteklenen mobil cihazlarda Kök Erişimi, libsu çerçevesini kullanarak kesinlikle cihaz üzerinde çalışır. Hiçbir yükseltilmiş komut verisi veya sistem dosyası asla toplanmaz veya iletilmez.
+</string>
+    <string name="pp_s6c_intro">
+Root erişimli bir mobil cihazda Root Erişimi etkinleştirildiğinde, tüm süper kullanıcı komutları, kök kabuk oturumları ve bölümleme işlemleri kesinlikle cihaz üzerinde yürütülür. File Manager, herhangi bir kök bölüm dosyasını, sistem ikili dosyasını veya süper kullanıcı kimlik bilgilerini KiloWatch sunucularına veya herhangi bir üçüncü tarafa iletmez, kaydetmez, yüklemez veya paylaşmaz. Kök ayrıcalıkları yalnızca açık kullanıcı eylemi üzerine başlatılır ve Ayarlar → Kök Erişimi aracılığıyla herhangi bir zamanda iptal edilebilir.
+</string>
+    <string name="pp_s6c_local_heading">
+Cihaz Üzerinde Kök Yürütme
+</string>
+    <string name="pp_s6c_local_body">
+Tüm kök komutları ve G/Ç akışları, libsu ve kurulu kök yöneticiniz (Magisk, KernelSU, APatch, SuperSU) tarafından yönetilen yerel bir kök işlemi aracılığıyla gerçekleştirilir. Hiçbir kök kimlik bilgisi, su anahtarı veya komut günlüğü uzaktan saklanmaz veya cihazınızın dışına aktarılmaz.
+</string>
+    <string name="pp_s6c_permitted_heading">
+Kök Erişiminin İzin Verilen Kullanımları
+</string>
+    <string-array name="pp_s6c_permitted">
+        <item>
+Sistem Bölümüne Göz Atma: Açık talimatınız doğrultusunda kök (/) bölümdeki ve korumalı dizinlerdeki dosyalara göz atma ve inceleme.
+</item>
+        <item>
+Yükseltilmiş Dosya İşlemleri: Kullanıcının talebi üzerine korumalı depolama konumlarında dosya kopyalama, taşıma, düzenleme veya silme işlemlerinin gerçekleştirilmesi.
+</item>
+    </string-array>
+    <!-- Section 7 — Data Sharing -->
+    <string name="pp_s7_nosell_alert">
+Kişisel bilgilerinizi veya Google kullanıcı verilerinizi, File Manager\'nun dosya yönetimi özelliklerini sağlamakla doğrudan ilgili olmayan herhangi bir amaçla hiçbir üçüncü tarafa satmaz, kiralamaz, takas etmez, aktarmaz veya ifşa etmeyiz — nokta.
+</string>
+    <string name="pp_s7_third_heading">
+Kullandığımız Üçüncü Taraf Hizmetler
+</string>
+    <string name="pp_s7_saf_note">
+Bir dosyayı başka bir uygulamayla açmayı veya paylaşmayı seçtiğinizde — Depolama Erişim Çerçevesi (SAF) belge sağlayıcısı aracılığıyla dahil — bu uygulamanın kendi gizlilik politikası dosyayla ne yaptığını belirler.
+</string>
+    <string name="pp_s7_legal_note">
+Ayrıca, yürürlükteki yasaların izin verdiği ölçüde yasa, mahkeme kararı veya hükümet talebi gereğince bilgi ifşa edebiliriz. Kişisel bilgilerinizi veya Google kullanıcı verilerinizi bu Gizlilik Politikasında belirtilenler dışındaki amaçlarla üçüncü taraflara aktarmaz veya ifşa etmeyiz.
+</string>
+
+    <string name="pp_s9_body">
+Verileriniz üzerinde kontrol sizdedir. İşte istediğiniz zaman yapabilecekleriniz.
+</string>
+    <string name="pp_s9_delete_heading">
+Tüm Uygulama Verilerini Silme
+</string>
+    <string name="pp_s9_delete_alert">
+Verileri temizlemek veya kaldırmak, Kasa PIN\'inizi, kurtarma kodunuzu ve şifreleme anahtarlarınızı silecek — bu da Kasa içeriğini kalıcı olarak erişilemez hale getirecektir. Önce saklamak istediğiniz her şeyin şifresini çözün.
+</string>
+
+    <string name="pp_s10_body">
+File Manager, 13 yaşın altındaki çocuklar için tasarlanmamıştır. 13 yaşın altındaki çocuklardan bilerek kişisel bilgi toplamıyoruz. Bir ebeveyn veya vasiyseniz ve çocuğunuzun kişisel bilgi sağladığını düşünüyorsanız lütfen bizimle iletişime geçin.
+</string>
+
+    <string name="pp_s11_body">
+File Manager, Güney Afrika\'da geliştirilmiştir. Uygulamayı başka bir ülkeden kullanıyorsanız, herhangi bir bilginin Güney Afrika\'da veya üçüncü taraf hizmet sağlayıcılarımızın (Google gibi) faaliyet gösterdiği ülkelerde işlenebileceğini unutmayın.
+</string>
+
+    <string name="pp_s12_body">
+Bu Gizlilik Politikasını zaman zaman güncelleyebiliriz. Güncellediğimizde, başındaki tarihi güncelleriz. Önemli değişiklikler için sizi uygulama içinde de bilgilendireceğiz. Değişikliklerden sonra uygulamayı kullanmaya devam etmeniz, güncellenmiş Politikayı kabul ettiğiniz anlamına gelir.
+</string>
+
+    <string name="pp_s13_body">
+Bu uygulama Google Play standartlarını karşılamak için oluşturulmuştur. Talep edilen tüm izinler temel uygulama işlevselliği için gereklidir. Herhangi bir hassas izin talep etmeden önce uygulama, neden gerekli olduğunu ve nasıl kullanılacağını açıkça açıklar. Ekim 2024 Fotoğraf ve Video Politikası güncellemeleri ile ilgili olarak: geniş erişim gereklidir çünkü bu, standart sistem seçicileri kullanılarak verimli bir şekilde gerçekleştirilemeyen tüm depolama birimlerinde toplu işlemler (taşıma, yeniden adlandırma ve senkronizasyon) için tasarlanmış kapsamlı bir dosya yöneticisidir.
+</string>
+
+    <!-- Section 13b — Installed Application Information Prominent Disclosure -->
+    <string name="pp_s13b_intro">
+File Manager, QUERY_ALL_PACKAGES izni aracılığıyla cihazınızdaki yüklü uygulamaların tam listesine erişerek Uygulama Yöneticisi, Debloater ve Uzaktan Dosya Sunucusu özelliklerini sağlar. Bu açıklama, hangi verilere erişildiğini, nedenini ve verilerin nerede kaldığını tam olarak açıklar.
+</string>
+    <string name="pp_s13b_data_heading">
+Hangi Verilere Erişilir
+</string>
+    <string-array name="pp_s13b_data_items">
+        <item>
+Uygulama adı ve paket tanımlayıcısı (paket kimliği)
+</item>
+        <item>
+Sürüm adı ve sürüm kodu
+</item>
+        <item>
+APK dosya boyutu
+</item>
+        <item>
+İlk yükleme zamanı ve son güncelleme zamanı
+</item>
+        <item>
+Sistem uygulaması ve kullanıcı tarafından yüklenen uygulama sınıflandırması
+</item>
+        <item>
+OBB genişletme dosyalarının varlığı
+</item>
+        <item>
+Uygulama simgesi (Remote File Server etkinken base64 olarak iletilir)
+</item>
+        <item>
+Split APK / OBB genişletme dosyası meta verileri
+</item>
+    </string-array>
+    <string name="pp_s13b_purpose_heading">
+Bu Verilere Neden Erişilir
+</string>
+    <string-array name="pp_s13b_purpose_items">
+        <item>
+Uygulama Yöneticisi: Yüklü uygulamaların tam listesini ayrıntılarıyla (ad, sürüm, boyut, yükleme tarihi) görüntüleyerek uygulamalarınıza tek bir yerden göz atabilir, arayabilir ve yönetebilirsiniz.
+</item>
+        <item>
+Uygulama Bazında Depolama Hesaplaması: Her uygulamanın ne kadar depolama kullandığını göstermek için APK dosya boyutunu ve veri dizini boyutunu (en iyi çaba) okur.
+</item>
+        <item>
+Debloat Aracı: Yüklü paket adlarını, cihazınıza yerel olarak indirilen ve önbelleğe alınan herkese açık bir debloat referans listesiyle karşılaştırarak güvenle kaldırılabilecek veya devre dışı bırakılabilecek önceden yüklenmiş sistem uygulamalarını tanımlar.
+</item>
+        <item>
+Remote File Server: File Server etkinken, uzaktan yönetim için REST API aracılığıyla yerel ağ üzerinden doğrulanmış cihazlara yüklü uygulama listesini ve meta verilerini sunar.
+</item>
+    </string-array>
+    <string name="pp_s13b_location_heading">
+Bu Veriler Nerede Kalır
+</string>
+    <string name="pp_s13b_location_body">
+<b>Cihazınızda ve yerel ağınızda.</b> Tüm yüklü uygulama verileri, uygulamanın özel depolama alanında işlenir ve saklanır. Bu veriler asla KiloWatch sunucularına yüklenmez, herhangi bir üçüncü tarafla paylaşılmaz ve reklam, profilleme, analitik veya yapay zeka eğitimi için kullanılmaz. Uzaktan Dosya Sunucusu özelliği etkinleştirildiğinde, yüklü uygulama listesi ve meta veriler TLS şifreli HTTPS bağlantısı üzerinden yerel ağınızdaki kimliği doğrulanmış cihazlara iletilebilir. Sunucu yalnızca aynı yerel ağdaki cihazlardan gelen bağlantıları kabul eder ve tüm istekler kimlik doğrulaması gerektirir.
+</string>
+
+    <string name="pp_s14_body">
+Bu Gizlilik Politikası hakkında herhangi bir sorunuz veya endişeniz varsa lütfen bize ulaşın.
+</string>
+
+    <string name="pp_footer">
+File Manager\'yu kullanarak bu Gizlilik Politikasını okuduğunuzu ve anladığınızı onaylamış olursunuz.
+</string>
+
+    <!-- Local storage table (Section 2) -->
+    <string-array name="pp_local_data_labels">
+        <item>
+Kasa PIN\'i (karma)
+</item>
+        <item>
+Kurtarma Kodu (karma)
+</item>
+        <item>
+Kasa Meta Verileri
+</item>
+        <item>
+Şifreleme Anahtarları
+</item>
+        <item>
+Uygulama Tercihleri
+</item>
+        <item>
+Dosya Sunucusu Profilleri
+</item>
+        <item>
+Ağ Paylaşımı Kimlik Bilgileri
+</item>
+        <item>
+Eşleştirilmiş Cihaz Bilgisi
+</item>
+        <item>
+ADB Kimlik Doğrulama Anahtarları
+</item>
+        <item>
+Porter / Shizuku / Shevery Yetkilendirme Durumu
+</item>
+        <item>
+TV Ekran Görüntüleri
+</item>
+        <item>
+Senkronizasyon Profilleri
+</item>
+        <item>
+Bulut Depolama Token\'ları (Google Drive, OneDrive, Dropbox)
+</item>
+        <item>
+S3 / S3 Uyumlu Depolama Kimlik Bilgileri (AWS S3, MinIO, IDrive E2, vb.)
+</item>
+        <item>
+Dizinlenmiş Dosya Meta Verileri (SQLite/Room)
+</item>
+        <item>
+Dil Seçimi (Çerez)
+</item>
+        <item>
+Medya Oynatma Durumu
+</item>
+        <item>
+Medya Oynatma Durumu
+</item>
+        <item>
+Ses Meta Verileri ve Müzik Etiketleri
+</item>
+    </string-array>
+    <string-array name="pp_local_data_details">
+        <item>
+Şifrelenmiş dosyalara güvenli erişim · Android SharedPreferences
+</item>
+        <item>
+PIN unutulursa hesap kurtarma · Android SharedPreferences
+</item>
+        <item>
+Şifrelenmiş klasörlerinizin ve dosyalarınızın listesi · Uygulama özel depolama alanı
+</item>
+        <item>
+Kasa için AES-256-GCM şifrelemesi · Android Keystore (donanım destekli)
+</item>
+        <item>
+Tema, sıralama ayarları, görünüm tercihleri · Android SharedPreferences
+</item>
+        <item>
+Barındırılan Dosya Sunucusu için yapılandırmalar (kullanıcı adı, dizin, hashlenmiş parola) · Uygulama özel depolama alanı
+</item>
+        <item>
+SMB/FTP paylaşımlarınıza bağlanma (sunucu, kullanıcı adı, parola) · Uygulama özel depolama alanı
+</item>
+        <item>
+Cihaz eşleştirme için cihaz adı, kimlik ve IP · Uygulama özel depolama alanı
+</item>
+        <item>
+Güvenli ADB bağlantıları için oluşturulan RSA anahtarları ve sertifikalar · Uygulama özel depolama alanı
+</item>
+        <item>
+Porter, Shizuku veya Shevery Manager uygulamasından verilen yükseltilmiş erişim durumu · Uygulama özel depolama alanı
+</item>
+        <item>
+Eşleştirilmiş bir TV\'den ADB ile alınan ekran görüntüleri · Telefonunuzun yerel Resimler/Ekran Görüntüleri klasörü
+</item>
+        <item>
+Her senkronizasyon profili için yerel klasör URI\'si ve uzak yol · Uygulama özel depolama alanı
+</item>
+        <item>
+Google Drive, OneDrive ve Dropbox\'a erişmek için OAuth belirteçleri · Uygulama özel depolama alanı
+</item>
+        <item>
+S3 kovalarına bağlanmak için Erişim Anahtarı Kimliği ve Gizli Erişim Anahtarı · Uygulama özel depolama alanı
+</item>
+        <item>
+Hızlı gezinti ve arama için dosya meta verileri (adlar, boyutlar, tarihler) yerel bir SQLite/Room veritabanında saklanır — Ayarlar -> Depolama Dizinleyicisi üzerinden yönetilebilir · Uygulama özel depolama alanı
+</item>
+        <item>
+Kaldığınız yerden devam etmek için mevcut sıra, oynatma konumu ve oynatıcı ayarları · Android SharedPreferences
+</item>
+        <item>
+Bir çerez (ufm_lang), oturum boyunca ve tarayıcı yeniden başlatmalarında dil seçiminizi hatırlar · Web tarayıcı depolama alanı
+</item>
+        <item>
+Bir çerez (ufm_lang), oturum boyunca ve tarayıcı yeniden başlatıldığında dil seçiminizi hatırlar · Web tarayıcısı depolama alanı
+</item>
+        <item>
+Doğrudan yerel ses dosyalarına yazılan başlık, sanatçı, albüm, yıl, tür, şarkı sözleri ve albüm resmi · Kullanıcı cihazı depolama alanı (doğrudan ses dosyalarının içinde)
+</item>
+    </string-array>
+
+    <!-- Analytics table (Section 2) -->
+    <string-array name="pp_analytics_labels">
+        <item>
+Cihaz Bilgisi
+</item>
+        <item>
+Uygulama Kullanım Verileri
+</item>
+        <item>
+Genel Konum
+</item>
+    </string-array>
+    <string-array name="pp_analytics_details">
+        <item>
+Cihaz modeli, işletim sistemi sürümü, ekran boyutu
+</item>
+        <item>
+Kullanılan özellikler, oturum süresi
+</item>
+        <item>
+IP adresine göre ülke/bölge — kesin konumunuz değil
+</item>
+    </string-array>
+
+    <!-- What we never collect (Section 2) -->
+    <string-array name="pp_never_collect">
+        <item>
+Dosyalarınız, belgeleriniz, fotoğraflarınız, videolarınız veya herhangi bir medyanız
+</item>
+        <item>
+Kasanızın içeriği veya şifreleme anahtarlarınız
+</item>
+        <item>
+PIN\'iniz veya kurtarma kodunuz
+</item>
+        <item>
+Kesin konumunuz
+</item>
+        <item>
+Kişileriniz, mesajlarınız veya arama kayıtlarınız
+</item>
+        <item>
+Kişisel kimlik bilgileri (ad, e-posta, telefon numarası)
+</item>
+        <item>
+Dosya tarayıcısında açıkça talep ettiğinizin ötesinde herhangi bir Google hesap verisi
+</item>
+    </string-array>
+
+    <!-- How we use data (Section 3) -->
+    <string-array name="pp_use_local">
+        <item>
+Şifrelenmiş Kasaya erişimi doğrula
+</item>
+        <item>
+Özel dosyalarınızı şifrele ve şifresini çöz
+</item>
+        <item>
+Tercihlerinizi ve ayarlarınızı hatırla
+</item>
+        <item>
+Kısıtlı dizinlerdeki sistem tarafından korunan dosyaları yönetmek için yükseltilmiş erişim (Porter/Shizuku/Shevery/ADB) kullanın
+</item>
+        <item>
+Hızlı gezinti ve arama için dosya dizin oluşturma ve bakımını yap (Ayarlar -> Depolama Dizinleyicisi üzerinden yönetilebilir)
+</item>
+        <item>
+Temel uygulama işlevselliği sağla
+</item>
+        <item>
+Temel uygulama işlevselliğini sağlayın
+</item>
+        <item>
+Ses meta verilerini ve gömülü albüm resmini doğrudan yerel ses dosyalarının içinde okuma ve yazma
+</item>
+    </string-array>
+    <string-array name="pp_use_analytics">
+        <item>
+Özelliklerin nasıl kullanıldığını anla
+</item>
+        <item>
+Hataları ve çökmeleri tanımla ve düzelt
+</item>
+        <item>
+Özellikleri ve kullanıcı deneyimini iyileştir
+</item>
+        <item>
+Bilinçli geliştirme kararları al
+</item>
+    </string-array>
+
+    <!-- Storage permissions (Section 4) -->
+    <string-array name="pp_storage_perm_labels">
+        <item>
+MANAGE_EXTERNAL_STORAGE
+</item>
+        <item>
+READ_EXTERNAL_STORAGE
+</item>
+        <item>
+WRITE_EXTERNAL_STORAGE
+</item>
+    </string-array>
+    <string-array name="pp_storage_perm_details">
+        <item>
+API 30+ · Tüm depolamalarda tam dosya yönetimi
+</item>
+        <item>
+API 33 altı · Eski cihazlarda eski dosya erişimi
+</item>
+        <item>
+API 29 altı · Eski cihazlarda eski dosya değişikliği
+</item>
+    </string-array>
+
+    <!-- Network permissions (Section 4) -->
+    <string-array name="pp_network_perm_labels">
+        <item>
+İNTERNET
+</item>
+        <item>
+ACCESS_LOCAL_NETWORK
+</item>
+        <item>
+ACCESS_WIFI_STATE
+</item>
+        <item>
+ACCESS_NETWORK_STATE
+</item>
+        <item>
+CHANGE_WIFI_MULTICAST_STATE
+</item>
+    </string-array>
+    <string-array name="pp_network_perm_details">
+        <item>
+Uzaktan dosya yönetimi, yerel Dosya Sunucuları barındırma, SMB/FTP/SFTP/SCP/NFS ağ paylaşım erişimi ve cihaz eşleştirmeyi etkinleştirir
+</item>
+        <item>
+Android 17+ üzerinde yerel ağ cihazı keşfini, LAN dosya paylaşımını (SMB/NFS/WebDAV/FTP/SFTP), DLNA medya akışını ve Kablosuz ADB\'yi etkinleştirir
+</item>
+        <item>
+Uzaktan erişim için yerel IP adresinizi görüntüler
+</item>
+        <item>
+Uzaktan Yönetim ve ağ paylaşımları için etkin ağ ve VPN durumunu algılar
+</item>
+        <item>
+Cihaz eşleştirme için yerel ağ cihazı keşfini (NSD/mDNS) etkinleştirir
+</item>
+    </string-array>
+
+    <!-- Other permissions (Section 4) -->
+    <string-array name="pp_other_perm_labels">
+        <item>
+POST_NOTIFICATIONS
+</item>
+        <item>
+moe.shizuku.manager.permission.API_V23 / eu.darken.porter.permission.API
+</item>
+        <item>
+RECEIVE_BOOT_COMPLETED
+</item>
+        <item>
+REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+</item>
+        <item>
+REQUEST_INSTALL_PACKAGES
+</item>
+        <item>
+QUERY_ALL_PACKAGES
+</item>
+        <item>
+FOREGROUND_SERVICE / FOREGROUND_SERVICE_DATA_SYNC
+</item>
+        <item>
+WAKE_LOCK
+</item>
+    </string-array>
+    <string-array name="pp_other_perm_details">
+        <item>
+Dosya işlemleri tamamlandığında veya depolama alanı düşük olduğunda sizi uyarır
+</item>
+        <item>
+Yükseltilmiş dosya erişimi için Porter, Shizuku veya Shevery Manager ile iletişime izin verir
+</item>
+        <item>
+Porter, Shizuku veya Shevery hizmetlerinin açılışta otomatik olarak başlamasına ve hemen kullanılabilir olmasına izin verir
+</item>
+        <item>
+Güvenilir performans için Porter, Shizuku veya Shevery\'yi arka planda etkin tutmayı seçmenize olanak tanır
+</item>
+        <item>
+Seçtiğiniz APK dosyalarının yüklenmesine izin verir
+</item>
+        <item>
+Uygulama Yöneticisi ve Debloater özellikleri tarafından gereklidir. Okur: uygulama adı, paket kimliği, sürüm, APK boyutu, yükleme ve güncelleme zaman damgaları ve sistem vs. kullanıcı uygulaması bayrağı — tamamen cihaz üzerinde işlenir. Debloater sekmesi, herkese açık bir debloat referans listesini indirir ve yüklenen paket adlarına karşı yerel olarak çapraz referans yapar. Hiçbir yüklenen uygulama verisi asla harici olarak iletilmez.
+</item>
+        <item>
+Klasör Senkronizasyonu, dosya aktarımları ve medya oynatmayı bir ön plan hizmeti olarak çalıştırır, böylece ekran kapalıyken veya başka uygulamalar kullanırken bile güvenilir bir şekilde tamamlanır ve oynatmaya devam eder
+</item>
+        <item>
+Büyük dosya aktarımları ve medya oynatma sırasında CPU ve Wi-Fi\'yi aktif tutar, böylece ekran kapandığında bile güvenilir bir şekilde tamamlanır
+</item>
+    </string-array>
+
+    <!-- Encryption spec (Section 5) -->
+    <string-array name="pp_encryption_labels">
+        <item>
+Algoritma
+</item>
+        <item>
+Anahtar Depolama
+</item>
+        <item>
+Anahtar Boyutu
+</item>
+        <item>
+Kimlik Doğrulama
+</item>
+    </string-array>
+    <string-array name="pp_encryption_details">
+        <item>
+AES-256-GCM (Galois/Sayaç Modlu Gelişmiş Şifreleme Standardı)
+</item>
+        <item>
+Android Keystore — donanım destekli güvenli depolama
+</item>
+        <item>
+256 bit
+</item>
+        <item>
+Kullanıcı tanımlı PIN
+</item>
+    </string-array>
+
+    <!-- Local data protection (Section 5) -->
+    <string-array name="pp_local_protection">
+        <item>
+Tüm yerel veriler uygulamanın özel depolama alanında saklanır — diğer uygulamalar buna erişemez.
+</item>
+        <item>
+PIN\'iniz saklanmadan önce hashlenir — asla düz metin olarak görmeyiz.
+</item>
+        <item>
+Ağ paylaşım kimlik bilgileri uygulamanın özel depolamasında saklanır ve asla harici olarak iletilmez.
+</item>
+        <item>
+Google Drive, OneDrive ve Dropbox için OAuth tokenları uygulamanın özel depolamasında saklanır ve sunucularımıza veya herhangi bir üçüncü tarafa asla iletilmez.
+</item>
+        <item>
+S3 / S3 uyumlu erişim kimlik bilgileri (Erişim Anahtarı Kimliği ve Gizli Erişim Anahtarı) uygulamanın özel depolamasında saklanır ve yalnızca yapılandırdığınız uç noktaya yapılan istekleri doğrulamak için kullanılır — sunucularımıza asla iletilmez.
+</item>
+        <item>
+Yerel olarak depolanan tüm verilerin gizliliğini korumak için güvenlik prosedürleri uygulanmaktadır.
+</item>
+        <item>
+Uygulamayı kaldırdığınızda tüm veriler otomatik olarak silinir.
+</item>
+    </string-array>
+
+    <!-- Remote security (Section 5) -->
+    <string-array name="pp_remote_security">
+        <item>
+PIN korumalı erişim — yalnızca yetki verdiğiniz kişiler bağlanabilir.
+</item>
+        <item>
+Her bağlantıda oturum tabanlı kimlik doğrulama.
+</item>
+        <item>
+Yalnızca yerel ağınızda çalışır — harici internet erişimi yoktur.
+</item>
+        <item>
+Uzaktan Yönetim ekranından çıktığınızda sunucu otomatik olarak kapanır.
+</item>
+        <item>
+Önemli: Uzaktan Yönetim şifrelenmemiş HTTP kullanır. Uzaktan Yönetim aracılığıyla Kasa erişimi (PIN girişi dahil) yerel ağınızda şifrelenmemiş olarak iletilir. Yalnızca ev Wi-Fi\'niz gibi güvendiğiniz ağlarda kullanın.
+</item>
+    </string-array>
+
+    <!-- Google Drive user data table (Section 6) -->
+    <string-array name="pp_google_data_labels">
+        <item>
+Dosya ve Klasör Metaverisi (ad, boyut, MIME türü, değişiklik tarihi, Drive Kimliği)
+</item>
+        <item>
+Dosya İkili İçeriği
+</item>
+        <item>
+OAuth Erişim Tokenı ve Yenileme Tokenı
+</item>
+    </string-array>
+    <string-array name="pp_google_data_when">
+        <item>
+Uygulama içinde Google Drive\'ınıza göz attığınızda
+</item>
+        <item>
+Yalnızca bir dosyayı açtığınızda, indirdiğinizde, yüklediğinizde, kopyaladığınızda, taşıdığınızda veya senkronize ettiğinizde
+</item>
+        <item>
+Google Drive\'da oturum açtıktan sonra yerel olarak depolanır
+</item>
+    </string-array>
+    <string-array name="pp_google_data_purposes">
+        <item>
+Drive içeriğinizi dosya tarayıcısında gösterme
+</item>
+        <item>
+Talep ettiğiniz belirli dosya işlemini gerçekleştirme
+</item>
+        <item>
+Tekrarlanan oturum açmalar gerektirmeden kimlik doğrulama oturumunuzu sürdürme
+</item>
+    </string-array>
+    <!-- Permitted uses of Google data (Section 6) -->
+    <string-array name="pp_google_permitted">
+        <item>
+Drive\'ınıza göz atma: Drive içeriğinizi göstermek için dosya ve klasör metaverilerini alma.
+</item>
+        <item>
+Dosya yükleme: Açıkça talep ettiğinizde yerel bir dosyayı Drive\'ınıza gönderme.
+</item>
+        <item>
+Dosya indirme: Açıkça talep ettiğinizde bir Drive dosyasını cihazınıza alma.
+</item>
+        <item>
+Dosya taşıma ve kopyalama: Açıkça başlattığınız Drive tarafı dosya işlemlerini gerçekleştirme.
+</item>
+        <item>
+Dosya silme: Silmek için açıkça seçtiğiniz Drive dosyalarını kaldırma.
+</item>
+        <item>
+Klasör Senkronizasyonu: Yapılandırdığınız senkronizasyon profiline göre yerel bir klasörü Drive klasörüyle senkronize etme.
+</item>
+    </string-array>
+    <!-- Prohibited uses of Google data (Section 6) -->
+    <string-array name="pp_google_prohibited">
+        <item>
+Hedefli, kişiselleştirilmiş, yeniden hedefli veya ilgi alanına dayalı reklamcılık
+</item>
+        <item>
+Veri komisyoncularına satma veya bilgi yeniden satıcılarına sağlama
+</item>
+        <item>
+Kredi değerliliğini belirleme veya herhangi bir borç verme amacıyla
+</item>
+        <item>
+Yapay zeka veya makine öğrenimi modellerini eğitme
+</item>
+        <item>
+Dosya yönetimiyle ilgisi olmayan kullanıcı veritabanları veya profilleri oluşturma
+</item>
+        <item>
+Harici amaçlar için herhangi bir veri madenciliği, kazıma veya toplama
+</item>
+        <item>
+Google kullanıcı verilerini, uygulamanın dosya yönetimi özelliklerini sağlama veya iyileştirme dışında herhangi bir nedenle veya yasal olarak gerekli olmadıkça herhangi bir üçüncü tarafa aktarma
+</item>
+    </string-array>
+    <!-- Third parties (Section 7) -->
+    <string-array name="pp_third_party_names">
+        <item>
+Firebase Analizi
+</item>
+        <item>
+Google Play Hizmetleri
+</item>
+        <item>
+Google Play Faturalandırma
+</item>
+        <item>
+Microsoft OneDrive API\'si
+</item>
+        <item>
+Google Drive API\'sı
+</item>
+        <item>
+Dropbox API\'si
+</item>
+        <item>
+AWS S3 / S3 Uyumlu API\'lar (örn. AWS S3, MinIO, IDrive E2)
+</item>
+    </string-array>
+    <string-array name="pp_third_party_providers">
+        <item>
+Google LLC
+</item>
+        <item>
+Google LLC
+</item>
+        <item>
+Google LLC
+</item>
+        <item>
+Microsoft Şirketi
+</item>
+        <item>
+Google LLC
+</item>
+        <item>
+Dropbox, Inc.
+</item>
+        <item>
+Amazon Web Services ve uyumlu sağlayıcılar
+</item>
+    </string-array>
+    <string-array name="pp_third_party_purposes">
+        <item>
+Anonim kullanım analitiği
+</item>
+        <item>
+Uygulama dağıtımı, güncellemeler ve uygulama içi incelemeler
+</item>
+        <item>
+İsteğe bağlı uygulama içi bahşiş satın alımlarını işler (yalnızca satın alma tokenları, cihazda)
+</item>
+        <item>
+Microsoft OneDrive entegrasyonu için kullanıcı isteklerini kimlik doğrulama ve işleme
+</item>
+        <item>
+Google Drive entegrasyonu için kullanıcı tarafından başlatılan dosya yönetimi isteklerini kimlik doğrulama ve işleme
+</item>
+        <item>
+Dropbox entegrasyonu için kullanıcı isteklerini kimlik doğrulama ve işleme
+</item>
+        <item>
+Yapılandırdığınız uç nokta aracılığıyla S3 uyumlu bulut depolama için kullanıcı tarafından başlatılan dosya yönetimi isteklerini kimlik doğrulama ve işleme
+</item>
+    </string-array>
+
+    <!-- Data retention (Section 8) -->
+    <string-array name="pp_retention_labels">
+        <item>
+Yerel Uygulama Verileri
+</item>
+        <item>
+Kasa Şifreleme Anahtarları
+</item>
+        <item>
+Dizinlenmiş Dosya Metaverisi
+</item>
+        <item>
+Google Drive / OneDrive / Dropbox OAuth Tokenları
+</item>
+        <item>
+S3 / S3 Uyumlu Erişim Kimlik Bilgileri
+</item>
+        <item>
+Firebase Analytics Verileri
+</item>
+    </string-array>
+    <string-array name="pp_retention_details">
+        <item>
+Uygulamayı kaldırana kadar
+</item>
+        <item>
+Uygulamayı kaldırana kadar
+</item>
+        <item>
+Ayarlar -> Depolama Dizinleyicisi\'nden silinene kadar veya uygulama kaldırılana kadar
+</item>
+        <item>
+Ayarlar\'da hesabın bağlantısını kesene kadar veya uygulama kaldırılana kadar
+</item>
+        <item>
+Ayarlar\'da S3 profilini kaldırana kadar veya uygulama kaldırılana kadar
+</item>
+        <item>
+14 ay (Google\'ın varsayılan saklama süresi)
+</item>
+    </string-array>
+
+    <!-- Your rights (Section 9) -->
+    <string-array name="pp_rights">
+        <item>
+Yerel olarak saklanan verilerinize uygulama üzerinden doğrudan erişin.
+</item>
+        <item>
+Kasa verilerini, kasadaki öğeleri kaldırarak silin.
+</item>
+        <item>
+Dizine eklenen dosya meta verilerini Ayarlar -> Depolama Dizinleyicisi üzerinden yönetin ve silin.
+</item>
+        <item>
+Google Drive, OneDrive veya Dropbox hesabınızın bağlantısını istediğiniz zaman keserek erişimi iptal edin ve saklanan OAuth belirteçlerini silin.
+</item>
+        <item>
+Saklanan erişim kimlik bilgilerini silmek için S3 / S3 uyumlu depolama profillerinizi istediğiniz zaman Ayarlar üzerinden kaldırın.
+</item>
+        <item>
+Dosyalarınızı paylaşma veya kopyalama özelliklerini kullanarak dışa aktarın.
+</item>
+        <item>
+Uygulama içindeki Ayarlar → Kullanım Analitiği üzerinden Firebase Analytics\'e istediğiniz zaman onay verebilir veya onayı geri çekebilirsiniz; alternatif olarak Android cihaz ayarlarınızı kullanın.
+</item>
+    </string-array>
+
+    <!-- Delete steps (Section 8) -->
+    <string-array name="pp_delete_steps">
+        <item>
+Android Ayarları\'nı açın ve Uygulamalar\'a gidin.
+</item>
+        <item>
+File Manager\'yu bulun ve dokunun.
+</item>
+        <item>
+Depolama → Verileri Temizle\'ye dokunun veya uygulamayı kaldırın.
+</item>
+    </string-array>
+
+    <!-- Play Store compliance table (Section 12) -->
+    <string-array name="pp_compliance_labels">
+        <item>
+Depolama İzinleri
+</item>
+        <item>
+Ağ İzinleri
+</item>
+        <item>
+Ağ Durumu
+</item>
+        <item>
+Çok noktaya yayın
+</item>
+        <item>
+Bildirimler
+</item>
+        <item>
+Paketleri Kur
+</item>
+        <item>
+Yükseltilmiş Erişim (Porter, Shizuku ve Shevery)
+</item>
+        <item>
+Depolama Dizinleyici
+</item>
+        <item>
+Paketleri Sorgula
+</item>
+        <item>
+Uygulama İçi İncelemeler
+</item>
+        <item>
+AVIF Görüntü Desteği
+</item>
+        <item>
+Lottie Animasyonları
+</item>
+        <item>
+İnteraktif Araç İpuçları ve Kılavuzlar
+</item>
+        <item>
+Gerçek Zamanlı Arka Plan Bulanıklığı
+</item>
+    </string-array>
+    <string-array name="pp_compliance_details">
+        <item>
+Dosya gezinme ve yönetimi
+</item>
+        <item>
+Uzaktan dosya yönetimi, SMB/FTP/SFTP/SCP/NFS ağ paylaşımları ve yerel Wi-Fi üzerinden cihaz eşleştirme
+</item>
+        <item>
+Uzaktan Yönetim ve ağ paylaşımı bağlantısı için VPN algılama
+</item>
+        <item>
+Cihaz eşleştirme için yerel ağ cihaz keşfi (NSD/mDNS)
+</item>
+        <item>
+İşlem tamamlanma uyarıları ve depolama uyarıları
+</item>
+        <item>
+Yerel depolamadan APK kurulumu
+</item>
+        <item>
+Porter / Shizuku API\'si aracılığıyla kısıtlı sistem dizinlerinde gelişmiş dosya yönetimi
+</item>
+        <item>
+Hızlı arama için dosya meta verilerini yerel olarak dizine ekler
+</item>
+        <item>
+Uygulama Yöneticisi ve Debloater özellikleri — kurulu paket adlarını, sürümlerini, boyutlarını ve sistem/kullanıcı işaretlerini yalnızca cihaz üzerinde okur. Yüklenmez veya paylaşılmaz. Debloater, paket adlarını yerel olarak herkese açık bir debloat referans listesiyle karşılaştırır.
+</item>
+        <item>
+Kullanıcı geri bildirimi toplamak için Google Play Uygulama İçi İnceleme API\'si
+</item>
+        <item>
+Lottie kitaplığı v6.3.0 (com.airbnb.android:lottie) aracılığıyla uygulama genelinde akıcı arayüz animasyonları oluşturur
+</item>
+        <item>
+Lottie kütüphanesi v6.3.0 (com.airbnb.android:lottie) ile uygulama genelinde akıcı arayüz animasyonları oluşturur.
+</item>
+        <item>
+Balon kitaplığı v1.7.6 (com.github.skydoves:balloon) aracılığıyla yerel cihaz içi yönlendirme araç ipuçlarını ve etkileşimli kılavuzları görüntüler; hiçbir veri toplamaz
+</item>
+        <item>
+BlurView kütüphanesi v4.0.0 (com.github.Dimezis:BlurView) aracılığıyla, kayan çubuklarda yerel cihaz içi buzlu cam arka plan bulanıklığını oluşturur; hiçbir veri toplamaz
+</item>
+    </string-array>
+
+
+    <!-- Contact (Section 14) -->
+    <string-array name="pp_contact_labels">
+        <item>
+E-posta
+</item>
+    </string-array>
+    <string-array name="pp_contact_values">
+        <item>
+support@kilowatch.co.za
+</item>
+    </string-array>
+
+</resources>

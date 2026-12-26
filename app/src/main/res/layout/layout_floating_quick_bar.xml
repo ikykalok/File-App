@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<za.kilowatch.ultimatefilemanager.ui.LiquidGlassBarView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cardQuickBarPill"
+    android:layout_width="wrap_content"
+    android:layout_height="56dp">
+
+    <LinearLayout
+        android:id="@+id/layoutQuickActionsContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="2dp" />
+
+    <za.kilowatch.ultimatefilemanager.ui.LiquidGlassLensOverlay
+        android:id="@+id/lensQuickBar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</za.kilowatch.ultimatefilemanager.ui.LiquidGlassBarView>

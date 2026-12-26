@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ufm_background">
+
+    <!-- Video Surface (MPV Pro Engine — libmpv + libass, behind Standard PlayerView during preload) -->
+    <SurfaceView
+        android:id="@+id/mpvSurfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:focusable="false"
+        android:visibility="gone" />
+
+    <!-- Video Surface (Standard Engine) -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:background="@android:color/black"
+        app:use_controller="false"
+        app:surface_type="surface_view"
+        app:resize_mode="fit"
+        android:focusable="false" />
+
+    <!-- SVG Animation Player Surface -->
+    <za.kilowatch.ultimatefilemanager.viewer.SvgAnimationPlayerView
+        android:id="@+id/svgPlayerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:background="@android:color/black"
+        android:focusable="false"
+        android:visibility="gone" />
+
+    <!-- Audio Poster Overlay -->
+    <ImageView
+        android:id="@+id/audioPoster"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/audioPosterScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/audioPlaceholder"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_gravity="center"
+        android:layout_marginBottom="60dp"
+        android:src="@drawable/ic_audio"
+        app:tint="@color/tv_text_secondary"
+        android:visibility="gone" />
+
+    <!-- Full-screen lyrics overlay over dimmed album art (TV) -->
+    <za.kilowatch.ultimatefilemanager.viewer.lyrics.LyricsOverlayView
+        android:id="@+id/lyricsOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="80dp"
+        android:layout_marginEnd="48dp"
+        android:layout_marginTop="72dp"
+        android:layout_marginBottom="150dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/bufferingLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/buffering_background"
+        android:elevation="12dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="48dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:id="@+id/loadingSpinner"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:indeterminateTint="#FBBF24" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Buffering..."
+            android:textColor="@color/tv_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Top Bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="28dp"
+        android:background="@drawable/bg_ufm_controls">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_arrow_back"
+            android:focusable="true"
+            android:background="@drawable/selector_tv_button_yellow"
+            app:tint="@color/selector_tv_icon_tint_yellow"
+            android:contentDescription="@string/back" />
+
+        <TextView
+            android:id="@+id/txtTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="20dp"
+            android:ellipsize="marquee"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:singleLine="true"
+            android:scrollHorizontally="true"
+            android:focusable="false"
+            android:text="@string/app_name"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtEngineBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="12dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp"
+            android:background="@drawable/bg_tv_side_dock"
+            android:textColor="#FBBF24"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txtSleepTimerBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="8dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp"
+            android:background="@drawable/bg_tv_side_dock"
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txtAbLoopBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="8dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp"
+            android:background="@drawable/bg_tv_side_dock"
+            android:textColor="#38BDF8"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Side Controls Dock (Left) for TV -->
+    <LinearLayout
+        android:id="@+id/sideControlsLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="32dp"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="8dp"
+        android:background="@drawable/bg_tv_side_dock"
+        android:elevation="8dp">
+
+        <ImageButton
+            android:id="@+id/btnQuickMenu"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_player_more"
+            app:tint="@color/selector_tv_icon_tint_yellow"
+            android:focusable="true"
+            android:nextFocusUp="@+id/btnBack"
+            android:nextFocusDown="@+id/btnSubtitles"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/player_quick_menu_title" />
+
+        <ImageButton
+            android:id="@+id/btnSubtitles"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_subtitles"
+            app:tint="@color/selector_tv_icon_tint_yellow"
+            android:focusable="true"
+            android:nextFocusUp="@+id/btnQuickMenu"
+            android:nextFocusDown="@+id/btnAudioTrack"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/subtitles" />
+
+        <ImageButton
+            android:id="@+id/btnLyrics"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_lyrics"
+            app:tint="@color/selector_tv_icon_tint_yellow"
+            android:focusable="true"
+            android:visibility="gone"
+            android:nextFocusUp="@+id/btnQuickMenu"
+            android:nextFocusDown="@+id/btnAudioTrack"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/player_action_lyrics" />
+
+        <ImageButton
+            android:id="@+id/btnAudioTrack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_audio_track"
+            app:tint="@color/selector_tv_icon_tint_yellow"
+            android:focusable="true"
+            android:nextFocusUp="@+id/btnSubtitles"
+            android:nextFocusDown="@+id/btnRepeat"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/audio_track" />
+
+        <ImageButton
+            android:id="@+id/btnRepeat"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_repeat"
+            app:tint="@color/selector_tv_icon_tint_yellow"
+            android:focusable="true"
+            android:nextFocusUp="@+id/btnAudioTrack"
+            android:nextFocusDown="@+id/btnShuffle"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/repeat" />
+
+        <ImageButton
+            android:id="@+id/btnShuffle"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_shuffle"
+            app:tint="@color/selector_tv_icon_tint_yellow"
+            android:focusable="true"
+            android:nextFocusUp="@+id/btnRepeat"
+            android:nextFocusDown="@+id/btnSettings"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/icon_media_shuffle" />
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_gear"
+            app:tint="@color/selector_tv_icon_tint_yellow"
+            android:focusable="true"
+            android:nextFocusUp="@+id/btnShuffle"
+            android:nextFocusDown="@+id/btnAspectMode"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/settings_media_player_title" />
+
+        <ImageButton
+            android:id="@+id/btnAspectMode"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_player_aspect"
+            app:tint="@color/selector_tv_icon_tint_yellow"
+            android:focusable="true"
+            android:nextFocusUp="@+id/btnSettings"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/player_aspect_title" />
+
+        <!-- Dedicated SVG Animation Controls for TV -->
+        <ImageButton
+            android:id="@+id/btnSvgModeToggle"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_touch_app"
+            android:focusable="true"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/svg_interactive_mode"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnSvgSpeed"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_speed"
+            android:focusable="true"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/svg_playback_speed"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnSvgRestart"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_refresh"
+            android:focusable="true"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/svg_restart"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnSvgPrevPanel"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_arrow_back"
+            android:focusable="true"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/svg_prev_panel"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnSvgNextPanel"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/tv_button_selector"
+            android:src="@drawable/ic_arrow_forward"
+            android:focusable="true"
+            android:nextFocusRight="@+id/btnPrev"
+            android:contentDescription="@string/svg_next_panel"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Track Selection Sheet (TV Left Side Modal Panel) -->
+    <LinearLayout
+        android:id="@+id/trackSheetLayout"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="96dp"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="@drawable/bg_tv_modal_panel"
+        android:elevation="16dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/trackSheetTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:text="@string/audio_track" />
+
+            <ImageButton
+                android:id="@+id/btnTrackSheetSubtitleStyle"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="7dp"
+                android:background="@drawable/selector_tv_button_yellow"
+                android:src="@drawable/ic_subtitles"
+                app:tint="@color/tv_accent"
+                android:focusable="true"
+                android:clickable="true"
+                android:contentDescription="@string/subtitle_style_dialog_title"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <za.kilowatch.ultimatefilemanager.viewer.MaxHeightScrollView
+            android:id="@+id/trackSheetScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:maxHeight="320dp">
+
+            <LinearLayout
+                android:id="@+id/trackSheetList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </za.kilowatch.ultimatefilemanager.viewer.MaxHeightScrollView>
+    </LinearLayout>
+
+    <!-- Bottom Controls Overlay for TV -->
+    <LinearLayout
+        android:id="@+id/controlsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="28dp"
+        android:layout_marginHorizontal="64dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="14dp"
+        android:background="@drawable/bg_ufm_controls">
+
+        <!-- Chapter Seek Indicator Pill -->
+        <TextView
+            android:id="@+id/txtChapterSeek"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_ufm_controls"
+            android:ellipsize="end"
+            android:focusable="false"
+            android:maxWidth="480dp"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="4dp"
+            android:singleLine="true"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <!-- Seek Bar Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/txtElapsed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00:00"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="14sp"
+                android:fontFamily="monospace" />
+
+            <za.kilowatch.ultimatefilemanager.viewer.EnhancedPlayerSeekBar
+                android:id="@+id/seekBar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="16dp"
+                android:splitTrack="false"
+                android:focusable="true"
+                android:nextFocusDown="@+id/btnPlayPause"
+                android:nextFocusRight="@+id/btnPlaylist"
+                android:progressDrawable="@drawable/tv_seek_bar_progress"
+                android:thumbTint="#FBBF24"
+                android:progressTint="#FBBF24" />
+
+            <TextView
+                android:id="@+id/txtRemaining"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="-00:00"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="14sp"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <!-- Primary transport row: prev · << · play/pause · >> · next · playlist -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_gravity="center_horizontal"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnPrev"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/tv_button_selector"
+                android:src="@drawable/ic_skip_previous"
+                android:focusable="true"
+                android:nextFocusUp="@+id/seekBar"
+                android:nextFocusRight="@+id/btnSkipBack"
+                android:contentDescription="@string/player_toast_previous" />
+
+            <ImageButton
+                android:id="@+id/btnSkipBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="12dp"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/tv_button_selector"
+                android:src="@drawable/ic_skip_back"
+                android:focusable="true"
+                android:nextFocusUp="@+id/seekBar"
+                android:nextFocusLeft="@+id/btnPrev"
+                android:nextFocusRight="@+id/btnPlayPause"
+                android:contentDescription="Skip back" />
+
+            <ImageButton
+                android:id="@+id/btnPlayPause"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="12dp"
+                android:padding="14dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_pause"
+                android:background="@drawable/tv_button_selector_primary"
+                android:focusable="true"
+                android:nextFocusUp="@+id/seekBar"
+                android:nextFocusLeft="@+id/btnSkipBack"
+                android:nextFocusRight="@+id/btnSkipForward"
+                android:contentDescription="Play or Pause" />
+
+            <ImageButton
+                android:id="@+id/btnSkipForward"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="12dp"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/tv_button_selector"
+                android:src="@drawable/ic_skip_forward"
+                android:focusable="true"
+                android:nextFocusUp="@+id/seekBar"
+                android:nextFocusLeft="@+id/btnPlayPause"
+                android:nextFocusRight="@+id/btnNext"
+                android:contentDescription="Skip forward" />
+
+            <ImageButton
+                android:id="@+id/btnNext"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="12dp"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/tv_button_selector"
+                android:src="@drawable/ic_skip_next"
+                android:focusable="true"
+                android:nextFocusUp="@+id/seekBar"
+                android:nextFocusLeft="@+id/btnSkipForward"
+                android:nextFocusRight="@+id/btnPlaylist"
+                android:contentDescription="@string/player_toast_next" />
+
+            <ImageButton
+                android:id="@+id/btnPlaylist"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="20dp"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/tv_button_selector"
+                android:src="@drawable/ic_list_view_custom"
+                android:focusable="true"
+                android:nextFocusUp="@+id/seekBar"
+                android:nextFocusLeft="@+id/btnNext"
+                android:contentDescription="@string/tv_player_button_playlist" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/customizableControlsScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/customizableControlsStrip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- Directory / Playlist Drawer (Right Side) for TV -->
+    <LinearLayout
+        android:id="@+id/playlistDrawerLayout"
+        android:layout_width="380dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:orientation="vertical"
+        android:background="@drawable/bg_tv_playlist_drawer"
+        android:elevation="24dp"
+        android:clickable="true"
+        android:focusable="false"
+        android:visibility="gone">
+
+        <!-- Drawer Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtPlaylistTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tv_player_folder_videos"
+                    android:textColor="@color/tv_text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtPlaylistCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/tv_text_secondary"
+                    android:textSize="12sp"
+                    tools:text="8 videos" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/btnPlaylistClose"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_close"
+                android:focusable="true"
+                android:background="@drawable/tv_button_selector"
+                app:tint="@color/selector_tv_icon_tint_yellow"
+                android:contentDescription="@string/cancel" />
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#1E293B" />
+
+        <!-- Empty indicator -->
+        <TextView
+            android:id="@+id/txtTvPlaylistEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
+            android:gravity="center"
+            android:text="@string/tv_player_playlist_empty"
+            android:textColor="#64748B"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <!-- Playlist RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTvPlaylist"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingVertical="8dp" />
+    </LinearLayout>
+
+    <!-- TV Interactive Mode Guide Banner -->
+    <TextView
+        android:id="@+id/txtTvInteractiveHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="36dp"
+        android:background="@drawable/bg_btn_icon_frosted"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="12dp"
+        android:text="@string/svg_tv_interactive_hint"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:elevation="10dp"
+        android:visibility="gone" />
+
+</FrameLayout>

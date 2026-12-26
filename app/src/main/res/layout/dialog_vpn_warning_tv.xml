@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Premium TV VPN warning dialog.
+     Uses solid surface background matching TV design language.
+     Close button supports D-pad focus with yellow highlight. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="650dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_tv_dialog_surface"
+    android:clipToOutline="true"
+    android:padding="0dp">
+
+    <!-- Amber accent top bar -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:background="@color/vpn_warning_amber" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Icon + Title row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <!-- Amber warning circle icon -->
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_tv_card_glass"
+                android:layout_marginEnd="14dp">
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_vpn_warning"
+                    app:tint="@color/vpn_warning_amber"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtVpnTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vpn_warning_title"
+                    android:textColor="@color/ufm_text_primary"
+                    android:textSize="17sp"
+                    android:fontFamily="sans-serif-black" />
+
+                <TextView
+                    android:id="@+id/txtVpnSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/vpn_warning_subtitle"
+                    android:textColor="@color/ufm_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#33000000"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Body text -->
+        <TextView
+            android:id="@+id/txtVpnMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/vpn_warning_message"
+            android:textColor="@color/ufm_text_secondary"
+            android:textSize="13sp"
+            android:lineSpacingExtra="2dp" />
+
+        <!-- Action buttons — right-aligned, focusable for D-pad -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVpnContinue"
+                style="@style/Widget.Material3.Button"
+                app:backgroundTint="@null"
+                android:background="@drawable/selector_tv_button"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:text="@string/vpn_warning_continue"
+                android:textColor="@color/tv_button_text_selector"
+                android:textSize="13sp"
+                android:focusable="true"
+                android:focusableInTouchMode="false"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:layout_marginEnd="12dp"
+                app:strokeColor="@color/vpn_warning_amber"
+                app:cornerRadius="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVpnClose"
+                style="@style/Widget.Material3.Button"
+                android:background="@drawable/selector_tv_button"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:text="@string/vpn_warning_close"
+                android:textColor="@color/tv_button_text_selector"
+                android:textSize="13sp"
+                android:focusable="true"
+                android:focusableInTouchMode="false"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                app:backgroundTint="@null"
+                app:cornerRadius="12dp"
+                app:elevation="0dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

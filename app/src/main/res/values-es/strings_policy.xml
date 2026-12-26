@@ -1,0 +1,1845 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SHARED
+    ═══════════════════════════════════════════════════════════ -->
+    <string name="policy_app_name">
+File Manager
+</string>
+    <string name="policy_company">
+KiloWatch
+</string>
+    <string name="policy_last_updated">
+Última actualización: diciembre de 2026
+</string>
+    <string name="policy_play_store_url">
+https://play.google.com/store/apps/details?id=za.kilowatch.ultimatefilemanager
+</string>
+    <string name="policy_contact_email">
+soporte@kilowatch.co.za
+</string>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TERMS AND CONDITIONS
+    ═══════════════════════════════════════════════════════════ -->
+    <string name="tc_screen_title">
+Términos y condiciones
+</string>
+    <string name="tc_summary">
+Al descargar o usar File Manager, aceptas estos Términos. Los hemos redactado de la manera más clara y sin jerga posible.
+</string>
+
+    <!-- Section titles -->
+    <string name="tc_s1_title">
+1. Qué estás aceptando
+</string>
+    <string name="tc_s2_title">
+2. Qué hace la aplicación
+</string>
+    <string name="tc_s3_title">
+3. Riesgo y responsabilidad: la verdad honesta
+</string>
+    <string name="tc_s3a_title">
+3a. Compras dentro de la aplicación y facturación
+</string>
+    <string name="tc_s3b_title">
+3b. Integración con RClone Cloud
+</string>
+    <string name="tc_s3c_title">
+3c. Dispositivos rooteados y privilegios de superusuario
+</string>
+    <string name="tc_s4_title">
+4. Tus responsabilidades
+</string>
+    <string name="tc_s5_title">
+5. Permisos que necesitamos y por qué
+</string>
+    <string name="tc_s6_title">
+6. Quién posee qué
+</string>
+    <string name="tc_s7_title">
+7. Componentes de código abierto que usamos
+</string>
+    <string name="tc_s8_title">
+8. Cambios en estos Términos
+</string>
+    <string name="tc_s9_title">
+9. Si algo sale mal
+</string>
+    <string name="tc_s10_title">
+10. Legislación aplicable
+</string>
+    <string name="tc_s11_title">
+11. ¿Preguntas? Ponte en contacto
+</string>
+
+    <!-- Section body text -->
+    <string name="tc_s1_body">
+Al descargar o abrir File Manager desde Google Play Store, aceptas estos Términos. Si prefieres no aceptarlos, simplemente no instales ni uses la aplicación.
+</string>
+
+    <string name="tc_s2_body">
+File Manager es una aplicación Android gratuita, disponible tanto en teléfonos como en Android TV, repleta de herramientas para mantener tus archivos organizados y seguros.
+</string>
+
+    <string name="tc_s3_body">
+Hemos creado esta aplicación con cuidado, pero aquí hay algunas realidades importantes que debes conocer antes de usarla.
+</string>
+
+    <string name="tc_s3a_body">
+La aplicación ofrece un \"Apoya al desarrollador\" opcional: tres compras voluntarias únicas que apoyan el desarrollo. Las propinas no te otorgan funciones adicionales; la aplicación siempre es completamente gratuita.
+</string>
+    <string name="tc_s3a_payment">
+Todas las transacciones se realizan a través de Google Play Billing. Nunca vemos los datos de tu tarjeta o cuenta bancaria.
+</string>
+    <string name="tc_s3a_refunds">
+Las compras de propinas son voluntarias y las procesa Google Play. Las solicitudes de reembolso son gestionadas directamente por Google Play de acuerdo con su política de reembolsos y la legislación aplicable, incluida la Ley de Protección al Consumidor de Sudáfrica. KiloWatch no procesa reembolsos de forma independiente.
+</string>
+    <string name="tc_s3a_recurring">
+No hay suscripciones. Cada propina es una compra única de consumo. Nunca se te cobrará automáticamente.
+</string>
+    <string name="tc_s3a_no_obligation">
+Dar propina es completamente opcional. Todas las funciones permanecen disponibles sin costo, para siempre.
+</string>
+
+    <string name="tc_s3b_body">
+La aplicación admite la conexión a una amplia gama de proveedores de almacenamiento en la nube de terceros mediante el backend integrado de RClone. Cuando usas esta función, se aplican las siguientes condiciones:
+</string>
+    <string-array name="tc_rclone_labels">
+        <item>
+Comunicación directa con la API
+</item>
+        <item>
+Seguridad de las credenciales
+</item>
+        <item>
+Términos de terceros
+</item>
+        <item>
+Sin garantía de conexión
+</item>
+    </string-array>
+    <string-array name="tc_rclone_details">
+        <item>
+Todas las solicitudes de red a los proveedores de almacenamiento RClone (como Filen, Mega y otros) se realizan directamente desde tu dispositivo a los puntos finales del proveedor correspondiente. Ningún dato pasa por los servidores de KiloWatch.
+</item>
+        <item>
+Tus perfiles de configuración y contraseñas de RClone se cifran en el dispositivo mediante el backend RC de RClone y se almacenan localmente como rclone_encrypted.json en el almacenamiento privado de la app. Eres el único responsable de proteger tu dispositivo para resguardar este archivo.
+</item>
+        <item>
+El uso de cualquier almacenamiento en la nube integrado con RClone está sujeto a los términos de servicio y la política de privacidad de ese proveedor de nube. Debes cumplir con sus términos al acceder a archivos a través de esta app.
+</item>
+        <item>
+Debido a que las API y los puntos finales de los proveedores de nube pueden cambiar sin previo aviso, no podemos garantizar que un proveedor específico de RClone permanezca accesible o funcione sin interrupciones.
+</item>
+    </string-array>
+    <string name="tc_s3b_summary">
+La conexión a unidades en la nube a través de RClone se realiza directamente desde tu teléfono o TV. Nunca vemos tus archivos en la nube ni tus contraseñas. Tus contraseñas se cifran en tu teléfono y estás sujeto a los términos del proveedor de nube que configures.
+</string>
+    <string name="tc_s3c_body">
+Cuando elige habilitar el acceso raíz en un dispositivo móvil rooteado, File Manager usa la biblioteca libsu para solicitar permisos de superusuario desde su administrador raíz instalado (Magisk, KernelSU, APatch, SuperSU). El acceso de superusuario otorga capacidades de lectura y escritura sin restricciones en las particiones del sistema de su dispositivo (incluido el punto raíz/montaje). Modificar, cambiar el nombre o eliminar archivos del sistema conlleva graves riesgos, incluida la corrupción permanente del sistema operativo, los bucles de arranque, la pérdida de datos o el bloqueo. Usted reconoce que utiliza Root Access enteramente bajo su propio riesgo. KiloWatch no acepta ninguna responsabilidad por la inestabilidad del dispositivo, fallas de hardware o pérdida de datos que surjan de las operaciones de raíz.
+</string>
+
+    <string name="tc_s4_body">
+Usar esta aplicación conlleva algunas responsabilidades simples de tu parte.
+</string>
+
+    <string name="tc_s5_body">
+La aplicación solicita ciertos permisos de Android para funcionar correctamente. Aquí te explicamos para qué sirve cada uno.
+</string>
+
+    <string name="tc_s6_body">
+Puedes utilizar la aplicación libremente. Los componentes propietarios de la edición de tienda no se pueden copiar, redistribuir ni vender, mientras que la edición FOSS y las bibliotecas de código abierto incluidas se rigen por sus respectivas licencias (como GPL-3.0 y LGPL-2.1+).
+</string>
+
+    <string name="tc_s7_body">
+Nos apoyamos en grandes proyectos de código abierto. Cada uno se rige por su propia licencia; puedes ver el texto completo de la licencia de cada biblioteca dentro de la aplicación en Ajustes → Legal → Licencias de código abierto.
+</string>
+
+    <string name="tc_s8_body">
+Podemos actualizar estos Términos de vez en cuando. Cuando lo hagamos, actualizaremos la fecha al inicio de este documento. El uso continuado de la aplicación después de cualquier cambio significa que aceptas los Términos actualizados.
+</string>
+
+    <string name="tc_s9_body">
+Nos reservamos el derecho de suspender o terminar el acceso a la aplicación si se violan estos Términos, por ejemplo, si la aplicación se usa para actividades ilegales o para acceder al dispositivo de otra persona sin su consentimiento.
+</string>
+
+    <string name="tc_s10_body">
+Estos Términos se rigen por las leyes de Sudáfrica. Cualquier disputa se resolverá bajo la jurisdicción sudafricana, sin tener en cuenta las disposiciones sobre conflictos de leyes.
+</string>
+
+    <string name="tc_s11_body">
+Si algo no está claro o tienes preguntas sobre tus derechos, contáctanos.
+</string>
+
+    <string name="tc_footer">
+Al usar File Manager, confirmas que has leído y entendido estos Términos y condiciones.
+</string>
+
+    <!-- Feature list (Section 2) -->
+    <string-array name="tc_features">
+        <item>
+Explorador de archivos: explore, copie, mueva, cambie el nombre y elimine archivos en cualquier lugar de su dispositivo.
+</item>
+        <item>
+Bóveda cifrada: bloquee archivos confidenciales con cifrado AES-256-GCM con su propio PIN.
+</item>
+        <item>
+Servidor de archivos: aloje un servidor FTP o SFTP seguro directamente en su dispositivo para compartir archivos a través de su red local.
+</item>
+        <item>
+Administración remota: administre archivos a través de su Wi-Fi local a través de un servidor HTTP integrado que admite la carga, descarga e instalación de APK de forma remota.
+</item>
+        <item>
+Recursos compartidos de red: conéctese a servidores SMB, FTP y NFS en su red local para explorar, descargar y administrar archivos remotos.
+</item>
+        <item>
+Sincronización de carpetas: realice automáticamente una copia de seguridad de las carpetas del teléfono local en un recurso compartido de red SMB o FTP en el horario que usted elija (intervalo o hora específica diaria, semanal o mensual).
+</item>
+        <item>
+Emparejamiento de dispositivos: empareje su teléfono móvil y Android TV a través de Wi-Fi local para transferir e instalar archivos.
+</item>
+        <item>
+Terminal ADB: conéctese a dispositivos Android en modo desarrollador a través de su Wi-Fi local usando ADB (Android Debug Bridge) para acceso directo al shell y solución avanzada de problemas.
+</item>
+        <item>
+Visores integrados: vea archivos de texto, PDF, imágenes animadas (APNG, GIF, WebP animado, AVIF, SVG y más), archivos y otros formatos directamente dentro de la aplicación.
+</item>
+        <item>
+Compatibilidad avanzada con ZIP: cree y extraiga archivos ZIP protegidos con contraseña y cifrados con AES.
+</item>
+        <item>
+Capturas de pantalla remotas: captura la pantalla de tu Android TV emparejado a través de Wi-Fi local a través de ADB y guárdala directamente en el almacenamiento de tu teléfono.
+</item>
+        <item>
+Compatibilidad con archivos 7Z: extraiga archivos 7Z con compresión LZMA/LZMA2.
+</item>
+        <item>
+Búsqueda de archivos: encuentre rápidamente archivos y carpetas en el almacenamiento de su dispositivo.
+</item>
+        <item>
+Analizador de almacenamiento: vea un desglose visual de lo que utiliza su espacio de almacenamiento.
+</item>
+        <item>
+Administrador de aplicaciones: vea y administre todas las aplicaciones instaladas en su dispositivo, con recomendaciones de eliminación de aplicaciones preinstaladas.
+</item>
+        <item>
+Instalador de APK: instale aplicaciones de Android y divida APK (XAPK) directamente desde archivos guardados localmente.
+</item>
+        <item>
+Acceso elevado (Porter, Shizuku, Shevery y ADB): obtenga acceso tipo root para administrar archivos del sistema y directorios restringidos sin tener que rootear su dispositivo.
+</item>
+        <item>
+Acceso raíz (móvil): acceso elevado de superusuario para dispositivos rooteados para explorar, administrar e inspeccionar particiones a nivel de sistema y directorios protegidos.
+</item>
+        <item>
+Storage Indexer: cree un índice local de metadatos de archivos para realizar búsquedas instantáneas y una navegación increíblemente rápida.
+</item>
+        <item>
+Marco de acceso al almacenamiento: otras aplicaciones pueden acceder a sus archivos a través del proveedor de documentos de UFM.
+</item>
+        <item>
+Tip Jar: compras únicas opcionales para ayudar al desarrollador; La aplicación siempre es gratuita sin propinas.
+</item>
+        <item>
+UFM Media Player: reproduzca archivos vectoriales SVG/SVGZ animados de audio, video y SMIL con reproducción en segundo plano, controles de notificación, modo Imagen en imagen y administración de listas de reproducción.
+</item>
+        <item>
+Creador de GIF: cree archivos GIF animados a partir de imágenes seleccionadas con velocidad de fotogramas personalizada, opciones de cambio de tamaño y reordenación de fotogramas mediante arrastrar y soltar.
+</item>
+        <item>
+Herramientas Photo EXIF: inspeccione los metadatos EXIF ​​y GPS de las fotografías, elimine etiquetas geográficas privadas e información del dispositivo y cambie el nombre de las fotografías por lotes utilizando marcas de tiempo de captura y metadatos de la cámara.
+</item>
+        <item>
+Music Tag Editor (móvil): inspecciona, edita, limpia y actualiza por lotes descripciones de metadatos de audio (título, artista, álbum, año, género, letra) y carátulas de álbumes incrustadas directamente dentro de archivos de audio.
+</item>
+        <item>
+Administrador de descargas: descargue archivos a través de URL HTTP/HTTPS directas y enlaces Magnet de igual a igual o archivos .torrent para distribuciones de código abierto, medios de dominio público y contenido autorizado.
+</item>
+    </string-array>
+
+    <!-- Risk table (Section 3) — label|detail pairs -->
+    <string-array name="tc_risk_labels">
+        <item>
+Pérdida de datos
+</item>
+        <item>
+PIN de la bóveda
+</item>
+        <item>
+Archivos APK
+</item>
+        <item>
+Seguridad del servidor de archivos
+</item>
+        <item>
+Credenciales de recursos compartidos de red
+</item>
+        <item>
+Sincronización de carpetas
+</item>
+        <item>
+Eliminación de aplicaciones del sistema
+</item>
+        <item>
+Emparejamiento ADB
+</item>
+        <item>
+Porter, Shizuku, Shevery y acceso elevado
+</item>
+        <item>
+Capturas de pantalla de TV
+</item>
+        <item>
+Precisión del indexador
+</item>
+        <item>
+Errores y fallos
+</item>
+        <item>
+Nuestra responsabilidad
+</item>
+        <item>
+Nuestra Responsabilidad
+</item>
+    </string-array>
+    <string-array name="tc_risk_details">
+        <item>
+No podemos garantizar la ausencia total de pérdida de datos. Siempre mantén copias de seguridad de los archivos que te importan.
+</item>
+        <item>
+Si olvidas tu PIN y tu código de recuperación, tus archivos cifrados no podrán ser recuperados por nadie.
+</item>
+        <item>
+Instalar APKs de fuentes desconocidas conlleva riesgos de seguridad. Asumes toda la responsabilidad por cualquier archivo APK que instales.
+</item>
+        <item>
+Al alojar un servidor de archivos, las conexiones FTP transmiten datos y credenciales en texto plano. Siempre usa SFTP si necesitas transferencias seguras y cifradas.
+</item>
+        <item>
+Tus credenciales de recursos compartidos de red (host, nombre de usuario, contraseña) se almacenan localmente en tu dispositivo. Eres responsable de mantener tu dispositivo seguro.
+</item>
+        <item>
+Las operaciones de sincronización se ejecutan en segundo plano y pueden consumir batería y datos. Siempre verifica tu ruta remota antes de habilitar la sincronización: sincronizar con una carpeta incorrecta podría sobrescribir archivos en tu recurso compartido de red.
+</item>
+        <item>
+Eliminar aplicaciones del sistema según recomendaciones de desbloqueo puede afectar la estabilidad del dispositivo. Procede con precaución.
+</item>
+        <item>
+El emparejamiento ADB requiere intercambiar certificados entre tu dispositivo y el dispositivo de destino a través de tu Wi-Fi local. Solo conéctate a dispositivos que te pertenezcan o para los que tengas permiso de acceso. Cualquier persona en tu red que capture tu PIN de emparejamiento puede acceder a tu dispositivo: mantén este PIN privado.
+</item>
+        <item>
+Usar Porter, Shizuku, Shevery o ADB para obtener acceso elevado permite que la app modifique archivos protegidos por el sistema. El uso indebido de estas funciones podría afectar la estabilidad o la seguridad del dispositivo. Úsalas con precaución y concede acceso solo a esta app.
+</item>
+        <item>
+Las capturas de pantalla de TVs emparejados se toman a través de ADB en tu red local y se guardan directamente en el almacenamiento de tu teléfono. Nosotros no transmitimos, vemos ni subimos tus capturas de pantalla. Asegúrate de capturar pantallas solo en dispositivos que te pertenezcan o para los que tengas permiso de acceso.
+</item>
+        <item>
+El índice refleja el estado de tu almacenamiento en el momento del escaneo. Es posible que debas actualizar el índice si otros programas modifican los archivos.
+</item>
+        <item>
+Ningún software es perfecto. No podemos prometer que la aplicación estará siempre libre de errores o ininterrumpida.
+</item>
+        <item>
+Nuestra responsabilidad total se limita al importe total que hayas pagado por compras dentro de la aplicación en los 30 días anteriores a cualquier reclamación. No somos responsables de la pérdida de datos, daños al dispositivo o pérdidas de beneficios derivados de funciones gratuitas.
+</item>
+        <item>
+Nuestra responsabilidad total tiene un límite al monto total que pagó por compras dentro de la aplicación en los 30 días anteriores a cualquier reclamo. No somos responsables de la pérdida de datos, daños al dispositivo o pérdida de beneficios que surjan de las funciones gratuitas.
+</item>
+    </string-array>
+
+    <!-- Responsibilities list (Section 4) -->
+    <string-array name="tc_responsibilities">
+        <item>
+Mantenga copias de seguridad periódicas de archivos importantes antes de realizar operaciones masivas.
+</item>
+        <item>
+Guarde su PIN de Vault y su código de recuperación en un lugar seguro; no podemos recuperarlos por usted.
+</item>
+        <item>
+Mantenga su PIN privado. Cualquiera que lo sepa puede acceder a su Bóveda.
+</item>
+        <item>
+Mantenga seguras las credenciales de su recurso compartido de red: se almacenan localmente en su dispositivo.
+</item>
+        <item>
+Revise cuidadosamente las rutas remotas de Folder Sync: la sincronización con una carpeta de red incorrecta puede sobrescribir los archivos existentes.
+</item>
+        <item>
+Tenga cuidado al eliminar aplicaciones del sistema según las recomendaciones de eliminación.
+</item>
+        <item>
+Conéctese únicamente a través de ADB Terminal a dispositivos de su propiedad o que tenga permiso explícito para acceder. No utilice ADB Terminal para obtener acceso no autorizado a ningún dispositivo.
+</item>
+        <item>
+Mantenga privados los PIN de emparejamiento de ADB, Porter, Shizuku o Shevery; compártalos solo con personas en las que confíe para que tengan acceso a su dispositivo.
+</item>
+        <item>
+Proteja su Porter, Shizuku o Shevery Manager: otorgar a UFM acceso elevado a través de cualquiera de estos administradores le otorga poder sobre archivos restringidos. Solo concede este acceso si confías en la aplicación.
+</item>
+        <item>
+Tenga mucho cuidado cuando Root Access esté activo: nunca elimine ni modifique archivos del sistema a menos que comprenda las consecuencias para el sistema operativo de su dispositivo.
+</item>
+        <item>
+Utilice la aplicación únicamente para fines legales. No almacene, comparta ni distribuya contenido ilegal.
+</item>
+        <item>
+No utilices la Gestión remota para acceder al dispositivo de otra persona sin su permiso.
+</item>
+        <item>
+No intente realizar ingeniería inversa, descompilar ni alterar la aplicación, excepto en la medida permitida por la ley aplicable o por las licencias de componentes de código abierto (como las bibliotecas LGPL/GPL) para depurar o modificar esas bibliotecas.
+</item>
+        <item>
+Administre sus registros indexados de manera responsable: puede eliminar registros o ignorar unidades específicas en cualquier momento a través de Configuración -&gt; Indexador de almacenamiento.
+</item>
+        <item>
+Verifique la autenticidad y seguridad de cualquier archivo APK antes de instalarlo.
+</item>
+        <item>
+No utilice el Administrador de descargas, el motor BitTorrent ni el transmisor HTTP para descargar, compartir, transmitir o facilitar la infracción de material protegido por derechos de autor sin la autorización del titular de los derechos de autor. Usted asume la responsabilidad exclusiva por el contenido descargado.
+</item>
+    </string-array>
+
+    <!-- Permissions table (Section 5) — label|detail pairs -->
+    <string-array name="tc_permission_labels">
+        <item>
+Acceso a todos los archivos
+</item>
+        <item>
+Acceso a medios
+</item>
+        <item>
+Notificaciones
+</item>
+        <item>
+Red / Wi-Fi
+</item>
+        <item>
+Acceso a la red local (Android 17+)
+</item>
+        <item>
+Multidifusión
+</item>
+        <item>
+Estado de la red
+</item>
+        <item>
+Consulta de paquete
+</item>
+        <item>
+Instalar paquetes
+</item>
+        <item>
+Facturación
+</item>
+        <item>
+Puente de depuración ADB
+</item>
+        <item>
+Acceso elevado (Porter, Shizuku y Shevery)
+</item>
+        <item>
+Acceso raíz/superusuario
+</item>
+        <item>
+Inicio de arranque
+</item>
+        <item>
+Optimización de la batería
+</item>
+        <item>
+Servicio de primer plano
+</item>
+        <item>
+Bloqueo de activación
+</item>
+        <item>
+Indexador de almacenamiento
+</item>
+        <item>
+Vibrar
+</item>
+        <item>
+Vibrar
+</item>
+    </string-array>
+    <string-array name="tc_permission_details">
+        <item>
+Esencial para navegar, copiar, mover y eliminar archivos en todo tu almacenamiento.
+</item>
+        <item>
+Necesario para organizar y administrar tus fotos, videos y archivos de audio.
+</item>
+        <item>
+Se usa para alertarte cuando se completan operaciones de archivos o cuando el almacenamiento está casi lleno.
+</item>
+        <item>
+Potencia la gestión remota de archivos, el acceso a recursos compartidos de red (SMB/FTP/SFTP/SCP/NFS), la sincronización de carpetas, el emparejamiento de dispositivos y el acceso al terminal ADB en tu red local. El descubrimiento de red escanea dispositivos en tu subred local (hasta 254 IPs) en los puertos ADB 5555, 5037 y 5038 para encontrar dispositivos con ADB habilitado.
+</item>
+        <item>
+Requerido en Android 17 (API 37)+ para descubrir y conectarse a dispositivos en su red local (LAN) para SMB, NFS, SFTP, FTP, WebDAV, transmisión DLNA, emparejamiento de dispositivos y ADB inalámbrico.
+</item>
+        <item>
+Se utiliza para el descubrimiento de dispositivos de red local (NSD/mDNS) al emparejar dispositivos.
+</item>
+        <item>
+Detecta conexiones VPN durante la administración remota y el acceso a recursos compartidos de red.
+</item>
+        <item>
+Permite que el Administrador de aplicaciones enumere todas las aplicaciones instaladas en su dispositivo. Los datos a los que se accede incluyen: nombre de la aplicación, ID del paquete, versión, tamaño del APK, marcas de tiempo de instalación y actualización, y si cada aplicación es un sistema o una aplicación instalada por el usuario. Esta información se utiliza exclusivamente en el dispositivo para mostrar el Administrador de aplicaciones, calcular el almacenamiento por aplicación y comparar los nombres de los paquetes con una lista de referencia de debloat disponible públicamente que se descarga y almacena en caché localmente. Ningún dato de la aplicación instalada se transmite nunca a los servidores de KiloWatch ni a ningún tercero.
+</item>
+        <item>
+Requerido para instalar archivos APK que elija ejecutar desde el almacenamiento local.
+</item>
+        <item>
+Procesa compras opcionales de Tip Jar a través de Google Play.
+</item>
+        <item>
+Permite una conexión segura a dispositivos Android para acceso avanzado al shell. Genera un certificado RSA único en su dispositivo para el emparejamiento; no se transmiten certificados a servidores externos.
+</item>
+        <item>
+Permite que la aplicación utilice la API Porter/Shizuku/Shevery (incluida la configuración segura) para administrar archivos en directorios restringidos del sistema sin rootear.
+</item>
+        <item>
+Solicitado dinámicamente a través de su administrador raíz (Magisk, KernelSU, APatch, SuperSU) solo cuando habilita explícitamente el acceso raíz en Configuración en dispositivos móviles. Se utiliza estrictamente para operaciones de archivos raíz locales.
+</item>
+        <item>
+Permite que los servicios Porter, Shizuku y Shevery se inicien automáticamente cuando su dispositivo se inicia para garantizar una disponibilidad inmediata.
+</item>
+        <item>
+Le permite optar por mantener activos los servicios de Porter, Shizuku y Shevery en segundo plano para un rendimiento confiable.
+</item>
+        <item>
+Necesario para ejecutar Folder Sync y transferencias de archivos como servicio en primer plano para que se completen de manera confiable incluso cuando la pantalla está apagada.
+</item>
+        <item>
+Mantiene la CPU y Wi-Fi activos durante transferencias de archivos grandes para que se completen de manera confiable incluso cuando la pantalla se apaga.
+</item>
+        <item>
+Utiliza permisos de almacenamiento para escanear e indexar metadatos de archivos para mejorar el rendimiento; se administra a través de Configuración -&gt; Indexador de almacenamiento.
+</item>
+        <item>
+Se conecta a su Android TV emparejado para actuar como un teclado y un mouse Bluetooth para control remoto.
+</item>
+        <item>
+Proporciona retroalimentación háptica al presionar botones en el control remoto del televisor.
+</item>
+    </string-array>
+
+    <!-- Open-source list (Section 7) -->
+    <string-array name="tc_opensource">
+        <item>
+NanoHTTPD: servidor HTTP liviano que impulsa la administración remota. (BSD-3-Cláusula)
+</item>
+        <item>
+jcifs-ng (AgNO3 GmbH / eu.agno3.jcifs:jcifs-ng): biblioteca cliente SMB2/SMB3 para exploración de recursos compartidos de red y sincronización de carpetas. (LGPL-2.1)
+</item>
+        <item>
+smbj (hierynomus/smbj): implementación Java SMB2/SMB3 utilizada para el acceso a recursos compartidos de red. (Apache-2.0)
+</item>
+        <item>
+Cliente EMC ECS NFS (com.emc.ecs:nfs-client): biblioteca cliente NFS v3 para acceso a recursos compartidos de red. (Apache-2.0)
+</item>
+        <item>
+libnfs (sahlberg/libnfs): biblioteca cliente NFS nativa que admite NFSv2, NFSv3 y NFSv4. (Cláusula LGPL-2.1 / BSD-2)
+</item>
+        <item>
+LibRaw 0.22.3 (LibRaw/LibRaw — https://github.com/LibRaw/LibRaw/releases/tag/0.22.3): biblioteca nativa de decodificación de imágenes RAW de cámara y Adobe DNG. (CDDL-1.0 / LGPL-2.1)
+</item>
+        <item>
+libmpv 0.41.0 (mpv-player/mpv): motor de reproducción de video creado con -Dgpl=false y vinculado dinámicamente. (LGPL-2.1 o posterior)
+</item>
+        <item>
+libass 0.17.5 (libass/libass) — renderizador de subtítulos ASS/SSA portátil. (ISC)
+</item>
+        <item>
+FFmpeg 8.1.2 (ffmpeg.org): bibliotecas de miniaturas y decodificación multimedia creadas con --disable-gpl --disable-nonfree. (LGPL-2.1 o posterior)
+</item>
+        <item>
+libplacebo 7.351.0 (videolan/libplacebo): renderización de vídeo GPU y biblioteca de sombreadores vinculados estáticamente a libmpv. (LGPL-2.1 o posterior)
+</item>
+        <item>
+FreeType 2.13.3 (freetype.org): biblioteca de representación de fuentes vinculada estáticamente a libass. (FTL)
+</item>
+        <item>
+FriBidi 1.0.16 (fribidi/fribidi): biblioteca de algoritmos bidireccionales Unicode vinculada estáticamente a libass. (LGPL-2.1 o posterior)
+</item>
+        <item>
+HarfBuzz 10.4.0 (harfbuzz/harfbuzz): biblioteca de configuración de texto vinculada estáticamente a libass. (MIT)
+</item>
+        <item>
+shaderc / glslang / SPIRV-Tools 2024.1 (google/shaderc): compilador de sombreadores Vulkan vinculado estáticamente a libmpv. (Cláusula Apache-2.0 / BSD-3)
+</item>
+        <item>
+fast_float 8.0.0 (fastfloat/fast_float): biblioteca de análisis de números de solo encabezado utilizada por libplacebo. (Apache-2.0/MIT)
+</item>
+        <item>
+Apache MINA SSHD (org.apache.sshd): biblioteca completa de cliente SSHD core, SFTP y SCP para alojamiento y acceso seguro a recursos compartidos de red. (Apache-2.0)
+</item>
+        <item>
+Apache FtpServer (org.apache.ftpserver): servidor FTP 100% Java puro. (Apache-2.0)
+</item>
+        <item>
+Apache POI: biblioteca de procesamiento de documentos para ver archivos de Office. (Apache-2.0)
+</item>
+        <item>
+Firebase Analytics: la plataforma de análisis de Google que nos ayuda a comprender el uso de las aplicaciones. (Apache-2.0)
+</item>
+        <item>
+Bibliotecas AndroidX (incluido Leanback para Android TV): componentes Jetpack de Google para el desarrollo moderno de Android. (Apache-2.0)
+</item>
+        <item>
+Componentes de Material Design: biblioteca de interfaz de usuario de Google para una interfaz limpia y consistente. (Apache-2.0)
+</item>
+        <item>
+Biblioteca de persistencia de habitaciones: capa de abstracción SQLite para indexación de metadatos locales. (Apache-2.0)
+</item>
+        <item>
+zip4j (net.lingala.zip4j): biblioteca ZIP avanzada para archivos protegidos con contraseña y cifrados con AES. (Apache-2.0)
+</item>
+        <item>
+Apache Commons Compress: biblioteca para leer y escribir varios formatos de archivo (7z, zip, tar, etc.). (Apache-2.0)
+</item>
+        <item>
+XZ para Java (org.tukaani.xz): implementación de la compresión XZ y LZMA. (Dominio público)
+</item>
+        <item>
+zstd-jni (com.github.luben:zstd-jni): enlaces JNI para la biblioteca de extracción y compresión Zstandard. (BSD-2-Cláusula)
+</item>
+        <item>
+rardecode (github.com/nwaples/rardecode/v2): biblioteca de descompresión Pure-Go RAR4/RAR5. (BSD-2-Cláusula)
+</item>
+        <item>
+libadb-android (com.github.MuntashirAkon): biblioteca de Android Debug Bridge que permite conexiones seguras a dispositivos habilitados para ADB para acceso remoto a shell y emparejamiento basado en certificados. (Apache-2.0)
+</item>
+        <item>
+Conscrypt Android (org.conscrypt:conscrypt-android): proveedor de seguridad Java que proporciona TLS 1.3 y exportación de material clave para el emparejamiento de depuración inalámbrica local; versión 2.10.0. (Apache-2.0)
+</item>
+        <item>
+libsu (com.github.topjohnwu.libsu): solución completa de servicio raíz y shell de Android. (Apache-2.0)
+</item>
+        <item>
+Apache MINA SSHD (org.apache.sshd): biblioteca completa de cliente SSHD core, SFTP y SCP para acceso seguro a recursos compartidos de red. (Apache-2.0)
+</item>
+        <item>
+EdDSA para Java (net.i2p.crypto:eddsa): implementación de EdDSA (algoritmo de firma digital de curva de Edwards) para claves SSH Ed25519. (CC0-1.0)
+</item>
+        <item>
+SLF4J Android (uk.uuid.slf4j:slf4j-android): enlace de registro para Android utilizado por la biblioteca SSHD. (MIT)
+</item>
+        <item>
+BouncyCastle (org.bouncycastle): biblioteca de criptografía para generación de pares de claves RSA/EdDSA y creación de certificados X.509; versión 1.83. (Licencia estilo MIT)
+</item>
+        <item>
+Biblioteca de facturación de Google Play: procesa compras de propinas opcionales dentro de la aplicación; regido por la Política de Privacidad de Google Play. (Apache-2.0)
+</item>
+        <item>
+Biblioteca de reseñas de Google Play: potencia la funcionalidad de revisión y calificación dentro de la aplicación. (Apache-2.0)
+</item>
+        <item>
+Coil (io.coil-kt.coil3): biblioteca de carga de imágenes que potencia la representación de imágenes animadas (APNG, GIF, WebP animada, AVIF, JXL, SVG) en el visor de imágenes integrado. (Apache-2.0)
+</item>
+        <item>
+avif-coder (io.github.awxkee): biblioteca de decodificación de imágenes AVIF que proporciona soporte AVIF nativo en la API de Android 24–30; API 31+ utiliza el ImageDecoder integrado. (Apache-2.0)
+</item>
+        <item>
+jxl-coder (io.github.awxkee): biblioteca de codificación y decodificación de imágenes JPEG XL que proporciona compatibilidad nativa con JXL en Android API 21+. (Cláusula Apache-2.0 / BSD-3)
+</item>
+        <item>
+APNG4Android (com.github.penfeizhou.android.animation): biblioteca principal para decodificar y renderizar archivos PNG animados en Android. (Apache-2.0)
+</item>
+        <item>
+Porter SDK (com.github.d4rken-org.porter-api): SDK de Android que permite acceso elevado al sistema de archivos a través de las aplicaciones Porter, Shizuku o Shevery Manager. Incorpora la API Shizuku (rikka.shizuku), con licencia del MIT. (Apache-2.0)
+</item>
+        <item>
+ViewPager2: biblioteca de Android para deslizarse entre fragmentos y diseños. (Apache-2.0)
+</item>
+        <item>
+Lottie (com.airbnb.android:lottie) v6.3.0: biblioteca de animación para renderizar animaciones de Adobe After Effects de forma nativa en Android, utilizada para animaciones de UI fluidas en toda la aplicación. (Apache-2.0)
+</item>
+        <item>
+Balloon (com.github.skydoves:balloon) v1.7.6: información sobre herramientas ligera de Android y biblioteca de punteros direccionales que se utilizan para guías de interfaz de usuario interactivas. (Apache-2.0)
+</item>
+        <item>
+BlurView (com.github.Dimezis:BlurView) v4.0.0: biblioteca de desenfoque de fondo acelerada por hardware en tiempo real utilizada para barras flotantes de vidrio esmerilado. (Apache-2.0)
+</item>
+        <item>
+Ktor (io.ktor): marco web liviano utilizado para alimentar el servidor de archivos local. (Apache-2.0)
+</item>
+        <item>
+PDFBox-Android (com.tom-roush:pdfbox-android): biblioteca para renderizar y ver documentos PDF de forma nativa. (Apache-2.0)
+</item>
+        <item>
+Tesseract4Android 4.9.0 (cz.adaptech.tesseract4android): motor de OCR en el dispositivo sin conexión para búsqueda de archivos PDF y extracción de texto de imágenes. (Apache-2.0)
+</item>
+        <item>
+ONNX Runtime Android 1.20.0 (com.microsoft.onnxruntime) y U2-Net-P: inferencia neuronal en el dispositivo sin conexión para eliminar el fondo de la imagen. (MIT/Apache-2.0)
+</item>
+        <item>
+CommonMark 0.24.0 (org.commonmark): analizador de Markdown para conversión de Markdown a PDF sin conexión. (BSD-2-Cláusula)
+</item>
+        <item>
+LAME 3.100 (libmp3lame): biblioteca de codificación de audio MP3 sin conexión. (LGPL-2.0)
+</item>
+        <item>
+RNNoise (xiph/rnnoise): biblioteca neuronal de eliminación de ruido del habla fuera de línea para Voice Cleaner. (BSD-3-Cláusula)
+</item>
+        <item>
+ExoPlayer / Media3 (androidx.media3): reproductor multimedia avanzado para una reproducción sólida de vídeo y audio. (Apache-2.0)
+</item>
+        <item>
+Biblioteca de autenticación de Microsoft (MSAL): maneja la autenticación de la API de OneDrive de forma nativa. (MIT)
+</item>
+        <item>
+OkHttp (com.squareup.okhttp3): cliente HTTP y HTTP/2 robusto para solicitudes de red de almacenamiento en la nube. (Apache-2.0)
+</item>
+        <item>
+Gson (com.google.code.gson): biblioteca de procesamiento JSON utilizada para la integración del almacenamiento en la nube. (Apache-2.0)
+</item>
+        <item>
+Navegador AndroidX (androidx.browser): compatibilidad con pestañas personalizadas de Chrome para la autenticación API de Google Drive. (Apache-2.0)
+</item>
+        <item>
+ZXing (com.google.zxing:core): biblioteca de procesamiento de imágenes de códigos de barras. (Apache-2.0)
+</item>
+        <item>
+gifencoder (com.squareup:gifencoder): biblioteca de codificación GIF Java pura para crear archivos GIF animados a partir de imágenes seleccionadas. (Apache-2.0)
+</item>
+        <item>
+AndroidX ExifInterface (androidx.exifinterface:exifinterface): biblioteca para leer, escribir y eliminar metadatos EXIF ​​y GPS en formatos de imagen JPEG, PNG, WebP, HEIF y DNG. (Apache-2.0)
+</item>
+        <item>
+AndroidX HeifWriter (androidx.heifwriter:heifwriter): biblioteca para codificar imágenes editadas en formato HEIF/HEIC en dispositivos Android 9+ compatibles. (Apache-2.0)
+</item>
+        <item>
+SDK de Amazon Appstore: procesa compras opcionales de propinas dentro de la aplicación en dispositivos Amazon. (Propiedad)
+</item>
+        <item>
+jaudiotagger (com.github.AdrienPoupa:jaudiotagger): biblioteca de etiquetado de audio para leer y editar metadatos y carátulas en formatos MP3, FLAC, M4A, OGG, OPUS, WAV y WMA. (LGPL-3.0/LGPL-2.1)
+</item>
+        <item>
+AndroidX WebKit (androidx.webkit): biblioteca que proporciona WebViewAssetLoader para una representación local segura de archivos SVG/SVGZ animados SMIL en UFM Media Player sin acceso a una red externa ni vulnerabilidades en el esquema de archivos. (Apache-2.0)
+</item>
+        <item>
+libtorrent4j (org.libtorrent4j): contenedor JNI de Java y Kotlin alrededor de libtorrent de Rasterbar para la descarga de BitTorrent punto a punto sin inicialización. (BSD-3-Cláusula / MIT)
+</item>
+        <item>
+libmpv 0.41.0 (mpv-player/mpv): motor de reproducción de vídeo nativo de alto rendimiento que admite decodificación de hardware/software, mapeo de tonos HDR, eliminación de bandas, capítulos y sombreadores GLSL personalizados. (LGPL-2.1 o posterior)
+</item>
+        <item>
+libass 0.17.5 (libass/libass): renderizador de subtítulos portátil estilo ASS/SSA con fuente integrada y soporte para subtítulos duales. (ISC)
+</item>
+        <item>
+FFmpeg 8.1.2 (ffmpeg.org): marco multimedia LGPL para demultiplexación, decodificación y utilidades de transmisión de audio/vídeo. (LGPL-2.1 o posterior)
+</item>
+        <item>
+libplacebo 7.351.0 (code.videolan.org/videolan/libplacebo): renderizado de video acelerado por GPU, mapeo de tonos HDR y canal de sombreado personalizado utilizado por libmpv. (LGPL-2.1 o posterior)
+</item>
+        <item>
+FreeType 2.13.3 (freetype.org): motor de representación de fuentes utilizado por libass para fuentes de subtítulos incrustadas. (FTL/GPL-2.0)
+</item>
+        <item>
+FriBidi 1.0.16 (github.com/fribidi/fribidi): implementación del algoritmo bidireccional Unicode utilizado por libass para subtítulos RTL. (LGPL-2.1 o posterior)
+</item>
+        <item>
+HarfBuzz 10.4.0 (harfbuzz.github.io): motor de modelado de texto OpenType utilizado por libass para scripts de subtítulos complejos. (MIT)
+</item>
+        <item>
+Anime4K v4 (github.com/bloc97/Anime4K): sombreadores de restauración y ampliación GLSL en tiempo real para libmpv. (MIT)
+</item>
+    </string-array>
+
+    <!-- Contact items (Section 11) -->
+    <string-array name="tc_contact_labels">
+        <item>
+Correo electrónico
+</item>
+    </string-array>
+    <string-array name="tc_contact_values">
+        <item>
+soporte@kilowatch.co.za
+</item>
+    </string-array>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PRIVACY POLICY
+    ═══════════════════════════════════════════════════════════ -->
+    <string name="pp_screen_title">
+Política de privacidad
+</string>
+    <string name="pp_summary">
+Tus archivos permanecen en tu dispositivo: nunca los vemos. Con tu consentimiento, recopilamos estadísticas de uso anónimas a través de Firebase para mejorar la aplicación. Sin anuncios, sin venta de datos, sin malas prácticas.
+</string>
+
+    <!-- Section titles -->
+    <string name="pp_s1_title">
+1. Introducción
+</string>
+    <string name="pp_s2_title">
+2. Información que recopilamos
+</string>
+    <string name="pp_s3_title">
+3. Cómo usamos tu información
+</string>
+    <string name="pp_s4_title">
+4. Permisos y por qué los necesitamos
+</string>
+    <string name="pp_s5_title">
+5. Seguridad de los datos
+</string>
+    <string name="pp_s6_title">
+6. Servicios de API de Google: divulgación de uso limitado
+</string>
+    <string name="pp_s6b_title">
+6b. Integración con RClone Cloud: privacidad y cumplimiento
+</string>
+    <string name="pp_s6c_title">
+6c. Dispositivos rooteados y acceso de superusuario: privacidad y cumplimiento
+</string>
+    <string name="pp_s7_title">
+7. Intercambio de datos y terceros
+</string>
+    <string name="pp_s8_title">
+8. Cuánto tiempo conservamos los datos
+</string>
+    <string name="pp_s9_title">
+9. Tus derechos
+</string>
+    <string name="pp_s10_title">
+10. Privacidad de los menores
+</string>
+    <string name="pp_s11_title">
+11. Usuarios internacionales
+</string>
+    <string name="pp_s12_title">
+12. Cambios en esta Política de privacidad
+</string>
+    <string name="pp_s13_title">
+13. Cumplimiento de las políticas de Google Play
+</string>
+    <string name="pp_s13b_title">
+13b. Divulgación destacada — Información de aplicaciones instaladas
+</string>
+    <string name="pd_dialog_title">
+Divulgación destacada — Información de aplicaciones instaladas
+</string>
+    <string name="pd_dialog_body">
+File Manager accede a la lista de aplicaciones instaladas en su dispositivo mediante el permiso QUERY_ALL_PACKAGES para proporcionar la visualización del Administrador de aplicaciones, las funciones de Debloater y la gestión remota del Servidor de archivos remoto. Esta información se procesa y almacena localmente en su dispositivo. Cuando el Servidor de archivos remoto está habilitado, la lista de aplicaciones instaladas y los metadatos pueden transmitirse a través de su red local a dispositivos autenticados mediante una conexión HTTPS cifrada con TLS. Para obtener más detalles, consulte la Sección 13b de nuestra Política de privacidad.
+</string>
+    <!-- File Server Remote Apps Disclosure (FR-03) -->
+    <string name="pd_remote_apps_title">
+Acceso a aplicaciones remotas
+</string>
+    <string name="pd_remote_apps_body">
+Esta aplicación puede exponer la lista de aplicaciones instaladas en su dispositivo a través de la red local cuando la función de Administración remota (Servidor de archivos) está activa. Cuando habilite el servidor, cualquier dispositivo autenticado en su red local puede acceder a la lista de aplicaciones y metadatos, incluidos los nombres de las aplicaciones, IDs de paquete, versiones, tamaños, fechas de instalación e iconos de aplicaciones, a través de la API REST del Servidor de archivos. Esta conexión está cifrada con TLS y requiere autenticación. Puede desactivar esto en cualquier momento deteniendo el Servidor de archivos. Para obtener más detalles, consulte la Sección 13b de nuestra Política de privacidad.
+</string>
+    <string name="pd_remote_apps_accept">
+Habilitar acceso a aplicaciones
+</string>
+    <string name="pd_remote_apps_decline">
+Mantener deshabilitado
+</string>
+    <string name="pp_s14_title">
+14. Contáctanos
+</string>
+
+    <!-- Section body text -->
+    <string name="pp_s1_body">
+File Manager es una aplicación Android independiente y no está afiliada, autorizada, patrocinada ni respaldada por el proyecto Ultimate File Manager para Windows (ultimatefilemanager.pl) ni por ningún otro producto con un nombre similar. Todos los demás nombres de productos y marcas comerciales son propiedad de sus respectivos dueños.\n
+\n
+Esta Política de privacidad explica qué información recopilamos cuando usas File Manager, cómo la usamos y cómo la mantenemos segura. Al usar la aplicación, aceptas las prácticas descritas aquí.
+</string>
+
+    <string name="pp_s2_local_heading">
+Almacenado localmente solo en tu dispositivo
+</string>
+    <string name="pp_s2_local_body">
+Los siguientes datos se guardan en tu dispositivo y nunca salen de él. No tenemos acceso a ninguno de ellos.
+</string>
+    <string name="pp_s2_local_alert">
+Nunca tenemos acceso a tu PIN, código de recuperación, claves de cifrado ni a ningún archivo almacenado en tu Bóveda.
+</string>
+
+    <string name="pp_s2_analytics_heading">
+Recopilado a través de Firebase Analytics (anónimo)
+</string>
+    <string name="pp_s2_analytics_body">
+Usamos Google Firebase Analytics para recopilar datos de uso anónimos con el fin de mejorar la aplicación. Los datos de análisis nunca se vinculan a tu identidad personal. El interruptor de estadísticas de uso en los ajustes de la aplicación (o en los ajustes de tu dispositivo Android) es el control de consentimiento: está activado por defecto, y desactivarlo retira tu consentimiento y detiene la recopilación en cualquier momento. Para los usuarios del Espacio Económico Europeo, el Reino Unido y Suiza, esto sigue la Política de consentimiento del usuario de la UE y la legislación aplicable de protección de datos.
+</string>
+
+    <string name="pp_s2_billing_heading">
+Procesado a través de Google Play Billing (solo propinas opcionales)
+</string>
+    <string name="pp_s2_billing_body">
+Cuando realizas una compra opcional de propina, Google Play procesa la transacción. Nunca vemos los datos de tu tarjeta o cuenta bancaria. Recibimos temporalmente un token de compra y el ID del producto, ambos manejados solo en el dispositivo y nunca almacenados en nuestros servidores.
+</string>
+    <string name="pp_s2_billing_note">
+Los tokens de compra anónimos de Google Play Billing se procesan temporalmente en el dispositivo para confirmar tu propina; nunca los almacenamos y no están vinculados a tu identidad.
+</string>
+
+    <string name="pp_s2_crash_heading">
+Informe de fallos y ANR (Diagnóstico)\n
+\n
+UFM puede capturar información de diagnóstico cuando falla o se congela para que podamos solucionar el problema. Esto incluye la versión de la aplicación, la versión de Android, el modelo y fabricante del dispositivo, el tipo y mensaje de excepción, y la traza de pila. Nunca incluye tus archivos, nombres, direcciones de correo electrónico ni información de la cuenta.\n
+\n
+No se envía nada automáticamente: después de un bloqueo o congelación, se muestra una ventana preguntando si deseas enviar el informe a KiloWatch (kilowatch.co.za). Al elegir \'No, gracias\' se elimina localmente. Puedes desactivar la detección de fallos y congelaciones en cualquier momento a través de Ajustes → Informe de fallos y ANR; al desactivarla también se eliminan los informes pendientes.
+</string>
+    <string name="pp_s2_crash_body">
+UFM puede capturar información de diagnóstico cuando falla o se congela para que podamos solucionar el problema. Esto incluye la versión de la aplicación, la versión de Android, el modelo y fabricante del dispositivo, el tipo de excepción y el mensaje, y el seguimiento de la pila. Nunca incluye sus archivos, nombres, direcciones de correo electrónico o información de cuenta.\n
+\n
+No se envía nada automáticamente: después de un bloqueo o una congelación, un mensaje le pregunta si desea enviar el informe a KiloWatch (kilowatch.co.za). Al elegir \"No, gracias\", se elimina localmente. Puede desactivar la detección de fallos y congelamientos en cualquier momento a través de Configuración → Informes de fallos y ANR; Al desactivarlo también se eliminan los informes pendientes.
+</string>
+
+    <string name="pp_s2_nocollect_heading">
+Lo que nunca recopilamos
+</string>
+
+    <string name="pp_s3_local_heading">
+Los datos locales se usan para
+</string>
+    <string name="pp_s3_analytics_heading">
+Los datos de análisis se usan para
+</string>
+
+    <string name="pp_s4_storage_heading">
+Permisos de almacenamiento
+</string>
+    <string name="pp_s4_network_heading">
+Permisos de red
+</string>
+    <string name="pp_s4_network_alert">
+El servidor de gestión remota, la alojación del servidor de archivos, las conexiones a recursos compartidos de red SMB/FTP/SFTP/SCP, la sincronización de carpetas, el emparejamiento de dispositivos y las conexiones del terminal ADB operan solo en tu red Wi-Fi local. Los servidores de gestión remota y FTP utilizan protocolos no cifrados; las conexiones SFTP y ADB Terminal utilizan protocolos seguros y cifrados. Las API de almacenamiento en la nube (Google Drive, OneDrive, Dropbox, compatibles con S3) se comunican de forma segura con sus respectivos servidores a través de HTTPS cifrado. No se transmiten otros datos a servidores externos.
+</string>
+    <string name="pp_s4_other_heading">
+Otros permisos
+</string>
+
+    <string name="pp_s5_vault_heading">
+Cifrado de la bóveda
+</string>
+    <string name="pp_s5_vault_body">
+La Bóveda cifrada utiliza cifrado de grado militar para proteger tus archivos.
+</string>
+    <string name="pp_s5_vault_alert">
+Si olvidas tanto tu PIN como tu código de recuperación, tus datos cifrados serán permanentemente inaccesibles, ni siquiera nosotros podemos recuperarlos. Por favor, guárdalos en un lugar seguro.
+</string>
+    <string name="pp_s5_local_heading">
+Protección de datos locales
+</string>
+    <string name="pp_s5_remote_heading">
+Seguridad de la gestión remota
+</string>
+
+    <!-- Section 6 — Google API Limited Use -->
+    <string name="pp_s6_compliance_banner">
+El uso que hace File Manager de la información recibida de las API de Google cumple con la Política de datos de usuario de los servicios de API de Google, incluidos los requisitos de uso limitado.
+</string>
+    <string name="pp_s6_intro">
+Cuando conectas tu cuenta de Google Drive, la aplicación accede a tus datos de usuario de Google únicamente para proporcionar las funciones de gestión de archivos que usas directamente dentro de la aplicación.
+</string>
+    <string name="pp_s6_google_data_heading">
+Datos de usuario de Google: API de Google Drive
+</string>
+    <string name="pp_s6_google_never_heading">
+Lo que nunca accedemos de tu cuenta de Google
+</string>
+    <string name="pp_s6_google_never">
+No accedemos a tu Gmail, Contactos de Google, Calendario de Google, Google Fotos (fuera de Drive) ni a ningún otro dato de servicios de Google. Solo se accede a los datos mínimos de archivos de Drive necesarios para la acción solicitada.
+</string>
+    <string name="pp_s6_permitted_heading">
+Usos permitidos de los datos de usuario de Google
+</string>
+    <string name="pp_s6_prohibited_heading">
+Usos prohibidos: nunca usamos los datos de usuario de Google para
+</string>
+    <string name="pp_s6_minimum_access">
+File Manager solicita solo los permisos mínimos de Google Drive necesarios para realizar las acciones de gestión de archivos que elijas. Nunca solicitamos acceso a tu Gmail, Contactos de Google, Calendario de Google ni ningún otro dato de servicios de Google.
+</string>
+    <!-- Section 6b — RClone Integration -->
+    <string name="pp_s6b_compliance_banner">
+File Manager integra el backend de RClone para admitir la conexión a más de 100 proveedores de almacenamiento en la nube. Todas las configuraciones y credenciales se gestionan directamente en tu dispositivo.
+</string>
+    <string name="pp_s6b_intro">
+Cuando usas la integración de almacenamiento de RClone en File Manager, la aplicación procesa tus credenciales de almacenamiento en la nube y metadatos de archivos localmente. La aplicación se comunica directamente con el endpoint de la API de tu proveedor de almacenamiento en la nube elegido. No intermediamos esta conexión, y nunca recopilamos, almacenamos ni transmitimos tus credenciales de nube o archivos a nuestros servidores.
+</string>
+    <string name="pp_s6b_local_heading">
+Cifrado local de credenciales
+</string>
+    <string name="pp_s6b_local_body">
+Cualquier contraseña, token o clave API ingresada para configuraciones de almacenamiento de RClone se oculta y cifra mediante criptografía en el dispositivo a través del backend RC de RClone y se almacena de forma segura como rclone_encrypted.json en el directorio privado de la aplicación. Este archivo es inaccesible para otras aplicaciones y se elimina permanentemente cuando desinstalas la aplicación.
+</string>
+    <string name="pp_s6b_permitted_heading">
+Usos permitidos de los datos en la nube
+</string>
+    <string-array name="pp_s6b_permitted">
+        <item>
+Navegación remota: recuperación de estructuras de carpetas y metadatos de archivos para mostrar el contenido de tu almacenamiento en la nube remoto.
+</item>
+        <item>
+Operaciones de archivos: subir, descargar, renombrar, copiar, mover o eliminar archivos en tu almacenamiento remoto a petición expresa tuya.
+</item>
+    </string-array>
+    <!-- Section 6c — Rooted Devices & Superuser Access -->
+    <string name="pp_s6c_compliance_banner">
+Root Access en dispositivos móviles compatibles funciona estrictamente en el dispositivo utilizando el marco libsu. Nunca se recopilan ni transmiten datos de comando elevados ni archivos del sistema.
+</string>
+    <string name="pp_s6c_intro">
+Cuando el acceso raíz está habilitado en un dispositivo móvil rooteado, todos los comandos de superusuario, sesiones de shell raíz y operaciones de partición se ejecutan estrictamente en el dispositivo. File Manager no transmite, registra, carga ni comparte ningún archivo de partición raíz, archivos binarios del sistema ni credenciales de superusuario con los servidores de KiloWatch ni con terceros. Los privilegios de raíz solo se invocan tras una acción explícita del usuario y se pueden revocar en cualquier momento a través de Configuración → Acceso raíz.
+</string>
+    <string name="pp_s6c_local_heading">
+Ejecución raíz en el dispositivo
+</string>
+    <string name="pp_s6c_local_body">
+Todos los comandos raíz y los flujos de E/S se manejan a través de un proceso raíz local administrado por libsu y su administrador raíz instalado (Magisk, KernelSU, APatch, SuperSU). No se almacenan de forma remota ni se transmiten fuera de su dispositivo credenciales de root, claves su o registros de comandos.
+</string>
+    <string name="pp_s6c_permitted_heading">
+Usos permitidos del acceso raíz
+</string>
+    <string-array name="pp_s6c_permitted">
+        <item>
+Exploración de particiones del sistema: Explorar e inspeccionar archivos en la partición raíz (/) y directorios protegidos según sus instrucciones explícitas.
+</item>
+        <item>
+Operaciones de archivos elevadas: realizar la copia, movimiento, edición o eliminación de archivos en ubicaciones de almacenamiento protegidas cuando lo solicite el usuario.
+</item>
+    </string-array>
+    <!-- Section 7 — Data Sharing -->
+    <string name="pp_s7_nosell_alert">
+No vendemos, alquilamos, intercambiamos, transferimos ni divulgamos tu información personal o datos de usuario de Google a ningún tercero para ningún propósito que no esté directamente relacionado con proporcionar las funciones de gestión de archivos de File Manager, punto.
+</string>
+    <string name="pp_s7_third_heading">
+Servicios de terceros que usamos
+</string>
+    <string name="pp_s7_saf_note">
+Cuando eliges abrir o compartir un archivo con otra aplicación, incluso a través del proveedor de documentos del marco de acceso al almacenamiento (SAF), la propia política de privacidad de esa aplicación rige lo que hace con el archivo.
+</string>
+    <string name="pp_s7_legal_note">
+También podemos divulgar información si la ley, una orden judicial o una solicitud gubernamental lo exigen, en la medida permitida por la legislación aplicable. No transferimos ni divulgamos tu información personal o datos de usuario de Google a terceros para fines distintos de los descritos en esta Política de privacidad.
+</string>
+
+    <string name="pp_s9_body">
+Tú controlas tus datos. Esto es lo que puedes hacer en cualquier momento.
+</string>
+    <string name="pp_s9_delete_heading">
+Cómo eliminar todos los datos de la aplicación
+</string>
+    <string name="pp_s9_delete_alert">
+Borrar datos o desinstalar eliminará tu PIN de la bóveda, código de recuperación y claves de cifrado, haciendo que cualquier contenido de la bóveda sea permanentemente inaccesible. Descifra todo lo que quieras conservar primero.
+</string>
+
+    <string name="pp_s10_body">
+File Manager no está destinado a menores de 13 años. No recopilamos a sabiendas información personal de menores de 13 años. Si eres padre o tutor y crees que tu hijo ha proporcionado información personal, contáctanos.
+</string>
+
+    <string name="pp_s11_body">
+File Manager se desarrolla en Sudáfrica. Si usas la aplicación desde otro país, ten en cuenta que cualquier información puede procesarse en Sudáfrica o en países donde operan nuestros proveedores de servicios externos (como Google).
+</string>
+
+    <string name="pp_s12_body">
+Podemos actualizar esta Política de privacidad de vez en cuando. Cuando lo hagamos, actualizaremos la fecha al inicio. Para cambios significativos, también te notificaremos en la aplicación. El uso continuado de la aplicación después de los cambios significa que aceptas la Política actualizada.
+</string>
+
+    <string name="pp_s13_body">
+Esta aplicación está diseñada para cumplir con los estándares de Google Play. Todos los permisos solicitados son necesarios para la funcionalidad principal de la aplicación. Antes de solicitar cualquier permiso sensible, la aplicación explica claramente por qué es necesario y cómo se utilizará. Con respecto a las actualizaciones de la política de fotos y videos de octubre de 2024: el acceso amplio es necesario porque este es un administrador de archivos integral diseñado para operaciones masivas (mover, renombrar y sincronizar) en todos los volúmenes de almacenamiento, lo que no se puede realizar de manera eficiente utilizando los selectores estándar del sistema.
+</string>
+
+    <!-- Section 13b — Installed Application Information Prominent Disclosure -->
+    <string name="pp_s13b_intro">
+File Manager accede a la lista completa de aplicaciones instaladas en tu dispositivo mediante el permiso QUERY_ALL_PACKAGES para proporcionar las funciones App Manager, Debloater y Remote File Server. Esta divulgación explica exactamente qué datos se acceden, por qué y dónde permanecen.
+</string>
+    <string name="pp_s13b_data_heading">
+A qué datos se accede
+</string>
+    <string-array name="pp_s13b_data_items">
+        <item>
+Nombre de la aplicación e identificador del paquete (ID del paquete)
+</item>
+        <item>
+Nombre de versión y código de versión
+</item>
+        <item>
+Tamaño del archivo APK
+</item>
+        <item>
+Hora de primera instalación y hora de última actualización
+</item>
+        <item>
+Clasificación de aplicación del sistema frente a aplicación instalada por el usuario
+</item>
+        <item>
+Presencia de archivos de expansión OBB
+</item>
+        <item>
+Icono de la aplicación (transmitido como base64 cuando el Servidor de Archivos Remoto está activo)
+</item>
+        <item>
+Metadatos de archivos de expansión Split APK / OBB
+</item>
+    </string-array>
+    <string name="pp_s13b_purpose_heading">
+Por qué se accede a estos datos
+</string>
+    <string-array name="pp_s13b_purpose_items">
+        <item>
+Administrador de aplicaciones: Muestra la lista completa de aplicaciones instaladas con sus detalles (nombre, versión, tamaño, fecha de instalación) para que puedas explorar, buscar y gestionar tus aplicaciones desde un solo lugar.
+</item>
+        <item>
+Cálculo de almacenamiento por aplicación: Lee el tamaño del archivo APK y el tamaño del directorio de datos (mejor esfuerzo) para mostrar cuánto almacenamiento utiliza cada aplicación.
+</item>
+        <item>
+Desbloatador: Compara los nombres de los paquetes instalados con una lista de referencia de desbloqueo disponible públicamente (descargada y almacenada en caché localmente en tu dispositivo) para identificar aplicaciones del sistema preinstaladas que se pueden eliminar o deshabilitar de forma segura.
+</item>
+        <item>
+Servidor de Archivos Remoto: exponer la lista de aplicaciones instaladas y metadatos a través de la API REST en la red local a dispositivos autenticados para la gestión remota cuando el Servidor de Archivos está habilitado.
+</item>
+    </string-array>
+    <string name="pp_s13b_location_heading">
+Dónde permanecen estos datos
+</string>
+    <string name="pp_s13b_location_body">
+<b>En tu dispositivo y red local.</b> Todos los datos de las aplicaciones instaladas se procesan y almacenan localmente en el almacenamiento privado de la aplicación. Nunca se cargan en los servidores de KiloWatch, nunca se comparten con terceros, y nunca se utilizan para publicidad, perfiles, análisis o entrenamiento de IA. Cuando la función de Servidor de Archivos Remoto está habilitada, la lista de aplicaciones instaladas y los metadatos pueden transmitirse a través de tu red local a dispositivos autenticados mediante una conexión HTTPS cifrada con TLS. El servidor solo acepta conexiones de dispositivos en la misma red local, y todas las solicitudes requieren autenticación.
+</string>
+
+    <string name="pp_s14_body">
+Si tienes alguna pregunta o inquietud sobre esta Política de privacidad, contáctanos.
+</string>
+
+    <string name="pp_footer">
+Al usar File Manager, confirmas que has leído y entendido esta Política de privacidad.
+</string>
+
+    <!-- Local storage table (Section 2) -->
+    <string-array name="pp_local_data_labels">
+        <item>
+PIN de la bóveda (hash)
+</item>
+        <item>
+Código de recuperación (hash)
+</item>
+        <item>
+Metadatos de la bóveda
+</item>
+        <item>
+Claves de cifrado
+</item>
+        <item>
+Preferencias de la aplicación
+</item>
+        <item>
+Perfiles del servidor de archivos
+</item>
+        <item>
+Credenciales de recursos compartidos de red
+</item>
+        <item>
+Información del dispositivo emparejado
+</item>
+        <item>
+Claves de autenticación ADB
+</item>
+        <item>
+Estado de autorización de Porter / Shizuku / Shevery
+</item>
+        <item>
+Capturas de pantalla de TV
+</item>
+        <item>
+Perfiles de sincronización
+</item>
+        <item>
+Tokens de almacenamiento en la nube (Google Drive, OneDrive, Dropbox)
+</item>
+        <item>
+Credenciales de almacenamiento S3 / compatible con S3 (AWS S3, MinIO, IDrive E2, etc.)
+</item>
+        <item>
+Metadatos de archivos indexados (SQLite/Room)
+</item>
+        <item>
+Selección de idioma (Cookie)
+</item>
+        <item>
+Estado de reproducción multimedia
+</item>
+        <item>
+Estado de reproducción multimedia
+</item>
+        <item>
+Metadatos de audio y etiquetas de música
+</item>
+    </string-array>
+    <string-array name="pp_local_data_details">
+        <item>
+Acceso seguro a archivos cifrados · Android SharedPreferences
+</item>
+        <item>
+Recuperación de cuenta si se olvida el PIN · Android SharedPreferences
+</item>
+        <item>
+Lista de tus carpetas y archivos cifrados · Almacenamiento privado de la app
+</item>
+        <item>
+Cifrado AES-256-GCM para la bóveda · Android Keystore (respaldado por hardware)
+</item>
+        <item>
+Tema, configuración de orden, preferencias de vista · Android SharedPreferences
+</item>
+        <item>
+Configuraciones (nombre de usuario, directorio, contraseña hash) para el servidor de archivos alojado · Almacenamiento privado de la app
+</item>
+        <item>
+Conexión a tus recursos compartidos SMB/FTP (host, usuario, contraseña) · Almacenamiento privado de la app
+</item>
+        <item>
+Nombre, ID y dirección IP del dispositivo para emparejamiento · Almacenamiento privado de la app
+</item>
+        <item>
+Claves RSA y certificados generados para conexiones ADB seguras · Almacenamiento privado de la app
+</item>
+        <item>
+Estado de la concesión de acceso elevado desde la app Porter, Shizuku o Shevery Manager · Almacenamiento privado de la app
+</item>
+        <item>
+Capturas de pantalla tomadas desde un TV emparejado vía ADB · Carpeta local Pictures/Screenshots de tu teléfono
+</item>
+        <item>
+URI de carpeta local y ruta remota para cada perfil de sincronización · Almacenamiento privado de la app
+</item>
+        <item>
+Tokens OAuth para acceder a Google Drive, OneDrive y Dropbox · Almacenamiento privado de la app
+</item>
+        <item>
+ID de clave de acceso y clave de acceso secreta para conectarse a buckets S3 · Almacenamiento privado de la app
+</item>
+        <item>
+Metadatos de archivos (nombres, tamaños, fechas) para navegación y búsqueda rápidas almacenados en una base de datos local SQLite/Room — se puede gestionar desde Ajustes -> Indexador de almacenamiento · Almacenamiento privado de la app
+</item>
+        <item>
+Cola actual, posición de reproducción y configuración del reproductor para reanudar donde lo dejaste · Android SharedPreferences
+</item>
+        <item>
+Una cookie (ufm_lang) recuerda tu elección de idioma durante la sesión y entre reinicios del navegador · Almacenamiento del navegador web
+</item>
+        <item>
+Una cookie (ufm_lang) recuerda su elección de idioma durante la sesión y cuando se reinicia el navegador · Almacenamiento del navegador web
+</item>
+        <item>
+Título, artista, álbum, año, género, letras y portada del álbum escritos directamente en los archivos de audio locales · Almacenamiento del dispositivo del usuario (directamente dentro de los archivos de audio)
+</item>
+    </string-array>
+
+    <!-- Analytics table (Section 2) -->
+    <string-array name="pp_analytics_labels">
+        <item>
+Información del dispositivo
+</item>
+        <item>
+Datos de uso de la app
+</item>
+        <item>
+Ubicación general
+</item>
+    </string-array>
+    <string-array name="pp_analytics_details">
+        <item>
+Modelo del dispositivo, versión del SO, tamaño de pantalla
+</item>
+        <item>
+Funciones utilizadas, duración de la sesión
+</item>
+        <item>
+País/región según la IP, no tu ubicación exacta
+</item>
+    </string-array>
+
+    <!-- What we never collect (Section 2) -->
+    <string-array name="pp_never_collect">
+        <item>
+Tus archivos, documentos, fotos, videos o cualquier multimedia
+</item>
+        <item>
+El contenido de tu Bóveda o las claves de cifrado
+</item>
+        <item>
+Tu PIN o código de recuperación
+</item>
+        <item>
+Tu ubicación precisa
+</item>
+        <item>
+Tus contactos, mensajes o registros de llamadas
+</item>
+        <item>
+Información de identificación personal (nombre, correo electrónico, número de teléfono)
+</item>
+        <item>
+Cualquier dato de cuenta de Google más allá de lo que solicitas explícitamente en el explorador de archivos
+</item>
+    </string-array>
+
+    <!-- How we use data (Section 3) -->
+    <string-array name="pp_use_local">
+        <item>
+Autenticar acceso a la bóveda cifrada
+</item>
+        <item>
+Cifrar y descifrar tus archivos privados
+</item>
+        <item>
+Recordar tus preferencias y ajustes
+</item>
+        <item>
+Usar acceso elevado (Porter/Shizuku/Shevery/ADB) para gestionar archivos protegidos por el sistema en directorios restringidos
+</item>
+        <item>
+Crear y mantener un índice de archivos para navegación y búsqueda rápidas (gestionable desde Ajustes -> Indexador de almacenamiento)
+</item>
+        <item>
+Proporcionar funcionalidad principal de la app
+</item>
+        <item>
+Proporcionar la funcionalidad principal de la aplicación
+</item>
+        <item>
+Leer y escribir metadatos de audio y portadas integradas directamente en los archivos de audio locales
+</item>
+    </string-array>
+    <string-array name="pp_use_analytics">
+        <item>
+Comprender cómo se usan las funciones
+</item>
+        <item>
+Identificar y corregir errores y fallos
+</item>
+        <item>
+Mejorar las funciones y la experiencia del usuario
+</item>
+        <item>
+Tomar decisiones de desarrollo informadas
+</item>
+    </string-array>
+
+    <!-- Storage permissions (Section 4) -->
+    <string-array name="pp_storage_perm_labels">
+        <item>
+GESTIONAR_ALMACENAMIENTO_EXTERNO
+</item>
+        <item>
+READ_EXTERNAL_STORAGE
+</item>
+        <item>
+ESCRIBIR_ALMACENAMIENTO_EXTERNO
+</item>
+    </string-array>
+    <string-array name="pp_storage_perm_details">
+        <item>
+API 30+ · Gestión completa de archivos en todo el almacenamiento
+</item>
+        <item>
+Por debajo de API 33 · Acceso a archivos heredado en dispositivos antiguos
+</item>
+        <item>
+Por debajo de API 29 · Modificación de archivos heredada en dispositivos antiguos
+</item>
+    </string-array>
+
+    <!-- Network permissions (Section 4) -->
+    <string-array name="pp_network_perm_labels">
+        <item>
+INTERNET
+</item>
+        <item>
+ACCESO_LOCAL_NETWORK
+</item>
+        <item>
+ACCESO_WIFI_ESTADO
+</item>
+        <item>
+ACCESO_NETWORK_STATE
+</item>
+        <item>
+CAMBIAR_WIFI_MULTICAST_STATE
+</item>
+    </string-array>
+    <string-array name="pp_network_perm_details">
+        <item>
+Permite la gestión remota de archivos, alojar servidores de archivos locales, acceso a recursos compartidos en red SMB/FTP/SFTP/SCP/NFS y emparejamiento de dispositivos
+</item>
+        <item>
+Permite el descubrimiento de dispositivos de red local, el intercambio de archivos LAN (SMB/NFS/WebDAV/FTP/SFTP), la transmisión de medios DLNA y ADB inalámbrico en Android 17+
+</item>
+        <item>
+Muestra su dirección IP local para acceso remoto
+</item>
+        <item>
+Detecta la red activa y el estado de VPN para administración remota y recursos compartidos de red.
+</item>
+        <item>
+Permite el descubrimiento de dispositivos de red local (NSD/mDNS) para el emparejamiento de dispositivos
+</item>
+    </string-array>
+
+    <!-- Other permissions (Section 4) -->
+    <string-array name="pp_other_perm_labels">
+        <item>
+POST_NOTIFICACIONES
+</item>
+        <item>
+moe.shizuku.manager.permission.API_V23 / eu.darken.porter.permission.API
+</item>
+        <item>
+RECEIVE_BOOT_COMPLETED
+</item>
+        <item>
+REQUEST_IGNORE_BATTERY_OPTIMIZACIONES
+</item>
+        <item>
+REQUEST_INSTALL_PACKAGES
+</item>
+        <item>
+QUERY_ALL_PACKAGES
+</item>
+        <item>
+FOREGROUND_SERVICE / FOREGROUND_SERVICE_DATA_SYNC
+</item>
+        <item>
+WAKE_LOCK
+</item>
+    </string-array>
+    <string-array name="pp_other_perm_details">
+        <item>
+Te alerta cuando las operaciones de archivos terminan o el almacenamiento está bajo
+</item>
+        <item>
+Permite la comunicación con Porter, Shizuku o Shevery Manager para el acceso elevado a archivos
+</item>
+        <item>
+Permite que los servicios de Porter, Shizuku o Shevery se inicien automáticamente al arrancar para una disponibilidad inmediata
+</item>
+        <item>
+Permite optar por mantener Porter, Shizuku o Shevery activos en segundo plano para un rendimiento fiable
+</item>
+        <item>
+Permite la instalación de archivos APK que elijas
+</item>
+        <item>
+Requerido por las funciones de Administrador de aplicaciones y Debloater. Lee: nombre de la app, ID del paquete, versión, tamaño del APK, marcas de tiempo de instalación y actualización, y bandera de app del sistema vs. usuario — procesado completamente en el dispositivo. La pestaña Debloater descarga una lista de referencia de desbloqueo disponible públicamente y la compara localmente con los nombres de los paquetes instalados. Ningún dato de aplicaciones instaladas se transmite externamente.
+</item>
+        <item>
+Ejecuta Sincronización de carpetas, transferencias de archivos y reproducción multimedia como un servicio en primer plano para que se completen de manera confiable y continúen reproduciéndose incluso cuando la pantalla está apagada o estás usando otras apps
+</item>
+        <item>
+Mantiene la CPU y el Wi-Fi activos durante transferencias de archivos grandes y reproducción multimedia para que se completen de manera confiable incluso cuando la pantalla se apaga
+</item>
+    </string-array>
+
+    <!-- Encryption spec (Section 5) -->
+    <string-array name="pp_encryption_labels">
+        <item>
+Algoritmo
+</item>
+        <item>
+Almacenamiento de claves
+</item>
+        <item>
+Tamaño de clave
+</item>
+        <item>
+Autenticación
+</item>
+    </string-array>
+    <string-array name="pp_encryption_details">
+        <item>
+AES-256-GCM (Estándar de cifrado avanzado con modo Galois/Contador)
+</item>
+        <item>
+Android Keystore — almacenamiento seguro respaldado por hardware
+</item>
+        <item>
+256 bits
+</item>
+        <item>
+PIN definido por el usuario
+</item>
+    </string-array>
+
+    <!-- Local data protection (Section 5) -->
+    <string-array name="pp_local_protection">
+        <item>
+Todos los datos locales se almacenan en el área de almacenamiento privado de la app; otras apps no pueden acceder a ellos.
+</item>
+        <item>
+Tu PIN se hashea antes de almacenarlo; nunca lo vemos en texto plano.
+</item>
+        <item>
+Las credenciales de recursos compartidos en red se almacenan en el almacenamiento privado de la app y nunca se transmiten externamente.
+</item>
+        <item>
+Los tokens OAuth para Google Drive, OneDrive y Dropbox se almacenan en el almacenamiento privado de la app y nunca se transmiten a nuestros servidores ni a terceros.
+</item>
+        <item>
+Las credenciales de acceso S3 / compatibles con S3 (ID de clave de acceso y clave de acceso secreta) se almacenan en el almacenamiento privado de la app y se usan exclusivamente para autenticar solicitudes a tu endpoint configurado; nunca se transmiten a nuestros servidores.
+</item>
+        <item>
+Se implementan procedimientos de seguridad para proteger la confidencialidad de todos los datos almacenados localmente.
+</item>
+        <item>
+Todos los datos se eliminan automáticamente al desinstalar la app.
+</item>
+    </string-array>
+
+    <!-- Remote security (Section 5) -->
+    <string-array name="pp_remote_security">
+        <item>
+Acceso protegido por PIN: solo las personas que autorices pueden conectarse.
+</item>
+        <item>
+Autenticación basada en sesión en cada conexión.
+</item>
+        <item>
+Funciona solo en tu red local; sin acceso a internet externo.
+</item>
+        <item>
+El servidor se apaga automáticamente al salir de la pantalla de Gestión remota.
+</item>
+        <item>
+Importante: La Gestión remota usa HTTP sin cifrar. El acceso a la Bóveda a través de la Gestión remota (incluyendo la introducción del PIN) se transmite sin cifrar por tu red local. Úsala solo en redes de confianza, como tu Wi-Fi doméstico.
+</item>
+    </string-array>
+
+    <!-- Google Drive user data table (Section 6) -->
+    <string-array name="pp_google_data_labels">
+        <item>
+Metadatos de archivos y carpetas (nombre, tamaño, tipo MIME, fecha de modificación, ID de Drive)
+</item>
+        <item>
+Contenido binario del archivo
+</item>
+        <item>
+Token de acceso OAuth y token de actualización
+</item>
+    </string-array>
+    <string-array name="pp_google_data_when">
+        <item>
+Cuando navegas por tu Google Drive dentro de la app
+</item>
+        <item>
+Solo cuando abres, descargas, subes, copias, mueves o sincronizas un archivo explícitamente
+</item>
+        <item>
+Almacenado localmente después de iniciar sesión en Google Drive
+</item>
+    </string-array>
+    <string-array name="pp_google_data_purposes">
+        <item>
+Mostrar el contenido de tu Drive en el explorador de archivos
+</item>
+        <item>
+Realizar la operación de archivo específica que solicitaste
+</item>
+        <item>
+Mantener tu sesión autenticada sin requerir inicios de sesión repetidos
+</item>
+    </string-array>
+    <!-- Permitted uses of Google data (Section 6) -->
+    <string-array name="pp_google_permitted">
+        <item>
+Navegar por tu Drive: Obtener metadatos de archivos y carpetas para mostrar el contenido de tu Drive.
+</item>
+        <item>
+Subir archivos: Enviar un archivo local a tu Drive cuando lo solicitas explícitamente.
+</item>
+        <item>
+Descargar archivos: Recuperar un archivo de Drive a tu dispositivo cuando lo solicitas explícitamente.
+</item>
+        <item>
+Mover y copiar archivos: Realizar operaciones de archivo del lado de Drive que inicias explícitamente.
+</item>
+        <item>
+Eliminar archivos: Eliminar archivos de Drive que seleccionas explícitamente para borrar.
+</item>
+        <item>
+Sincronización de carpetas: Sincronizar una carpeta local con una carpeta de Drive según el perfil de sincronización que configuraste.
+</item>
+    </string-array>
+    <!-- Prohibited uses of Google data (Section 6) -->
+    <string-array name="pp_google_prohibited">
+        <item>
+Publicidad dirigida, personalizada, reorientada o basada en intereses
+</item>
+        <item>
+Vender a corredores de datos o proporcionar a revendedores de información
+</item>
+        <item>
+Determinar la solvencia crediticia o para cualquier fin crediticio
+</item>
+        <item>
+Entrenar modelos de inteligencia artificial o aprendizaje automático
+</item>
+        <item>
+Crear bases de datos o perfiles de usuario no relacionados con la gestión de archivos
+</item>
+        <item>
+Cualquier minería de datos, extracción o agregación con fines externos
+</item>
+        <item>
+Transferir datos de usuario de Google a terceros por cualquier motivo que no sea proporcionar o mejorar las funciones de gestión de archivos de la app, o según lo requiera la ley
+</item>
+    </string-array>
+    <!-- Third parties (Section 7) -->
+    <string-array name="pp_third_party_names">
+        <item>
+Análisis de base de fuego
+</item>
+        <item>
+Servicios de Google Play
+</item>
+        <item>
+Facturación de Google Play
+</item>
+        <item>
+API de Microsoft OneDrive
+</item>
+        <item>
+API de Google Drive
+</item>
+        <item>
+API de Dropbox
+</item>
+        <item>
+APIs de AWS S3 / compatibles con S3 (p. ej., AWS S3, MinIO, IDrive E2)
+</item>
+    </string-array>
+    <string-array name="pp_third_party_providers">
+        <item>
+Google LLC
+</item>
+        <item>
+Google LLC
+</item>
+        <item>
+Google LLC
+</item>
+        <item>
+Corporación Microsoft
+</item>
+        <item>
+Google LLC
+</item>
+        <item>
+Dropbox, Inc.
+</item>
+        <item>
+Amazon Web Services y proveedores compatibles
+</item>
+    </string-array>
+    <string-array name="pp_third_party_purposes">
+        <item>
+Analíticas de uso anónimas
+</item>
+        <item>
+Distribución de la app, actualizaciones y reseñas dentro de la app
+</item>
+        <item>
+Procesa compras opcionales de propinas dentro de la app (solo tokens de compra, en el dispositivo)
+</item>
+        <item>
+Autentica y procesa solicitudes de usuario para la integración con Microsoft OneDrive
+</item>
+        <item>
+Autentica y procesa solicitudes de gestión de archivos iniciadas por el usuario para la integración con Google Drive
+</item>
+        <item>
+Autentica y procesa solicitudes de usuario para la integración con Dropbox
+</item>
+        <item>
+Autentica y procesa solicitudes de gestión de archivos iniciadas por el usuario para almacenamiento en la nube compatible con S3 a través del endpoint que configures
+</item>
+    </string-array>
+
+    <!-- Data retention (Section 8) -->
+    <string-array name="pp_retention_labels">
+        <item>
+Datos locales de la app
+</item>
+        <item>
+Claves de cifrado de la Bóveda
+</item>
+        <item>
+Metadatos de archivos indexados
+</item>
+        <item>
+Tokens OAuth de Google Drive / OneDrive / Dropbox
+</item>
+        <item>
+Credenciales de acceso S3 / compatibles con S3
+</item>
+        <item>
+Datos de Firebase Analytics
+</item>
+    </string-array>
+    <string-array name="pp_retention_details">
+        <item>
+Hasta que desinstales la aplicación
+</item>
+        <item>
+Hasta que desinstales la aplicación
+</item>
+        <item>
+Hasta que se elimine mediante Ajustes > Indexador de almacenamiento, o hasta que se desinstale la aplicación
+</item>
+        <item>
+Hasta que desconectes la cuenta en Ajustes, o hasta que desinstales la aplicación
+</item>
+        <item>
+Hasta que elimines el perfil de S3 en Ajustes, o hasta que desinstales la aplicación
+</item>
+        <item>
+14 meses (período de retención predeterminado de Google)
+</item>
+    </string-array>
+
+    <!-- Your rights (Section 9) -->
+    <string-array name="pp_rights">
+        <item>
+Accede directamente a tus datos almacenados localmente a través de la aplicación.
+</item>
+        <item>
+Elimina los datos de la Bóveda quitando elementos de la Bóveda.
+</item>
+        <item>
+Administra y elimina los metadatos de archivos indexados mediante Ajustes -> Indexador de almacenamiento.
+</item>
+        <item>
+Desconecta tu cuenta de Google Drive, OneDrive o Dropbox en cualquier momento para revocar el acceso y eliminar los tokens OAuth almacenados.
+</item>
+        <item>
+Elimina tus perfiles de almacenamiento S3 / S3-Compatible en cualquier momento a través de Ajustes para borrar las credenciales de acceso almacenadas.
+</item>
+        <item>
+Exporta tus archivos mediante las funciones de compartir o copiar.
+</item>
+        <item>
+Otorga o retira tu consentimiento a Firebase Analytics en cualquier momento a través de Ajustes → Analíticas de uso dentro de la aplicación; alternativamente, usa los ajustes de tu dispositivo Android.
+</item>
+    </string-array>
+
+    <!-- Delete steps (Section 8) -->
+    <string-array name="pp_delete_steps">
+        <item>
+Abre Ajustes de Android y ve a Aplicaciones.
+</item>
+        <item>
+Busca y pulsa en File Manager.
+</item>
+        <item>
+Pulsa en Almacenamiento > Borrar datos, o simplemente desinstala la aplicación.
+</item>
+    </string-array>
+
+    <!-- Play Store compliance table (Section 12) -->
+    <string-array name="pp_compliance_labels">
+        <item>
+Permisos de almacenamiento
+</item>
+        <item>
+Permisos de red
+</item>
+        <item>
+Estado de la red
+</item>
+        <item>
+Multidifusión
+</item>
+        <item>
+Notificaciones
+</item>
+        <item>
+Instalar paquetes
+</item>
+        <item>
+Acceso elevado (Porter, Shizuku y Shevery)
+</item>
+        <item>
+Indexador de almacenamiento
+</item>
+        <item>
+Consultar paquetes
+</item>
+        <item>
+Reseñas en la aplicación
+</item>
+        <item>
+Compatibilidad con imágenes AVIF
+</item>
+        <item>
+Animaciones Lottie
+</item>
+        <item>
+Información sobre herramientas y guías interactivas
+</item>
+        <item>
+Desenfoque del fondo en tiempo real
+</item>
+    </string-array>
+    <string-array name="pp_compliance_details">
+        <item>
+Exploración y gestión de archivos
+</item>
+        <item>
+Gestión remota de archivos, recursos de red SMB/FTP/SFTP/SCP/NFS y emparejamiento de dispositivos a través de Wi-Fi local
+</item>
+        <item>
+Detección de VPN para Gestión remota y conectividad de recursos de red
+</item>
+        <item>
+Descubrimiento de dispositivos en la red local (NSD/mDNS) para el emparejamiento de dispositivos
+</item>
+        <item>
+Alertas de finalización de operaciones y avisos de almacenamiento
+</item>
+        <item>
+Instalación de APK desde el almacenamiento local
+</item>
+        <item>
+Gestión avanzada de archivos en directorios restringidos del sistema mediante la API de Porter / Shizuku
+</item>
+        <item>
+Indexa metadatos de archivos localmente para una búsqueda rápida
+</item>
+        <item>
+Funciones del Administrador de aplicaciones y Debloater: lee nombres de paquetes instalados, versiones, tamaños y marcas de sistema/usuario solo en el dispositivo. No se suben ni se comparten. El Debloater contrasta localmente los nombres de paquetes con una lista de referencia de desbloqueo disponible públicamente.
+</item>
+        <item>
+API de reseñas en la aplicación de Google Play para recopilar comentarios de los usuarios
+</item>
+        <item>
+Renderiza animaciones fluidas de interfaz en toda la aplicación mediante la librería Lottie v6.3.0 (com.airbnb.android:lottie)
+</item>
+        <item>
+Renderiza animaciones de interfaz fluidas en toda la aplicación mediante la biblioteca Lottie v6.3.0 (com.airbnb.android:lottie)
+</item>
+        <item>
+Muestra información sobre herramientas direccionales locales en el dispositivo y guías interactivas a través de la biblioteca Balloon v1.7.6 (com.github.skydoves:balloon); no recopila datos
+</item>
+        <item>
+Representa el desenfoque del fondo de vidrio esmerilado local en el dispositivo en barras flotantes a través de la biblioteca BlurView v4.0.0 (com.github.Dimezis:BlurView); no recopila datos
+</item>
+    </string-array>
+
+
+    <!-- Contact (Section 14) -->
+    <string-array name="pp_contact_labels">
+        <item>
+Correo electrónico
+</item>
+    </string-array>
+    <string-array name="pp_contact_values">
+        <item>
+soporte@kilowatch.co.za
+</item>
+    </string-array>
+
+</resources>

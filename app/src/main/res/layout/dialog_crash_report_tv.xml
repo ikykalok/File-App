@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    TV Crash & Freeze Dialog - TV glass card with vertically stacked buttons and yellow focus
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="500dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_tv_dialog_surface"
+    android:padding="28dp"
+    android:gravity="center_horizontal">
+
+    <!-- Icon Badge -->
+    <FrameLayout
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_tv_card_glass"
+        android:layout_marginBottom="14dp">
+
+        <ImageView
+            android:id="@+id/imgCrashIcon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_crash_report"
+            app:tint="?attr/ufmProgressCritical"
+            android:contentDescription="@null" />
+    </FrameLayout>
+
+    <!-- Dialog Title -->
+    <TextView
+        android:id="@+id/txtCrashTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/tv_text_primary"
+        android:textSize="22sp"
+        android:fontFamily="sans-serif-black"
+        android:gravity="center" />
+
+    <!-- Dialog Message Body -->
+    <TextView
+        android:id="@+id/txtCrashMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="22dp"
+        android:textColor="@color/tv_text_secondary"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:lineSpacingExtra="3dp" />
+
+    <!-- TV Buttons (Vertical stack) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Send Report (Primary) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCrashSend"
+            style="@style/TvContinueButton"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:textSize="15sp"
+            android:fontFamily="sans-serif-medium"
+            android:focusable="true"
+            android:clickable="true"
+            android:insetTop="0dp"
+            android:insetBottom="0dp" />
+
+        <!-- No Thanks (Secondary) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCrashNoThanks"
+            style="@style/TvContinueButton"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:textSize="15sp"
+            android:fontFamily="sans-serif-medium"
+            android:focusable="true"
+            android:clickable="true"
+            android:insetTop="0dp"
+            android:insetBottom="0dp" />
+    </LinearLayout>
+
+</LinearLayout>

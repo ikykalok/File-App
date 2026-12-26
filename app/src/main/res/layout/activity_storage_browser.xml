@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Mobile Storage Browser — premium glassmorphism design.
+    Header upgraded to MaterialToolbar (M3) — supports elevation, scroll behaviour,
+    and Dynamic Color. Background stays on the custom gradient.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_mobile_gradient"
+    tools:context=".storage.StorageBrowserActivity">
+
+    <!-- ══════════════════════════════════════════════════
+         HEADER BAR — MaterialToolbar (M3) replaces the legacy LinearLayout.
+         Transparent background so the gradient background shows through.
+         The subtitle is driven programmatically via toolbar.subtitle.
+         ══════════════════════════════════════════════════ -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/layoutHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/mobile_glass_header"
+        android:elevation="6dp"
+        app:liftOnScroll="true"
+        app:liftOnScrollTargetViewId="@id/recyclerStorage"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@android:color/transparent"
+            app:menu="@menu/menu_storage_browser">
+
+            <!-- Edge Menu Button (Left) -->
+            <ImageView
+                android:id="@+id/btnEdgeMenuLeft"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start"
+                android:layout_marginEnd="8dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_menu"
+                android:contentDescription="@string/quick_access_mode_edge_menu"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/bg_btn_icon_frosted"
+                app:tint="@color/mobile_icon_tint"
+                android:visibility="gone" />
+
+            <!-- Custom Title Layout inside Toolbar to guarantee alignment -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_gravity="start">
+
+                <ImageView
+                    android:id="@+id/imgToolbarLogo"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_storage_browser_logo"
+                    android:layout_marginEnd="12dp"
+                    android:contentDescription="@string/app_name"
+                    android:visibility="visible" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/storage_title_mobile"
+                    android:textSize="20sp"
+                    android:fontFamily="sans-serif-black"
+                    android:textColor="@color/mobile_text_primary"
+                    android:letterSpacing="0.01" />
+
+            </LinearLayout>
+
+            <!-- Manage Tiles button — placed inside the toolbar as an action -->
+            <ImageView
+                android:id="@+id/btnManageTiles"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="8dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_tune"
+                android:contentDescription="@string/cd_manage_tiles"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/bg_btn_icon_frosted"
+                app:tint="@color/mobile_icon_tint"
+                android:visibility="gone" />
+
+            <!-- Color button — visible only in Edit Mode -->
+            <ImageView
+                android:id="@+id/btnColorTile"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="8dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_palette"
+                android:contentDescription="@string/tile_color_title"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/bg_btn_icon_frosted"
+                app:tint="@color/mobile_icon_tint"
+                android:visibility="gone" />
+
+            <!-- Import Code button — visible only in Edit Mode -->
+            <ImageView
+                android:id="@+id/btnImportColorCode"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="8dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_import_code"
+                android:contentDescription="@string/tile_color_import"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/bg_btn_icon_frosted"
+                app:tint="@color/mobile_icon_tint"
+                android:visibility="gone" />
+
+            <!-- Custom Canvas Edit (pencil) button — visible only in CUSTOM_CANVAS mode -->
+            <ImageView
+                android:id="@+id/btnCanvasEdit"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="8dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_canvas_edit"
+                android:contentDescription="@string/canvas_edit_title"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/bg_btn_icon_frosted"
+                app:tint="@color/mobile_icon_tint"
+                android:visibility="gone" />
+
+            <!-- Custom Canvas Share Layout button — visible only in CUSTOM_CANVAS mode -->
+            <ImageView
+                android:id="@+id/btnCanvasShare"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="8dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_share"
+                android:contentDescription="@string/canvas_share_layout"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/bg_btn_icon_frosted"
+                app:tint="@color/mobile_icon_tint"
+                android:visibility="gone" />
+
+            <!-- Edge Menu Button (Right) -->
+            <ImageView
+                android:id="@+id/btnEdgeMenuRight"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="8dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_menu"
+                android:contentDescription="@string/quick_access_mode_edge_menu"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/bg_btn_icon_frosted"
+                app:tint="@color/mobile_icon_tint"
+                android:visibility="gone" />
+
+        </com.google.android.material.appbar.MaterialToolbar>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+
+    <!-- ══════════════════════════════════════════════════
+         TIP JAR PROGRESS CARD
+         ══════════════════════════════════════════════════ -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardTipJarProgress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/margin_md"
+        android:layout_marginTop="@dimen/margin_md"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/mobile_glass_card"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="1.5dp"
+        app:strokeColor="@color/tile_tip_jar_stroke"
+        app:rippleColor="@color/mobile_glass_ripple"
+        app:layout_constraintTop_toBottomOf="@id/layoutHeader"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- ── Main vertical content ── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- ── Cyan/blue gradient banner (top section) ── -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_tip_jar_card_banner"
+                    android:padding="16dp"
+                    android:paddingEnd="52dp">
+
+                    <!-- Glowing jar icon with ambient aura halo -->
+                    <FrameLayout
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:layout_marginEnd="14dp">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_jar_glow_aura" />
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/ic_tip_jar_glow"
+                            android:contentDescription="@null" />
+
+                    </FrameLayout>
+
+                    <!-- Title + subtitle -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/txtTipJarTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/mobile_card_text_primary"
+                            android:textSize="15sp"
+                            android:fontFamily="sans-serif-black"
+                            android:singleLine="true"
+                            android:ellipsize="end"
+                            tools:text="Tip jar progress • August 2026" />
+
+                        <TextView
+                            android:id="@+id/tip_jar_desc_label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/tip_jar_desc_label"
+                            android:textColor="@color/mobile_card_text_secondary"
+                            android:textSize="12sp"
+                            android:lineSpacingExtra="2dp"
+                            android:fontFamily="sans-serif"
+                            android:maxLines="2"
+                            android:ellipsize="end" />
+
+                    </LinearLayout>
+
+                    <!-- Large percentage -->
+                    <TextView
+                        android:id="@+id/txtTipJarPercent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:textColor="@color/tile_tip_jar_accent"
+                        android:textSize="24sp"
+                        android:fontFamily="sans-serif-black" />
+
+                </LinearLayout>
+
+                <!-- ── Bottom row: progress bar + "Fuel it!" chip ── -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="14dp">
+
+                    <ProgressBar
+                        android:id="@+id/progressTipJar"
+                        style="@android:style/Widget.ProgressBar.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="8dp"
+                        android:layout_weight="1"
+                        android:progressDrawable="@drawable/bg_tip_jar_progress"
+                        android:max="100" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFuelIt"
+                        style="@style/Widget.Material3Expressive.Button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="12dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/tip_jar_fuel_it_label"
+                        android:textColor="@color/mobile_card_text_primary"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif-bold"
+                        android:textAllCaps="false"
+                        app:backgroundTint="@color/mobile_glass_white_10"
+                        app:strokeColor="#6638BDF8"
+                        app:strokeWidth="1dp"
+                        app:rippleColor="#4038BDF8"
+                        app:cornerRadius="18dp"
+                        app:icon="@drawable/ic_coffee"
+                        app:iconGravity="textStart"
+                        app:iconPadding="4dp"
+                        app:iconTint="@color/mobile_icon_tint" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- ── Dismiss button overlaid top-right ── -->
+            <FrameLayout
+                android:id="@+id/btnDismissTipJar"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_btn_icon_frosted"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_close"
+                    app:tint="@color/mobile_icon_tint"
+                    android:contentDescription="@string/tip_jar_dismiss_cd" />
+
+            </FrameLayout>
+
+        </FrameLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION HEADING
+         ══════════════════════════════════════════════════ -->
+    <RelativeLayout
+        android:id="@+id/layoutSectionHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/margin_md"
+        android:layout_marginTop="@dimen/margin_md"
+        app:layout_constraintTop_toBottomOf="@id/cardTipJarProgress"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/storage_section_devices"
+                android:textColor="@color/mobile_text_primary"
+                android:textSize="22sp"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.01" />
+
+            <!-- Accent underline bar -->
+            <View
+                android:id="@+id/viewSectionUnderline"
+                android:layout_width="48dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_section_underline" />
+        </LinearLayout>
+
+        <!-- View Mode Toggle Container -->
+        <LinearLayout
+            android:id="@+id/layoutToggleViewMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_view_toggle_container"
+            android:padding="3dp">
+
+            <ImageView
+                android:id="@+id/btnToggleGrid"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_grid_view_custom"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@android:color/transparent"
+                app:tint="@color/mobile_text_secondary" />
+
+            <ImageView
+                android:id="@+id/btnToggleList"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_list_view_custom"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/bg_view_toggle_item_active"
+                app:tint="@color/ufm_on_primary" />
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <!-- ══════════════════════════════════════════════════
+         STORAGE LIST — wrapped in BlurTarget for live BlurView backdrop
+         ══════════════════════════════════════════════════ -->
+    <eightbitlab.com.blurview.BlurTarget
+        android:id="@+id/blurTargetStorage"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/layoutSectionHeader"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerStorage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="@dimen/margin_sm"
+            android:paddingBottom="@dimen/margin_xl"
+            tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_storage_card" />
+
+        <!-- Lazy-inflated mobile-only Custom Canvas container (reuses BlurTarget + floating dock) -->
+        <ViewStub
+            android:id="@+id/stubCustomCanvas"
+            android:inflatedId="@+id/customCanvasRoot"
+            android:layout="@layout/view_custom_canvas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </eightbitlab.com.blurview.BlurTarget>
+
+    <!-- Empty State — Lottie animation + label, shown when no storage volumes are found -->
+    <LinearLayout
+        android:id="@+id/layoutEmptyStorage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ViewStub
+            android:id="@+id/stubLottieEmptyStorage"
+            android:inflatedId="@+id/lottieEmptyStorage"
+            android:layout="@layout/view_lottie_empty_storage"
+            android:layout_width="160dp"
+            android:layout_height="160dp" />
+
+        <TextView
+            android:id="@+id/txtEmptyState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_sm"
+            android:text="@string/storage_no_storages"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="15sp"
+            android:textAlignment="center" />
+
+    </LinearLayout>
+
+    <!-- ══════════════════════════════════════════════════
+         FLOATING BOTTOM BAR (Dock - Mobile Only)
+         ══════════════════════════════════════════════════ -->
+    <za.kilowatch.ultimatefilemanager.ui.LiquidGlassBarView
+        android:id="@+id/cardFloatingBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp"
+        android:visibility="gone"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerFloatingBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:clipToPadding="false"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="10dp"
+            android:overScrollMode="always"
+            tools:listitem="@layout/item_floating_bar_tile" />
+
+        <za.kilowatch.ultimatefilemanager.ui.LiquidGlassLensOverlay
+            android:id="@+id/lensFloatingBar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </za.kilowatch.ultimatefilemanager.ui.LiquidGlassBarView>
+
+    <!-- New Warm Light Home Dashboard Overlay (non-picker mobile mode) -->
+    <androidx.compose.ui.platform.ComposeView
+        android:id="@+id/composeHomeDashboard"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
