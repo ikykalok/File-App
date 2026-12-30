@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -61,7 +62,7 @@ class OnlineStorageManagerActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
-        enableLightEdgeToEdge()
+        enableEdgeToEdge()
 
         setContent {
             FileManagerTheme {
@@ -328,7 +329,7 @@ private fun CloudStorageUnifiedScreen(
             CloudCatalogEntry("filen", "Filen", "Zero-knowledge cloud", R.drawable.ic_rclone, FmColors.CreamYellow),
             CloudCatalogEntry("drime", "Drime", "API token drive", R.drawable.ic_rclone, FmColors.BlushPink),
             CloudCatalogEntry("premiumizeme", "Premiumize.me", "Cloud & media storage", R.drawable.ic_rclone, FmColors.Mint),
-            CloudCatalogEntry("saf", "Other Providers", "Document & SAF drives", R.drawable.ic_saf, FmColors.SurfaceWarm)
+            CloudCatalogEntry("saf", "Other Providers", "Document & SAF drives", R.drawable.ic_saf, FmColors.SurfaceSubtle)
         )
     }
 
@@ -350,7 +351,7 @@ private fun CloudStorageUnifiedScreen(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .background(FmColors.Surface)
+                    .background(FmColors.SurfaceWhite)
                     .border(1.2.dp, FmColors.InkBorder, CircleShape)
                     .clickable(onClick = onBack),
                 contentAlignment = Alignment.Center
@@ -377,7 +378,7 @@ private fun CloudStorageUnifiedScreen(
                 modifier = Modifier
                     .size(38.dp)
                     .clip(CircleShape)
-                    .background(FmColors.Surface)
+                    .background(FmColors.SurfaceWhite)
                     .border(1.2.dp, FmColors.InkBorder, CircleShape)
                     .clickable { reloadAccounts() },
                 contentAlignment = Alignment.Center
@@ -431,7 +432,7 @@ private fun CloudStorageUnifiedScreen(
             if (accounts.isEmpty()) {
                 FmBorderedCard(
                     modifier = Modifier.fillMaxWidth(),
-                    containerColor = FmColors.HeroYellowSoft
+                    backgroundColor = FmColors.HeroYellowSoft
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
@@ -439,7 +440,7 @@ private fun CloudStorageUnifiedScreen(
                     ) {
                         FmPastelIconBox(
                             iconRes = R.drawable.ic_cloud,
-                            backgroundColor = FmColors.Surface
+                            backgroundColor = FmColors.SurfaceWhite
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
@@ -501,7 +502,7 @@ private fun CloudStorageUnifiedScreen(
                 ) {
                     FmPastelIconBox(
                         iconRes = R.drawable.ic_cloud,
-                        backgroundColor = FmColors.Surface,
+                        backgroundColor = FmColors.SurfaceWhite,
                         size = 44.dp
                     )
                     Spacer(modifier = Modifier.width(12.dp))
@@ -554,7 +555,7 @@ private fun CloudStorageUnifiedScreen(
                         Surface(
                             onClick = { launchProvider(entry.id) },
                             shape = RoundedCornerShape(16.dp),
-                            color = FmColors.Surface,
+                            color = FmColors.SurfaceWhite,
                             border = BorderStroke(1.2.dp, FmColors.InkBorder),
                             modifier = Modifier.weight(1f)
                         ) {
@@ -609,7 +610,7 @@ private fun CloudStorageUnifiedScreen(
         var newName by remember(target.id) { mutableStateOf(target.displayName.ifBlank { target.email }) }
         AlertDialog(
             onDismissRequest = { renameTarget = null },
-            containerColor = FmColors.Surface,
+            containerColor = FmColors.SurfaceWhite,
             title = {
                 Text(
                     text = "Rename Cloud Drive",
@@ -636,7 +637,7 @@ private fun CloudStorageUnifiedScreen(
                         }
                         renameTarget = null
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = FmColors.Ink, contentColor = FmColors.Surface)
+                    colors = ButtonDefaults.buttonColors(containerColor = FmColors.Ink, contentColor = FmColors.SurfaceWhite)
                 ) {
                     Text("Save")
                 }
@@ -652,7 +653,7 @@ private fun CloudStorageUnifiedScreen(
         val label = target.displayName.ifBlank { target.email }.ifBlank { target.provider.getFriendlyName(context) }
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
-            containerColor = FmColors.Surface,
+            containerColor = FmColors.SurfaceWhite,
             title = {
                 Text(
                     text = "Disconnect \"$label\"?",
@@ -679,7 +680,7 @@ private fun CloudStorageUnifiedScreen(
                         accounts = repo.getAll()
                         deleteTarget = null
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = FmColors.DangerRed, contentColor = Color.White)
+                    colors = ButtonDefaults.buttonColors(containerColor = FmColors.RedDanger, contentColor = Color.White)
                 ) {
                     Text("Disconnect")
                 }
@@ -707,7 +708,7 @@ private fun CloudStorageUnifiedScreen(
         }
         AlertDialog(
             onDismissRequest = { oauthSetupProvider = null },
-            containerColor = FmColors.Surface,
+            containerColor = FmColors.SurfaceWhite,
             title = {
                 Text(
                     text = if (isGDrive) "Google Drive OAuth Client" else "Dropbox App Key",
@@ -758,7 +759,7 @@ private fun CloudStorageUnifiedScreen(
                             context.startActivity(Intent(context, DropboxManualCodeAuthActivity::class.java))
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = FmColors.Ink, contentColor = FmColors.Surface)
+                    colors = ButtonDefaults.buttonColors(containerColor = FmColors.Ink, contentColor = FmColors.SurfaceWhite)
                 ) {
                     Text("Continue")
                 }
@@ -860,7 +861,7 @@ private fun ConnectedCloudAccountRow(
             DropdownMenu(
                 expanded = menuExpanded,
                 onDismissRequest = { menuExpanded = false },
-                containerColor = FmColors.Surface
+                modifier = Modifier.background(FmColors.SurfaceWhite)
             ) {
                 DropdownMenuItem(
                     text = { Text("Open", fontFamily = FmDisplayFontFamily, color = FmColors.Ink) },
@@ -912,7 +913,7 @@ private fun ConnectedCloudAccountRow(
                     }
                 )
                 DropdownMenuItem(
-                    text = { Text("Disconnect", fontFamily = FmDisplayFontFamily, color = FmColors.DangerRed) },
+                    text = { Text("Disconnect", fontFamily = FmDisplayFontFamily, color = FmColors.RedDanger) },
                     onClick = {
                         menuExpanded = false
                         onDisconnect()

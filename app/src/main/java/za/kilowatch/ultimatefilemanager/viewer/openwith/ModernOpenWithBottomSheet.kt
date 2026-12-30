@@ -286,7 +286,7 @@ object ModernOpenWithBottomSheet {
                 }
                 FmBorderedCard(
                     modifier = Modifier.fillMaxWidth(),
-                    containerColor = FmColors.Surface
+                    backgroundColor = FmColors.SurfaceWhite
                 ) {
                     Row(
                         modifier = Modifier.padding(14.dp),
@@ -398,7 +398,7 @@ object ModernOpenWithBottomSheet {
                                 title = context.getString(R.string.open_with_system_chooser),
                                 subtitle = "Ask Android to pick an installed app",
                                 iconRes = R.drawable.ic_apps,
-                                iconBoxBg = FmColors.SurfaceWarm,
+                                iconBoxBg = FmColors.SurfaceSubtle,
                                 onClick = {
                                     onDismiss()
                                     onOpenExternalDefault(false)
@@ -433,7 +433,7 @@ object ModernOpenWithBottomSheet {
                                     } else {
                                         FmPastelIconBox(
                                             iconRes = R.drawable.ic_apps,
-                                            backgroundColor = FmColors.SurfaceWarm,
+                                            backgroundColor = FmColors.SurfaceSubtle,
                                             size = 36.dp,
                                             iconSize = 18.dp
                                         )
@@ -498,7 +498,7 @@ object ModernOpenWithBottomSheet {
                         onClick = { executeSelection(rememberChoice = false) },
                         enabled = selectedChoice != null,
                         shape = RoundedCornerShape(50),
-                        color = FmColors.Surface,
+                        color = FmColors.SurfaceWhite,
                         border = BorderStroke(1.2.dp, FmColors.InkBorder),
                         modifier = Modifier.weight(1f)
                     ) {
@@ -516,7 +516,7 @@ object ModernOpenWithBottomSheet {
                         onClick = { executeSelection(rememberChoice = true) },
                         enabled = canRemember,
                         shape = RoundedCornerShape(50),
-                        color = if (canRemember) FmColors.Ink else FmColors.SurfaceWarm,
+                        color = if (canRemember) FmColors.Ink else FmColors.SurfaceSubtle,
                         border = BorderStroke(1.2.dp, FmColors.InkBorder),
                         modifier = Modifier.weight(1f)
                     ) {
@@ -525,7 +525,7 @@ object ModernOpenWithBottomSheet {
                             fontFamily = FmDisplayFontFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
-                            color = if (canRemember) FmColors.Surface else FmColors.SecondaryText,
+                            color = if (canRemember) FmColors.SurfaceWhite else FmColors.SecondaryText,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.padding(vertical = 13.dp)
                         )

@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Build
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.drinkless.tdlib.Client
 import org.drinkless.tdlib.TdApi
 import org.json.JSONArray
@@ -104,7 +106,7 @@ class Tele2DriveEngine private constructor(
     }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val indexMutex = kotlinx.coroutines.sync.Mutex()
+    private val indexMutex = Mutex()
     private val clientInitLock = Any()
 
     @Volatile
@@ -294,22 +296,21 @@ class Tele2DriveEngine private constructor(
         val cur = authState.value
         if (cur is Tele2DriveAuthState.Ready) return cur
         return withTimeout(timeoutMs) {
-            authState.filter {
-                it is Tele2DriveAuthState.Ready ||
-                    it is Tele2DriveAuthState.WaitingPhone ||
-                    it is Tele2DriveAuthState.WaitingQr ||
-                    it is Tele2DriveAuthState.WaitingCode ||
-                    it is Tele2DriveAuthState.WaitingPassword ||
-                    it is Tele2DriveAuthState.WaitingApiKeys ||
-                    it is Tele2DriveAuthState.Error ||
-                    it is Tele2DriveAuthState.LoggedOut
-            }.first().let { state ->
-                when (state) {
-                    is Tele2DriveAuthState.Ready -> state
-                    is Tele2DriveAuthState.Error -> throw IOException(state.message)
-                    is Tele2DriveAuthState.WaitingApiKeys -> throw IOException("Telegram API ID/Hash required")
-                    else -> throw IOException("Telegram session is not signed in. Please sign in from Cloud Storage.")
-                }
+            val state = authState.first { s ->
+                s is Tele2DriveAuthState.Ready ||
+                    s is Tele2DriveAuthState.WaitingPhone ||
+                    s is Tele2DriveAuthState.WaitingQr ||
+                    s is Tele2DriveAuthState.WaitingCode ||
+                    s is Tele2DriveAuthState.WaitingPassword ||
+                    s is Tele2DriveAuthState.WaitingApiKeys ||
+                    s is Tele2DriveAuthState.Error ||
+                    s is Tele2DriveAuthState.LoggedOut
+            }
+            when (state) {
+                is Tele2DriveAuthState.Ready -> state
+                is Tele2DriveAuthState.Error -> throw IOException(state.message)
+                is Tele2DriveAuthState.WaitingApiKeys -> throw IOException("Telegram API ID/Hash required")
+                else -> throw IOException("Telegram session is not signed in. Please sign in from Cloud Storage.")
             }
         }
     }
@@ -395,7 +396,7 @@ class Tele2DriveEngine private constructor(
 
     fun isEncryptionUnlocked(): Boolean = unlockedMasterKey != null
 
-    suspend fun enableEncryption(password: String) = withContext(Dispatchers.IO) {
+    suspend fun enableEncryption(password: String): Unit = withContext(Dispatchers.IO) {
         val state = ensureReadyAndSynced(forceRemoteSync = false)
         val (masterKey, pkg) = Tele2DriveCrypto.generateMasterKeyPackage(password)
         val json = pkg.toJson()

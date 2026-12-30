@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -60,7 +61,7 @@ class Tele2DriveSetupActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
-        enableLightEdgeToEdge()
+        enableEdgeToEdge()
 
         val accountId = intent.getStringExtra(EXTRA_ACCOUNT_ID)?.takeIf { it.isNotBlank() }
             ?: "t2d_${UUID.randomUUID().toString().replace("-", "").take(10)}"
@@ -151,7 +152,7 @@ private fun Tele2DriveSetupScreen(
                     Surface(
                         onClick = { editingApiKeys = true },
                         shape = RoundedCornerShape(50),
-                        color = FmColors.Surface,
+                        color = FmColors.SurfaceWhite,
                         border = BorderStroke(1.2.dp, FmColors.InkBorder)
                     ) {
                         Text(
@@ -204,7 +205,7 @@ private fun Tele2DriveSetupScreen(
                         text = err,
                         fontFamily = FmDisplayFontFamily,
                         fontSize = 13.sp,
-                        color = FmColors.DangerRed,
+                        color = FmColors.RedDanger,
                         modifier = Modifier.padding(12.dp)
                     )
                 }
@@ -214,7 +215,7 @@ private fun Tele2DriveSetupScreen(
                 // Step 1: API ID & API Hash
                 FmBorderedCard(
                     modifier = Modifier.fillMaxWidth(),
-                    containerColor = FmColors.Sky
+                    backgroundColor = FmColors.Sky
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp),
@@ -315,7 +316,7 @@ private fun Tele2DriveSetupScreen(
                                 fontFamily = FmDisplayFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp,
-                                color = FmColors.Surface,
+                                color = FmColors.SurfaceWhite,
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier.padding(vertical = 14.dp)
                             )
@@ -346,7 +347,7 @@ private fun Tele2DriveSetupScreen(
                                 }
                             },
                             shape = RoundedCornerShape(50),
-                            color = if (active) FmColors.HeroYellow else FmColors.Surface,
+                            color = if (active) FmColors.HeroYellow else FmColors.SurfaceWhite,
                             border = BorderStroke(1.2.dp, FmColors.InkBorder),
                             modifier = Modifier.weight(1f)
                         ) {
@@ -442,7 +443,7 @@ private fun Tele2DriveSetupScreen(
                                             Toast.makeText(context, "Login link copied", Toast.LENGTH_SHORT).show()
                                         },
                                         shape = RoundedCornerShape(50),
-                                        color = FmColors.SurfaceWarm,
+                                        color = FmColors.SurfaceSubtle,
                                         border = BorderStroke(1.2.dp, FmColors.InkBorder),
                                         modifier = Modifier.weight(1f)
                                     ) {
@@ -493,7 +494,7 @@ private fun Tele2DriveSetupScreen(
                                         fontFamily = FmDisplayFontFamily,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 14.sp,
-                                        color = FmColors.Surface,
+                                        color = FmColors.SurfaceWhite,
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier.padding(vertical = 13.dp)
                                     )
@@ -534,7 +535,7 @@ private fun Tele2DriveSetupScreen(
                                         fontFamily = FmDisplayFontFamily,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 14.sp,
-                                        color = FmColors.Surface,
+                                        color = FmColors.SurfaceWhite,
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier.padding(vertical = 13.dp)
                                     )
@@ -578,7 +579,7 @@ private fun Tele2DriveSetupScreen(
                                         fontFamily = FmDisplayFontFamily,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 14.sp,
-                                        color = FmColors.Surface,
+                                        color = FmColors.SurfaceWhite,
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier.padding(vertical = 13.dp)
                                     )
@@ -588,7 +589,7 @@ private fun Tele2DriveSetupScreen(
                                 Text(
                                     text = s.message,
                                     fontFamily = FmDisplayFontFamily,
-                                    color = FmColors.DangerRed,
+                                    color = FmColors.RedDanger,
                                     textAlign = TextAlign.Center
                                 )
                                 Surface(

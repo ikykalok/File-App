@@ -7,6 +7,7 @@ import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -47,7 +48,7 @@ class Tele2DriveManageActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
-        enableLightEdgeToEdge()
+        enableEdgeToEdge()
 
         val accountId = intent.getStringExtra(EXTRA_ACCOUNT_ID).orEmpty()
         if (accountId.isBlank()) {
@@ -150,7 +151,7 @@ private fun Tele2DriveManageScreen(
                         }
                     },
                     shape = RoundedCornerShape(50),
-                    color = FmColors.Surface,
+                    color = FmColors.SurfaceWhite,
                     border = BorderStroke(1.2.dp, FmColors.InkBorder)
                 ) {
                     Text(
@@ -202,7 +203,7 @@ private fun Tele2DriveManageScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    FmPastelIconBox(iconRes = R.drawable.ic_folder, backgroundColor = FmColors.Surface)
+                    FmPastelIconBox(iconRes = R.drawable.ic_folder, backgroundColor = FmColors.SurfaceWhite)
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -374,7 +375,7 @@ private fun Tele2DriveManageScreen(
                                         fontFamily = FmDisplayFontFamily,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 10.5.sp,
-                                        color = if (rec.status == Tele2DriveTransferStatus.FAILED) FmColors.DangerRed else FmColors.Ink,
+                                        color = if (rec.status == Tele2DriveTransferStatus.FAILED) FmColors.RedDanger else FmColors.Ink,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                     )
                                 }
@@ -384,7 +385,7 @@ private fun Tele2DriveManageScreen(
                                     progress = { (rec.bytesDone.toFloat() / rec.bytesTotal.toFloat()).coerceIn(0f, 1f) },
                                     modifier = Modifier.fillMaxWidth().height(6.dp),
                                     color = FmColors.Ink,
-                                    trackColor = FmColors.SurfaceWarm
+                                    trackColor = FmColors.SurfaceSubtle
                                 )
                                 Text(
                                     text = "${Formatter.formatFileSize(context, rec.bytesDone)} / ${Formatter.formatFileSize(context, rec.bytesTotal)}",
@@ -398,7 +399,7 @@ private fun Tele2DriveManageScreen(
                                     text = rec.errorMessage ?: "Transfer failed",
                                     fontFamily = FmDisplayFontFamily,
                                     fontSize = 12.sp,
-                                    color = FmColors.DangerRed
+                                    color = FmColors.RedDanger
                                 )
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     if (rec.localPath != null) {
@@ -421,7 +422,7 @@ private fun Tele2DriveManageScreen(
                                     Surface(
                                         onClick = { engine.dismissTransfer(rec.id) },
                                         shape = RoundedCornerShape(50),
-                                        color = FmColors.Surface,
+                                        color = FmColors.SurfaceWhite,
                                         border = BorderStroke(1.dp, FmColors.InkBorder)
                                     ) {
                                         Text(
@@ -476,7 +477,7 @@ private fun Tele2DriveManageScreen(
         var busy by remember { mutableStateOf(false) }
         AlertDialog(
             onDismissRequest = { if (!busy) showEncryptDialog = false },
-            containerColor = FmColors.Surface,
+            containerColor = FmColors.SurfaceWhite,
             title = {
                 Text(
                     text = if (encryptionConfigured) "Unlock Encryption" else "Set Encryption Password",
@@ -527,7 +528,7 @@ private fun Tele2DriveManageScreen(
                             busy = false
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = FmColors.Ink, contentColor = FmColors.Surface)
+                    colors = ButtonDefaults.buttonColors(containerColor = FmColors.Ink, contentColor = FmColors.SurfaceWhite)
                 ) {
                     Text(if (busy) "Working…" else "Confirm")
                 }
@@ -545,7 +546,7 @@ private fun Tele2DriveManageScreen(
         var importing by remember { mutableStateOf(false) }
         AlertDialog(
             onDismissRequest = { if (!importing) showImportDialog = false },
-            containerColor = FmColors.Surface,
+            containerColor = FmColors.SurfaceWhite,
             title = {
                 Text(
                     text = "Import Telegram Chat Media",
@@ -602,7 +603,7 @@ private fun Tele2DriveManageScreen(
                             showImportDialog = false
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = FmColors.Ink, contentColor = FmColors.Surface)
+                    colors = ButtonDefaults.buttonColors(containerColor = FmColors.Ink, contentColor = FmColors.SurfaceWhite)
                 ) {
                     Text(if (importing) "Importing…" else "Import")
                 }
