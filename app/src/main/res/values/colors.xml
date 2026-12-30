@@ -291,4 +291,12 @@
     <color name="viewer_btn_move_light_red">#EF5350</color>
     <color name="viewer_btn_copy_green">#4CAF50</color>
 
+    <!-- Warm Light Design System XML Tokens -->
+    <color name="fm_canvas">#FFFAF7F2</color>
+    <color name="fm_surface">#FFFFFFFF</color>
+    <color name="fm_surface_warm">#FFF4EFE6</color>
+    <color name="fm_ink">#FF181715</color>
+    <color name="fm_divider">#FFE4DDD0</color>
+    <color name="storage_hero_bg">#FFFFF199</color>
+
 </resources>
