@@ -34,7 +34,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -73,7 +73,7 @@ jobs:
           echo "keystore_path=${KEYSTORE_FILE}" >> "$GITHUB_OUTPUT"
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -83,7 +83,7 @@ jobs:
           set -euo pipefail
           SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$SDKMANAGER" ]; then
-            SDKMANAGER=$(find "${ANDROID_HOME}/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)
+            SDKMANAGER=$(find "${ANDROID_HOME}/cmdline-tools" -name sdkmanager -type f 2>/dev/null | awk 'NR==1{print; exit}' || true)
           fi
           if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
             echo "::error::sdkmanager not found under ${ANDROID_HOME}"
@@ -101,10 +101,13 @@ jobs:
             "cmake;3.31.6"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-cleanup: always
 
       - name: Ensure Unix permissions on scripts
         run: |
+          sed -i 's/\r$//' ./gradlew ./scripts/extract_release_notes.sh
           chmod +x ./gradlew ./scripts/extract_release_notes.sh
 
       - name: Resolve release version metadata
@@ -148,27 +151,28 @@ jobs:
         id: verify
         run: |
           set -euo pipefail
-          RAW_APK=$(find app/build/outputs/apk/foss/release -maxdepth 1 -type f -name '*.apk' ! -name '*unsigned*' | sort | awk 'NR==1{print}')
+          RAW_APK=$(find app/build/outputs/apk/foss/release -maxdepth 1 -type f -name '*.apk' ! -name '*unsigned*' ! -name '*unaligned*' | sort | awk 'NR==1{print; exit}')
           if [ -z "$RAW_APK" ] || [ ! -s "$RAW_APK" ]; then
             echo "::error::Signed release APK was not produced in app/build/outputs/apk/foss/release/"
             ls -la app/build/outputs/apk/foss/release/ || true
             exit 1
           fi
 
-          APKSIGNER=$(find "${ANDROID_HOME}/build-tools" -name apksigner -type f | sort -V | tail -n 1 || true)
-          AAPT2=$(find "${ANDROID_HOME}/build-tools" -name aapt2 -type f | sort -V | tail -n 1 || true)
+          APKSIGNER=$(find "${ANDROID_HOME}/build-tools" -name apksigner -type f | sort -V | awk 'END{print}' || true)
+          AAPT2=$(find "${ANDROID_HOME}/build-tools" -name aapt2 -type f | sort -V | awk 'END{print}' || true)
           [ -x "$APKSIGNER" ] || { echo "::error::apksigner not found"; exit 1; }
 
           "$APKSIGNER" verify --verbose --print-certs "$RAW_APK"
 
           if [ -x "$AAPT2" ]; then
-            BADGING=$("$AAPT2" dump badging "$RAW_APK")
-            printf '%s\n' "$BADGING" | awk 'NR<=15'
-            printf '%s\n' "$BADGING" | grep -q "name='com.ikykalok.File'" || {
+            BADGING_FILE="${RUNNER_TEMP}/badging.txt"
+            "$AAPT2" dump badging "$RAW_APK" > "$BADGING_FILE"
+            head -n 15 "$BADGING_FILE"
+            grep -Fq "name='com.ikykalok.File'" "$BADGING_FILE" || {
               echo "::error::APK package ID does not match com.ikykalok.File!"
               exit 1
             }
-            printf '%s\n' "$BADGING" | grep -qE "application-label(:[a-zA-Z0-9_-]+)?:'File Manager'" || {
+            grep -Eq "application-label(:[a-zA-Z0-9_-]+)?:'File Manager'" "$BADGING_FILE" || {
               echo "::error::APK application label does not match File Manager!"
               exit 1
             }
@@ -199,20 +203,33 @@ jobs:
           NOTES="${RUNNER_TEMP}/release_notes.md"
           APK="${{ steps.verify.outputs.staged_apk }}"
 
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Updating existing release ${TAG}..."
-            gh release edit "$TAG" --title "$TITLE" --notes-file "$NOTES"
-            gh release upload "$TAG" "$APK" --clobber
-          else
-            echo "Creating new release ${TAG}..."
-            gh release create "$TAG" "$APK" \
-              --title "$TITLE" \
-              --notes-file "$NOTES" \
-              --target "$GITHUB_SHA"
-          fi
+          publish_release() {
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              echo "Updating existing release ${TAG}..."
+              gh release edit "$TAG" --title "$TITLE" --notes-file "$NOTES"
+              gh release upload "$TAG" "$APK" --clobber
+            else
+              echo "Creating new release ${TAG}..."
+              gh release create "$TAG" "$APK" \
+                --title "$TITLE" \
+                --notes-file "$NOTES" \
+                --target "$GITHUB_SHA"
+            fi
+          }
+
+          attempt=1
+          until publish_release; do
+            if [ "$attempt" -ge 3 ]; then
+              echo "::error::Failed to publish GitHub Release after 3 attempts"
+              exit 1
+            fi
+            echo "Release upload failed (attempt ${attempt}/3), retrying in 10s..."
+            attempt=$((attempt + 1))
+            sleep 10
+          done
 
       - name: Upload signed APK as workflow artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: File-Manager-v${{ steps.version.outputs.version_name }}
           path: ${{ steps.verify.outputs.staged_apk }}

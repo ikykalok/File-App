@@ -509,8 +509,20 @@
 
 # ── TDLib / Tele2Drive Telegram Cloud Engine ────────────────────────────────
 -keep class org.drinkless.tdlib.** { *; }
+-keepclassmembers class org.drinkless.tdlib.** { *; }
 -dontwarn org.drinkless.tdlib.**
+-keep class io.github.tdlib.** { *; }
+-dontwarn io.github.tdlib.**
 -keep class za.kilowatch.ultimatefilemanager.network.tele2drive.** { *; }
+-keepclassmembers class za.kilowatch.ultimatefilemanager.network.tele2drive.** { *; }
+
+# ── Restored FOSS Cloud & OAuth Models ──────────────────────────────────────
+-keep class za.kilowatch.ultimatefilemanager.network.CloudOAuthConfigStore { *; }
+-keep class za.kilowatch.ultimatefilemanager.network.OnlineStorage { *; }
+-keep class za.kilowatch.ultimatefilemanager.network.OnlineStorageProvider { *; }
+-keep class za.kilowatch.ultimatefilemanager.network.NetworkShare { *; }
+-dontwarn com.google.android.gms.**
+-dontwarn com.microsoft.identity.**
 
 
 

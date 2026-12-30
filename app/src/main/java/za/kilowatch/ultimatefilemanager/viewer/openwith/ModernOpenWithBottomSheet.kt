@@ -118,6 +118,10 @@ object ModernOpenWithBottomSheet {
                                 onOpenExternalDefault(remember)
                             }
                         },
+                        onOpenExternalDefault = { remember ->
+                            dialog.dismiss()
+                            onOpenExternalDefault(remember)
+                        },
                         onOpenAs = {
                             dialog.dismiss()
                             if (activity is FragmentActivity) {
@@ -154,6 +158,7 @@ object ModernOpenWithBottomSheet {
         onDismiss: () -> Unit,
         onLaunchBuiltIn: (DefaultOpenManager.Action, Boolean) -> Unit,
         onLaunchExternal: (OpenWithTarget, Uri?, String, Boolean) -> Unit,
+        onOpenExternalDefault: (Boolean) -> Unit,
         onOpenAs: () -> Unit
     ) {
         val context = LocalContext.current
