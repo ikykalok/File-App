@@ -5,6 +5,23 @@ All notable changes to **Ultimate File Manager Pro (FOSS Edition)** are document
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] — 2026-12-30
+
+### Added
+- Native Kotlin + TDLib (`io.github.tdlib-android:core:0.1.7`) implementation of **Telegram Drive (Tele2Drive)** under Cloud Storage (`network/tele2drive/*`): multi-account isolated sessions, encrypted `api_id`/`api_hash`, QR code + Phone/OTP/2FA sign-in, private `Tele2Drive` channel + pinned `teledisco-indice.json` 3-way merge sync, folder-to-channel mapping, 1900 MiB multi-part chunked upload & sparse range streaming, optional scrypt + AES-256-CTR encryption, Telegram chat media import, `FLOOD_WAIT` retry gate, and persistent Failed/Retry Transfers UI.
+- Restored pure-HTTP **Google Drive**, **OneDrive**, **Dropbox**, and **Box** connectors in `foss` flavor plus optional encrypted custom OAuth credential helper (`CloudOAuthConfigStore`).
+- Added automatic high-refresh-rate (90Hz/120Hz) display mode selection in `UfmApplication`.
+- Built **ModernOpenWithBottomSheet** replacing legacy emoji "Open With" dialogs with Built-in viewer cards, async `OpenWithResolver` Other Apps list, inline "Open As..." trigger, and `Just once` / `Always` pills.
+
+### Changed
+- Unified Cloud Storage (`OnlineStorageManagerActivity`) into one warm Light Theme screen displaying both **Connected Accounts** and **Add Cloud Storage** (all 15+ providers) without black circular buttons.
+- Changed default cold-start screen (`DefaultStartScreenPreferenceManager`) from Last Opened to **Home Screen**, and wired the Home **Main storage** card to open Internal Storage directly (with a removable SD/OTG strip shown when mounted).
+- Simplified Storage Analyzer UI (`activity_storage_analyzer.xml`, `fragment_analyzer_overview.xml`) with warm yellow usage hero card and crisp bordered cards.
+- Replaced shrunken launcher icons with full-size, uncropped adaptive & legacy assets matching the attached icon.
+
+### Fixed
+- Fixed global dark-circle top-navigation and dark-text-on-dark-button contrast bugs (`bg_icon_circle_accent`, `btn_save_text_color`, `bg_bottom_sheet_glass`, `dialog_open_with`, `activity_slideshow`, `activity_network_share_manager`, `activity_online_storage_manager`).
+
 ## [1.0.0] — 2026-12-26
 
 ### Added

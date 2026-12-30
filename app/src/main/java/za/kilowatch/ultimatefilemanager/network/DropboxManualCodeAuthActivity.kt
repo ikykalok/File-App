@@ -100,7 +100,7 @@ class DropboxManualCodeAuthActivity : AppCompatActivity() {
             codeVerifier = generateCodeVerifier()
         }
         val codeChallenge = generateCodeChallenge(codeVerifier)
-        val clientId = BuildConfig.DROPBOX_APP_KEY
+        val clientId = CloudOAuthConfigStore.getDropboxAppKey(applicationContext)
 
         val authUri = Uri.parse("https://www.dropbox.com/oauth2/authorize").buildUpon()
             .appendQueryParameter("client_id",             clientId)
@@ -167,13 +167,15 @@ class DropboxManualCodeAuthActivity : AppCompatActivity() {
     }
 
     private suspend fun exchangeCode(code: String): JsonObject = withContext(Dispatchers.IO) {
-        val formParams = mapOf(
-            "code" to code,
-            "client_id" to BuildConfig.DROPBOX_APP_KEY,
-            "client_secret" to BuildConfig.DROPBOX_APP_SECRET,
-            "grant_type" to "authorization_code",
-            "code_verifier" to codeVerifier
-        )
+        val cid = CloudOAuthConfigStore.getDropboxAppKey(applicationContext)
+        val csec = CloudOAuthConfigStore.getDropboxAppSecret(applicationContext)
+        val formParams = buildMap {
+            put("code", code)
+            put("client_id", cid)
+            if (csec.isNotBlank()) put("client_secret", csec)
+            put("grant_type", "authorization_code")
+            put("code_verifier", codeVerifier)
+        }
         val response = UfmHttpClient.postFormSync(
             "https://api.dropboxapi.com/oauth2/token",
             headers = emptyMap(),

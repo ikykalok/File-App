@@ -3841,7 +3841,11 @@ class NetworkBrowserActivity : AppCompatActivity() {
                         ShareType.GOOGLE_DRIVE -> GoogleDriveShareClient.listFiles(share, targetPath)
                         ShareType.DROPBOX -> DropboxShareClient.listFiles(share, targetPath)
                         ShareType.AWS_S3, ShareType.IDRIVE_E2 -> S3ShareClient.listFiles(share, targetPath)
-                        ShareType.WEBDAV                      -> WebDavShareClient.listFiles(share, targetPath)
+                        ShareType.WEBDAV -> if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+                            za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.listFiles(share, targetPath, forceRefresh = forceReload)
+                        } else {
+                            WebDavShareClient.listFiles(share, targetPath)
+                        }
                         ShareType.NFS                         -> NfsShareClient.listFiles(share, targetPath)
                         ShareType.DLNA                        -> DlnaShareClient.listFiles(share, targetPath)
                     }

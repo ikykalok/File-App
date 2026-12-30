@@ -763,15 +763,16 @@ object UfmFileSystemBridge {
                 OnlineStorageProvider.DROPBOX      -> storage.email
                 OnlineStorageProvider.AWS_S3,
                 OnlineStorageProvider.IDRIVE_E2    -> storage.s3Endpoint ?: ""
-                OnlineStorageProvider.WEBDAV        -> storage.webDavUrl ?: ""
-                OnlineStorageProvider.RCLONE        -> RCloneShareClient.RCLONE_HOST_MARKER
+                OnlineStorageProvider.WEBDAV         -> storage.webDavUrl ?: ""
+                OnlineStorageProvider.RCLONE         -> RCloneShareClient.RCLONE_HOST_MARKER
+                OnlineStorageProvider.TELEGRAM_DRIVE -> za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.TELE2DRIVE_HOST_MARKER
             },
             domain     = storage.s3Bucket ?: "",
             remotePath = storage.s3Region ?: "",
             username   = when (storage.provider) {
-                // Use storage.id as the rclone remote name — matches the section key
-                // in the encrypted config and launchRCloneBrowse/ensureRemoteCreated.
-                OnlineStorageProvider.RCLONE -> storage.id
+                // Use storage.id as the rclone / Tele2Drive remote key
+                OnlineStorageProvider.RCLONE,
+                OnlineStorageProvider.TELEGRAM_DRIVE -> storage.id
                 else -> when {
                     storage.isWebDavProvider -> storage.webDavUsername ?: ""
                     else                     -> storage.s3AccessKey ?: ""
@@ -782,13 +783,14 @@ object UfmFileSystemBridge {
                 else                     -> storage.s3SecretKey ?: ""
             },
             type = when (storage.provider) {
-                OnlineStorageProvider.GOOGLE_DRIVE -> ShareType.GOOGLE_DRIVE
-                OnlineStorageProvider.ONEDRIVE     -> ShareType.ONEDRIVE
-                OnlineStorageProvider.DROPBOX      -> ShareType.DROPBOX
-                OnlineStorageProvider.AWS_S3       -> ShareType.AWS_S3
-                OnlineStorageProvider.IDRIVE_E2    -> ShareType.IDRIVE_E2
-                OnlineStorageProvider.WEBDAV       -> ShareType.WEBDAV
-                OnlineStorageProvider.RCLONE       -> ShareType.WEBDAV
+                OnlineStorageProvider.GOOGLE_DRIVE   -> ShareType.GOOGLE_DRIVE
+                OnlineStorageProvider.ONEDRIVE       -> ShareType.ONEDRIVE
+                OnlineStorageProvider.DROPBOX        -> ShareType.DROPBOX
+                OnlineStorageProvider.AWS_S3         -> ShareType.AWS_S3
+                OnlineStorageProvider.IDRIVE_E2      -> ShareType.IDRIVE_E2
+                OnlineStorageProvider.WEBDAV         -> ShareType.WEBDAV
+                OnlineStorageProvider.RCLONE         -> ShareType.WEBDAV
+                OnlineStorageProvider.TELEGRAM_DRIVE -> ShareType.WEBDAV
             }
         )
     }

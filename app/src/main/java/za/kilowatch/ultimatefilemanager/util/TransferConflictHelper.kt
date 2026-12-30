@@ -610,8 +610,25 @@ object TransferConflictHelper {
                         if (effectiveDestShare.type == ShareType.ONEDRIVE ||
                             effectiveDestShare.type == ShareType.GOOGLE_DRIVE ||
                             effectiveDestShare.type == ShareType.DROPBOX ||
-                            za.kilowatch.ultimatefilemanager.network.RCloneShareClient.isRCloneShare(effectiveDestShare)) {
-                            if (za.kilowatch.ultimatefilemanager.network.RCloneShareClient.isRCloneShare(effectiveDestShare)) {
+                            za.kilowatch.ultimatefilemanager.network.RCloneShareClient.isRCloneShare(effectiveDestShare) ||
+                            za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(effectiveDestShare)) {
+                            if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(effectiveDestShare)) {
+                                val accountId = effectiveDestShare.username.ifBlank { effectiveDestShare.id }
+                                withContext(Dispatchers.IO) {
+                                    FileInputStream(actualSrc).use { inp ->
+                                        za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveEngine
+                                            .getInstance(ctx, accountId)
+                                            .uploadFromStream(
+                                                remotePath = tmpPath,
+                                                inputStream = inp,
+                                                totalSize = effectiveSourceSize,
+                                                sourceLocalPathHint = actualSrc.absolutePath
+                                            ) { copied ->
+                                                onProgress?.invoke(copied, effectiveSourceSize)
+                                            }
+                                    }
+                                }
+                            } else if (za.kilowatch.ultimatefilemanager.network.RCloneShareClient.isRCloneShare(effectiveDestShare)) {
                                 // rclone: stream via operations/copyfile with real-time core/stats progress
                                 za.kilowatch.ultimatefilemanager.network.RCloneShareClient.uploadWithProgress(
                                     effectiveDestShare, actualSrc, tmpPath, effectiveSourceSize, onProgress
@@ -1709,6 +1726,11 @@ object TransferConflictHelper {
      */
     suspend fun getRemoteFileSize(share: NetworkShare, remotePath: String): Long {
         return try {
+            if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+                return withContext(Dispatchers.IO) {
+                    za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.getFileSizeSync(share, remotePath)
+                }
+            }
             // RClone: use dedicated operations/stat endpoint
             if (za.kilowatch.ultimatefilemanager.network.RCloneShareClient.isRCloneShare(share)) {
                 val size = withContext(Dispatchers.IO) {

@@ -136,8 +136,9 @@ class GoogleDriveDeviceCodeAuthActivity : AppCompatActivity() {
     }
 
     private suspend fun fetchDeviceCode(): JsonObject = withContext(Dispatchers.IO) {
+        val cid = CloudOAuthConfigStore.getGoogleDriveClientId(applicationContext)
         val formParams = mapOf(
-            "client_id" to za.kilowatch.ultimatefilemanager.BuildConfig.GOOGLE_DRIVE_TV_CLIENT_ID,
+            "client_id" to cid,
             "scope" to "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email"
         )
         val response = UfmHttpClient.postFormSync(
@@ -208,12 +209,14 @@ class GoogleDriveDeviceCodeAuthActivity : AppCompatActivity() {
     }
 
     private suspend fun pollForToken(deviceCode: String): JsonObject? = withContext(Dispatchers.IO) {
-        val formParams = mapOf(
-            "grant_type" to "urn:ietf:params:oauth:grant-type:device_code",
-            "client_id" to za.kilowatch.ultimatefilemanager.BuildConfig.GOOGLE_DRIVE_TV_CLIENT_ID,
-            "client_secret" to za.kilowatch.ultimatefilemanager.BuildConfig.GOOGLE_DRIVE_TV_CLIENT_SECRET,
-            "device_code" to deviceCode
-        )
+        val cid = CloudOAuthConfigStore.getGoogleDriveClientId(applicationContext)
+        val csec = CloudOAuthConfigStore.getGoogleDriveClientSecret(applicationContext)
+        val formParams = buildMap {
+            put("grant_type", "urn:ietf:params:oauth:grant-type:device_code")
+            put("client_id", cid)
+            if (csec.isNotBlank()) put("client_secret", csec)
+            put("device_code", deviceCode)
+        }
         val response = UfmHttpClient.postFormSync(
             "https://oauth2.googleapis.com/token",
             headers = emptyMap(),

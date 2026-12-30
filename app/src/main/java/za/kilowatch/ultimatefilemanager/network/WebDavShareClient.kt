@@ -59,6 +59,12 @@ object WebDavShareClient {
     }
 
     suspend fun verifyConnection(share: NetworkShare) = withContext(Dispatchers.IO) {
+        if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+            if (!za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.testConnection(share)) {
+                throw IOException("Telegram Drive connection failed")
+            }
+            return@withContext
+        }
         if (RCloneShareClient.isRCloneShare(share)) {
             if (!RCloneShareClient.testConnection(share)) {
                 throw IOException("RClone connection failed")
@@ -74,6 +80,9 @@ object WebDavShareClient {
     }
 
     suspend fun testConnection(share: NetworkShare): Boolean = withContext(Dispatchers.IO) {
+        if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+            return@withContext za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.testConnection(share)
+        }
         if (RCloneShareClient.isRCloneShare(share)) return@withContext RCloneShareClient.testConnection(share)
         try {
             webdavclient.Webdavclient.webdavTestConnection(
@@ -91,6 +100,9 @@ object WebDavShareClient {
 
     suspend fun listFiles(share: NetworkShare, remotePath: String): List<NetworkFile> =
         withContext(Dispatchers.IO) {
+            if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+                return@withContext za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.listFiles(share, remotePath)
+            }
             if (RCloneShareClient.isRCloneShare(share)) return@withContext RCloneShareClient.listFiles(share, remotePath)
             val cleanPath = remotePath.trim('/')
             val jsonStr = try {
@@ -138,6 +150,9 @@ object WebDavShareClient {
         }
 
     suspend fun mkdir(share: NetworkShare, remotePath: String) = withContext(Dispatchers.IO) {
+        if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+            return@withContext za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.mkdir(share, remotePath)
+        }
         if (RCloneShareClient.isRCloneShare(share)) return@withContext RCloneShareClient.mkdir(share, remotePath)
         val cleanPath = remotePath.trim('/')
         try {
@@ -155,6 +170,9 @@ object WebDavShareClient {
     }
 
     suspend fun deleteFile(share: NetworkShare, remotePath: String) = withContext(Dispatchers.IO) {
+        if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+            return@withContext za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.deleteFile(share, remotePath)
+        }
         if (RCloneShareClient.isRCloneShare(share)) return@withContext RCloneShareClient.deleteFile(share, remotePath)
         val cleanPath = remotePath.trim('/')
         try {
@@ -172,6 +190,9 @@ object WebDavShareClient {
     }
 
     suspend fun deleteDir(share: NetworkShare, remotePath: String) = withContext(Dispatchers.IO) {
+        if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+            return@withContext za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.deleteDir(share, remotePath)
+        }
         if (RCloneShareClient.isRCloneShare(share)) return@withContext RCloneShareClient.deleteDir(share, remotePath)
         val cleanPath = remotePath.trim('/')
         try {
@@ -190,6 +211,9 @@ object WebDavShareClient {
 
     suspend fun rename(share: NetworkShare, fromPath: String, toPath: String, isDirectory: Boolean = false) =
         withContext(Dispatchers.IO) {
+            if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+                return@withContext za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.rename(share, fromPath, toPath, isDirectory)
+            }
             if (RCloneShareClient.isRCloneShare(share)) return@withContext RCloneShareClient.rename(share, fromPath, toPath, isDirectory)
             val cleanFrom = fromPath.trim('/')
             val cleanTo = toPath.trim('/')
@@ -211,6 +235,9 @@ object WebDavShareClient {
 
     suspend fun openInputStream(share: NetworkShare, remotePath: String): Pair<InputStream, Long> =
         withContext(Dispatchers.IO) {
+            if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+                return@withContext za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.openInputStream(share, remotePath)
+            }
             if (RCloneShareClient.isRCloneShare(share)) return@withContext RCloneShareClient.openInputStream(share, remotePath)
             val cleanPath = remotePath.trim('/')
             val statJson = webdavclient.Webdavclient.webdavStat(
@@ -313,6 +340,9 @@ object WebDavShareClient {
         remotePath: String,
         fileSize: Long = 0L
     ): IRandomAccessFile {
+        if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+            return za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.openRandomAccessFile(share, remotePath, fileSize)
+        }
         if (RCloneShareClient.isRCloneShare(share)) {
             return RCloneShareClient.openRandomAccessFile(share, remotePath)
         }
@@ -424,6 +454,10 @@ object WebDavShareClient {
         totalSize: Long,
         onProgress: ((bytesSent: Long) -> Unit)? = null
     ) = withContext(Dispatchers.IO) {
+        if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+            za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.uploadStream(share, remotePath, inputStream, totalSize, onProgress)
+            return@withContext
+        }
         if (RCloneShareClient.isRCloneShare(share)) {
             RCloneShareClient.uploadStream(share, remotePath, inputStream, totalSize)
             return@withContext
@@ -470,6 +504,9 @@ object WebDavShareClient {
 
     suspend fun openOutputStream(share: NetworkShare, remotePath: String): OutputStream =
         withContext(Dispatchers.IO) {
+            if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+                return@withContext za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.openOutputStream(share, remotePath)
+            }
             if (RCloneShareClient.isRCloneShare(share)) return@withContext RCloneShareClient.openOutputStream(share, remotePath)
             val cleanPath = remotePath.trim('/')
             val handle = try {

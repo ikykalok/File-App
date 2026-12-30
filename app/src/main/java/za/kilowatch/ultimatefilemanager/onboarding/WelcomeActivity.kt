@@ -413,6 +413,11 @@ class WelcomeActivity : AppCompatActivity() {
         PlayerPreferencesManager.setVideoEngineType(this, VideoEngineType.STANDARD)
         CrashReportManager.setEnabled(this, true)
 
+        DefaultStartScreenPreferenceManager.setStartScreenId(
+            this,
+            DefaultStartScreenPreferenceManager.ID_STORAGE_BROWSER,
+            explicitUserChoice = false
+        )
         LastLocationManager.clear(this)
         prefs.edit().putBoolean(KEY_DEFAULTS_APPLIED, true).apply()
     }

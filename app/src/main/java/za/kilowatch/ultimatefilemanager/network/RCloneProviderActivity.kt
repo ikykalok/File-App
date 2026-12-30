@@ -53,6 +53,7 @@ class RCloneProviderActivity : AppCompatActivity() {
         /** Type marker stored in [OnlineStorage.refreshToken] to distinguish Box
          *  from other RClone providers in the storage list display. */
         const val BOX_REFRESH_TOKEN_MARKER = "box"
+        const val EXTRA_PREFILL_PROVIDER = "extra_prefill_provider"
     }
 
     private var isTv = false
@@ -165,8 +166,11 @@ class RCloneProviderActivity : AppCompatActivity() {
             }
         }
 
-        // TV: auto-select the first provider on first launch (mobile handles this in setupProviderList)
-        if (isTv && viewModel.selectedProviderId.value == null && ALL_RCLONE_PROVIDERS.isNotEmpty()) {
+        // Auto-select pre-filled provider (or first on TV)
+        val prefill = intent.getStringExtra(EXTRA_PREFILL_PROVIDER)?.trim()?.lowercase()
+        if (!prefill.isNullOrBlank() && ALL_RCLONE_PROVIDERS.any { it.id == prefill }) {
+            viewModel.selectProvider(prefill)
+        } else if (isTv && viewModel.selectedProviderId.value == null && ALL_RCLONE_PROVIDERS.isNotEmpty()) {
             viewModel.selectProvider(ALL_RCLONE_PROVIDERS[0].id)
         }
     }

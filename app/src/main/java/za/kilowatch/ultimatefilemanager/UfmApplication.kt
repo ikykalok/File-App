@@ -173,6 +173,27 @@ class UfmApplication : Application(), SingletonImageLoader.Factory {
         }
     }
 
+    private fun requestHighRefreshRate(activity: android.app.Activity) {
+        try {
+            val window = activity.window ?: return
+            val display = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                activity.display
+            } else {
+                @Suppress("DEPRECATION")
+                activity.windowManager?.defaultDisplay
+            } ?: return
+            val currentMode = display.mode ?: return
+            val bestMode = display.supportedModes
+                .filter { it.physicalWidth == currentMode.physicalWidth && it.physicalHeight == currentMode.physicalHeight }
+                .maxByOrNull { it.refreshRate }
+            if (bestMode != null && bestMode.modeId != currentMode.modeId) {
+                val lp = window.attributes
+                lp.preferredDisplayModeId = bestMode.modeId
+                window.attributes = lp
+            }
+        } catch (_: Throwable) {}
+    }
+
     private fun registerStorageMountReceiverForIndex() {
         try {
             val filter = android.content.IntentFilter().apply {
@@ -376,6 +397,7 @@ class UfmApplication : Application(), SingletonImageLoader.Factory {
             override fun onActivityCreated(activity: android.app.Activity, savedInstanceState: android.os.Bundle?) {
                 try {
                     aliveActivities.add(activity)
+                    requestHighRefreshRate(activity)
                     val themeHelper = za.kilowatch.ultimatefilemanager.settings.ThemeHelper
                     val hasGlobalWallpaper = try {
                         if (!za.kilowatch.ultimatefilemanager.canvas.CustomCanvasRepository.hasSavedState(activity)) {

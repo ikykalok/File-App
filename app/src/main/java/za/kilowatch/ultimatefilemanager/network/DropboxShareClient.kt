@@ -77,12 +77,15 @@ object DropboxShareClient {
         refreshToken: String,
         storage: OnlineStorage
     ): String = withContext(Dispatchers.IO) {
-        val formFields = mapOf(
-            "client_id" to BuildConfig.DROPBOX_APP_KEY,
-            "client_secret" to BuildConfig.DROPBOX_APP_SECRET,
-            "grant_type" to "refresh_token",
-            "refresh_token" to refreshToken
-        )
+        val appCtx = UfmApplication.instance
+        val cid = CloudOAuthConfigStore.getDropboxAppKey(appCtx)
+        val csec = CloudOAuthConfigStore.getDropboxAppSecret(appCtx)
+        val formFields = buildMap {
+            put("client_id", cid)
+            if (csec.isNotBlank()) put("client_secret", csec)
+            put("grant_type", "refresh_token")
+            put("refresh_token", refreshToken)
+        }
 
         val response = UfmHttpClient.postFormSync(
             "https://api.dropboxapi.com/oauth2/token",

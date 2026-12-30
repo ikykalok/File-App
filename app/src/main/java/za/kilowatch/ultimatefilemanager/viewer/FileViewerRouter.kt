@@ -500,15 +500,43 @@ object FileViewerRouter {
     }
 
     /**
-     * Shows a premium-styled "Open with" dialog letting the user choose
-     * between UFM's built-in viewer or an external app.
+     * Shows a modern warm Light Theme "Open With" bottom sheet letting the user choose
+     * between built-in viewers, installed third-party apps, or "Open As..." modes.
      */
     fun showOpenWithDialog(context: Context, file: File, isNetwork: Boolean = false, onCancel: (() -> Unit)? = null) {
         if (context !is Activity) {
             openInBuiltInViewer(context, file)
             return
         }
+        val ext = file.extension.lowercase()
+        za.kilowatch.ultimatefilemanager.viewer.openwith.ModernOpenWithBottomSheet.show(
+            activity = context,
+            file = file,
+            isNetwork = isNetwork,
+            onOpenViewer = { openInBuiltInViewer(context, file) },
+            onOpenSlideshow = { openInSlideShow(context, file) },
+            onOpenPlayer = { openInPlayer(context, file) },
+            onOpenExternalDefault = { remember ->
+                if (remember && ext.isNotBlank()) {
+                    DefaultOpenManager.setDefaultAction(context, ext, isNetwork = isNetwork, DefaultOpenManager.Action.EXTERNAL)
+                }
+                openWithExternalApp(
+                    context = context,
+                    file = file,
+                    preferredPackage = null,
+                    remember = remember,
+                    extension = ext,
+                    isNetwork = isNetwork
+                )
+            },
+            onCancel = onCancel
+        )
+    }
 
+    /** Legacy programmatic choice-dialog helper retained cleanly for helper compatibility. */
+    @Suppress("unused")
+    private fun showLegacyOpenWithDialogUnused(context: Context, file: File, isNetwork: Boolean = false, onCancel: (() -> Unit)? = null) {
+        if (context !is Activity) return
         val dp = { px: Int -> (px * context.resources.displayMetrics.density).toInt() }
 
         // ── Theme-aware colors ──
@@ -849,6 +877,8 @@ object FileViewerRouter {
             val chosenUri = runCatching {
                 val remoteSize = if (fileSizeHint > 0L) {
                     fileSizeHint
+                } else if (za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.isTele2DriveShare(share)) {
+                    za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.getFileSizeSync(share, remotePath)
                 } else if (share.host == za.kilowatch.ultimatefilemanager.network.RCloneShareClient.RCLONE_HOST_MARKER) {
                     za.kilowatch.ultimatefilemanager.network.RCloneShareClient.getFileSizeSync(share, remotePath)
                 } else if (share.type == za.kilowatch.ultimatefilemanager.network.ShareType.SMB) {

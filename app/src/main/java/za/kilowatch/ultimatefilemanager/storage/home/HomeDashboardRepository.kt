@@ -95,7 +95,10 @@ object HomeDashboardRepository {
         } catch (_: Exception) {
             emptyList()
         }
-        val removable = connected.filter { it.isRemovable || it.mountPath != mainPath }
+        val removable = connected.filter {
+            it.isRemovable && !it.isRootTile && !it.isShizukuTile &&
+                it.mountPath.isNotBlank() && it.mountPath != mainPath
+        }
 
         // 3. Downloads stats (quick non-recursive + MediaStore fallback)
         var dlBytes = 0L

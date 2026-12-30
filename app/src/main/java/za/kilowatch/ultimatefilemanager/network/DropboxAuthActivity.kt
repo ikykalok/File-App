@@ -35,25 +35,7 @@ import java.security.SecureRandom
 import java.util.Base64
 import java.util.concurrent.TimeUnit
 
-/**
- * Mobile Google Drive OAuth2 authentication using PKCE + Chrome Custom Tabs.
- *
- * Uses the Android OAuth client's reverse-scheme redirect URI
- * (com.googleusercontent.apps.<clientId>:/) which is automatically
- * authorised for Android-type OAuth clients without any Cloud Console config.
- *
- * Debug builds use the debug Android client (SHA-1 from debug.keystore).
- * Release builds use the production Android client (SHA-1 from UFM_GooglePlay).
- * Both client IDs are injected via BuildConfig.GOOGLE_DRIVE_MOBILE_CLIENT_ID.
- *
- * Flow:
- *  1. Generate PKCE code_verifier / code_challenge.
- *  2. Launch Chrome Custom Tab to accounts.google.com/o/oauth2/v2/auth.
- *  3. Google redirects to <reverseScheme>:/?code=... — caught by intent-filter.
- *  4. onNewIntent exchanges the code for tokens + fetches email.
- *  5. Saves OnlineStorage and navigates to OnlineStorageManagerActivity.
- */
-class GoogleDriveAuthActivity : AppCompatActivity() {
+class DropboxAuthActivity : AppCompatActivity() {
 
 
     private val gson = Gson()
@@ -61,16 +43,8 @@ class GoogleDriveAuthActivity : AppCompatActivity() {
     private var codeVerifier: String = ""
     private var isTv = false
 
-    companion object {
-        const val GDRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email"
-
-        /** Reverse of the client ID, used as the redirect URI scheme. */
-        private val reverseScheme: String get() =
-            "com.googleusercontent.apps." +
-                BuildConfig.GOOGLE_DRIVE_MOBILE_CLIENT_ID.removeSuffix(".apps.googleusercontent.com")
-
-        val REDIRECT_URI: String get() = "$reverseScheme:/"
-    }
+    private fun activeAppKey(): String = CloudOAuthConfigStore.getDropboxAppKey(applicationContext)
+    private fun redirectUri(): String = "db-${activeAppKey()}://authorize"
 
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(LocaleHelper.wrap(newBase))
@@ -101,8 +75,8 @@ class GoogleDriveAuthActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         val data = intent.data ?: return
-        GoRoLog.d("GDriveAuth", "onNewIntent: $data")
-        if (data.scheme == reverseScheme) {
+        GoRoLog.d("DropboxAuth", "onNewIntent: $data")
+        if (data.scheme == "db-${activeAppKey()}") {
             handleRedirect(data)
         }
     }
@@ -110,23 +84,22 @@ class GoogleDriveAuthActivity : AppCompatActivity() {
     private fun startOAuth() {
         codeVerifier = generateCodeVerifier()
         val codeChallenge = generateCodeChallenge(codeVerifier)
-        val clientId = BuildConfig.GOOGLE_DRIVE_MOBILE_CLIENT_ID
+        val clientId = activeAppKey()
+        val redirect = redirectUri()
 
-        val authUri = Uri.parse("https://accounts.google.com/o/oauth2/v2/auth").buildUpon()
+        val authUri = Uri.parse("https://www.dropbox.com/oauth2/authorize").buildUpon()
             .appendQueryParameter("client_id",             clientId)
-            .appendQueryParameter("redirect_uri",          REDIRECT_URI)
+            .appendQueryParameter("redirect_uri",          redirect)
             .appendQueryParameter("response_type",         "code")
-            .appendQueryParameter("scope",                 GDRIVE_SCOPE)
-            .appendQueryParameter("access_type",           "offline")
-            .appendQueryParameter("prompt",                "select_account consent")
+            .appendQueryParameter("token_access_type",     "offline")
             .appendQueryParameter("code_challenge",        codeChallenge)
             .appendQueryParameter("code_challenge_method", "S256")
             .build()
 
-        GoRoLog.d("GDriveAuth", "=== OAuth Request ===")
-        GoRoLog.d("GDriveAuth", "clientId   : $clientId")
-        GoRoLog.d("GDriveAuth", "redirectUri: $REDIRECT_URI")
-        GoRoLog.d("GDriveAuth", "authUri    : $authUri")
+        GoRoLog.d("DropboxAuth", "=== OAuth Request ===")
+        GoRoLog.d("DropboxAuth", "clientId   : $clientId")
+        GoRoLog.d("DropboxAuth", "redirectUri: $redirect")
+        GoRoLog.d("DropboxAuth", "authUri    : $authUri")
 
         try {
             CustomTabsIntent.Builder().build().launchUrl(this, authUri)
@@ -135,11 +108,11 @@ class GoogleDriveAuthActivity : AppCompatActivity() {
             try {
                 startActivity(Intent(Intent.ACTION_VIEW, authUri))
             } catch (e2: ActivityNotFoundException) {
-                GoRoLog.w("GDriveAuth", "No web browser found for OAuth, falling back to Device Code Flow", e2)
+                GoRoLog.w("DropboxAuth", "No web browser found for OAuth, falling back to manual code flow", e2)
                 try {
-                    startActivity(Intent(this, GoogleDriveDeviceCodeAuthActivity::class.java))
+                    startActivity(Intent(this, DropboxManualCodeAuthActivity::class.java))
                 } catch (e3: Exception) {
-                    GoRoLog.e("GDriveAuth", "Failed to start GoogleDriveDeviceCodeAuthActivity fallback", e3)
+                    GoRoLog.e("DropboxAuth", "Failed to start DropboxManualCodeAuthActivity fallback", e3)
                     showAuthErrorDialog(
                         getString(R.string.no_browser_is_installed_on_this_device_visit_this_url_on_another_device_url, authUri.toString()),
                         isPolicyBlocked = false
@@ -148,11 +121,11 @@ class GoogleDriveAuthActivity : AppCompatActivity() {
                 }
                 finish()
             } catch (e2: Exception) {
-                GoRoLog.e("GDriveAuth", "Failed to launch standard browser intent for Google Drive auth", e2)
+                GoRoLog.e("DropboxAuth", "Failed to launch standard browser intent for Dropbox auth", e2)
                 showAuthErrorDialog("Browser launch failed: ${e2.message}", isPolicyBlocked = false)
             }
         } catch (e: Exception) {
-            GoRoLog.e("GDriveAuth", "Failed to launch Custom Tabs for Google Drive auth", e)
+            GoRoLog.e("DropboxAuth", "Failed to launch Custom Tabs for Dropbox auth", e)
             showAuthErrorDialog("Browser launch failed: ${e.message}", isPolicyBlocked = false)
         }
     }
@@ -163,7 +136,8 @@ class GoogleDriveAuthActivity : AppCompatActivity() {
             showAuthErrorDialog("OAuth error: $error", isPolicyBlocked = false)
             return
         }
-        val code = data.getQueryParameter("code") ?: run { finish(); return }
+        // Sometimes Dropbox passes the code back using the 'oauth_token' or 'code' query parameter
+        val code = data.getQueryParameter("code") ?: data.getQueryParameter("oauth_token") ?: run { finish(); return }
 
         lifecycleScope.launch {
             try {
@@ -173,70 +147,77 @@ class GoogleDriveAuthActivity : AppCompatActivity() {
 
                 val userInfo = fetchUserInfo(accessToken)
                 val email    = userInfo.get("email").asString
-                val name     = userInfo.get("name")?.asString ?: email
+                val nameObj  = userInfo.get("name").asJsonObject
+                val name     = nameObj.get("display_name")?.asString ?: email
 
                 val newStorage = OnlineStorage(
-                    provider     = OnlineStorageProvider.GOOGLE_DRIVE,
+                    provider     = OnlineStorageProvider.DROPBOX,
                     email        = email,
-                    displayName  = "Google Drive ($name)",
+                    displayName  = "Dropbox ($name)",
                     refreshToken = refreshToken
                 )
-                OnlineStorageRepository.getInstance(this@GoogleDriveAuthActivity).save(newStorage)
+                OnlineStorageRepository.getInstance(this@DropboxAuthActivity).save(newStorage)
 
-                // Seed the access token so the first browse uses it directly
-                // instead of attempting a refresh (which can transiently fail
-                // for newly issued tokens).
-                val expiresIn = tokenResponse.get("expires_in")?.asLong ?: 3600L
-                GoogleDriveShareClient.seedAccessToken(email, accessToken, expiresIn)
-
-                GoRoLog.d("GDriveAuth", "Auth success for $email")
-                Toast.makeText(this@GoogleDriveAuthActivity, "Connected to $email", Toast.LENGTH_SHORT).show()
+                GoRoLog.d("DropboxAuth", "Auth success for $email")
+                Toast.makeText(this@DropboxAuthActivity, getString(R.string.dropbox_auth_success), Toast.LENGTH_SHORT).show()
 
                 startActivity(
-                    Intent(this@GoogleDriveAuthActivity, OnlineStorageManagerActivity::class.java)
+                    Intent(this@DropboxAuthActivity, OnlineStorageManagerActivity::class.java)
                         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 )
                 finish()
             } catch (e: Exception) {
-                GoRoLog.e("GDriveAuth", "Token exchange failed", e)
+                GoRoLog.e("DropboxAuth", "Token exchange failed", e)
                 val isPolicy = e.message?.contains("policy", ignoreCase = true) == true ||
                                e.message?.contains("restricted", ignoreCase = true) == true
-                showAuthErrorDialog("Auth failed: ${e.message}", isPolicyBlocked = isPolicy)
+                showAuthErrorDialog(getString(R.string.dropbox_auth_failed, e.message), isPolicyBlocked = isPolicy)
             }
         }
     }
 
     private suspend fun exchangeCode(code: String): JsonObject = withContext(Dispatchers.IO) {
-        val formParams = mapOf(
-            "code" to code,
-            "client_id" to BuildConfig.GOOGLE_DRIVE_MOBILE_CLIENT_ID,
-            "redirect_uri" to REDIRECT_URI,
-            "grant_type" to "authorization_code",
-            "code_verifier" to codeVerifier
-        )
+        val cid = activeAppKey()
+        val csec = CloudOAuthConfigStore.getDropboxAppSecret(applicationContext)
+        val formParams = buildMap {
+            put("code", code)
+            put("client_id", cid)
+            if (csec.isNotBlank()) put("client_secret", csec)
+            put("redirect_uri", redirectUri())
+            put("grant_type", "authorization_code")
+            put("code_verifier", codeVerifier)
+        }
         val response = UfmHttpClient.postFormSync(
-            "https://oauth2.googleapis.com/token",
+            "https://api.dropboxapi.com/oauth2/token",
             headers = emptyMap(),
             formFields = formParams
         )
         val body = response.bodyString
-        if (!response.isSuccessful) throw IOException("Token exchange failed (${response.statusCode}): $body")
+        if (!response.isSuccessful) {
+            var detail = body
+            try {
+                val json = gson.fromJson(body, JsonObject::class.java)
+                val err = json.get("error")?.asString
+                val desc = json.get("error_description")?.asString
+                if (!err.isNullOrBlank()) {
+                    detail = if (!desc.isNullOrBlank()) "$err: $desc" else err
+                }
+            } catch (_: Exception) {}
+            throw IOException("Token exchange failed (${response.statusCode}): $detail")
+        }
         gson.fromJson(body, JsonObject::class.java)
     }
 
     private suspend fun fetchUserInfo(accessToken: String): JsonObject = withContext(Dispatchers.IO) {
-        val response = UfmHttpClient.getSync(
-            "https://www.googleapis.com/oauth2/v3/userinfo",
-            headers = mapOf("Authorization" to "Bearer $accessToken")
+        val response = UfmHttpClient.postSync(
+            "https://api.dropboxapi.com/2/users/get_current_account",
+            headers = mapOf("Authorization" to "Bearer $accessToken"),
+            bodyBytes = ByteArray(0)
         )
         if (!response.isSuccessful) throw IOException("Userinfo failed: ${response.statusCode}")
         gson.fromJson(response.bodyString, JsonObject::class.java)
     }
 
     private fun showAuthErrorDialog(message: String, isPolicyBlocked: Boolean = false) {
-        if (isPolicyBlocked) {
-            Toast.makeText(this, R.string.online_storages_policy_blocked_toast, Toast.LENGTH_LONG).show()
-        }
         if (isFinishing || isDestroyed) return
 
         val layoutId = if (isTv) {
@@ -273,6 +254,7 @@ class GoogleDriveAuthActivity : AppCompatActivity() {
             if (!isPolicyBlocked) {
                 dialogView.findViewById<TextView>(R.id.txtPolicyTitle)?.setText(R.string.add_online_storage_title)
                 dialogView.findViewById<TextView>(R.id.txtPolicySubtitle)?.visibility = View.GONE
+                dialogView.findViewById<TextView>(R.id.txtPolicyMessage)?.setText(R.string.dropbox_auth_failed_help)
             }
             val txtDetails = dialogView.findViewById<TextView>(R.id.txtPolicyDetails)
             txtDetails?.text = message

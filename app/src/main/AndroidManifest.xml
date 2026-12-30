@@ -999,6 +999,20 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
 
         <activity
+            android:name=".network.tele2drive.Tele2DriveSetupActivity"
+            android:exported="false"
+            android:label="Telegram Drive"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
+            android:name=".network.tele2drive.Tele2DriveManageActivity"
+            android:exported="false"
+            android:label="Telegram Drive Options"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode|keyboard|keyboardHidden|navigation" />
+
+        <activity
             android:name=".network.NetworkShareEditActivity"
             android:exported="false"
             android:label="@string/network_edit_title_add" />

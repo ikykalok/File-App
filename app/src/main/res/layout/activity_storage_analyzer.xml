@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Mobile Storage Analyzer Activity — Language & Grouped Glass Card Standard
+    Storage Analyzer Activity — Warm Ivory & Crisp Bordered Card Design
 -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -9,27 +9,27 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_mobile_gradient"
+    android:background="@color/fm_canvas"
     tools:context=".storage.StorageAnalyzerActivity">
 
-    <!-- Fixed 56dp Glass Header Bar -->
+    <!-- Clean Warm Header Bar -->
     <LinearLayout
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="64dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingHorizontal="16dp"
-        android:background="@color/mobile_glass_header"
+        android:background="@color/fm_canvas"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Frosted Squircle Back Button -->
+        <!-- Bordered Circle Back Button -->
         <FrameLayout
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="@drawable/bg_btn_icon_frosted">
+            android:background="@drawable/bg_fm_circle_btn">
 
             <ImageView
                 android:id="@+id/btnBack"
@@ -52,14 +52,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:layout_marginStart="14dp">
+            android:layout_marginStart="12dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/analyzer_title"
-                android:textColor="@color/mobile_text_primary"
-                android:textSize="18sp"
+                android:textColor="@color/fm_ink"
+                android:textSize="21sp"
                 android:fontFamily="sans-serif-black"
                 android:maxLines="1"
                 android:ellipsize="end" />
@@ -74,13 +74,13 @@
                 android:ellipsize="end" />
         </LinearLayout>
 
-        <!-- Frosted Squircle Manual Re-index Button -->
+        <!-- Bordered Circle Re-index Button -->
         <FrameLayout
             android:id="@+id/btnReindexContainer"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_marginStart="8dp"
-            android:background="@drawable/bg_btn_icon_frosted">
+            android:background="@drawable/bg_fm_circle_btn">
 
             <ImageView
                 android:id="@+id/btnReindex"
@@ -98,19 +98,20 @@
         </FrameLayout>
     </LinearLayout>
 
-    <!-- Drive Picker Glass Card -->
+    <!-- Drive Picker Bordered Card (shown when multiple volumes exist) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardDrive"
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
         android:visibility="gone"
-        app:cardBackgroundColor="@color/mobile_glass_card"
+        app:cardBackgroundColor="@color/fm_surface"
         app:cardCornerRadius="16dp"
         app:cardElevation="0dp"
-        app:strokeWidth="1dp"
-        app:strokeColor="@color/mobile_glass_stroke"
+        app:strokeWidth="1.2dp"
+        app:strokeColor="@color/fm_ink_border"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -121,7 +122,7 @@
             android:layout_height="match_parent"
             android:paddingHorizontal="16dp"
             android:background="@android:color/transparent"
-            android:popupBackground="@drawable/bg_dropdown_glass" />
+            android:popupBackground="@color/fm_surface" />
     </com.google.android.material.card.MaterialCardView>
 
     <!-- Loading progress -->
@@ -131,6 +132,7 @@
         android:layout_width="match_parent"
         android:layout_height="3dp"
         android:indeterminate="true"
+        android:indeterminateTint="@color/fm_ink"
         android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/cardDrive"
         app:layout_constraintStart_toStartOf="parent"
@@ -152,18 +154,28 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Tab Bar -->
+    <!-- Warm Bordered Tab Bar -->
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/transparent"
+        android:background="@color/fm_canvas"
         app:tabTextColor="@color/mobile_text_secondary"
-        app:tabSelectedTextColor="?attr/colorPrimary"
-        app:tabIndicatorColor="?attr/colorPrimary"
+        app:tabSelectedTextColor="@color/fm_ink"
+        app:tabIndicatorColor="@color/fm_ink"
+        app:tabIndicatorHeight="3dp"
         app:tabMode="scrollable"
         app:tabGravity="start"
         app:layout_constraintTop_toBottomOf="@id/txtNotIndexedBanner"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <View
+        android:id="@+id/tabDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fm_divider"
+        app:layout_constraintTop_toBottomOf="@id/tabLayout"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
@@ -172,7 +184,7 @@
         android:id="@+id/viewPager"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/tabLayout"
+        app:layout_constraintTop_toBottomOf="@id/tabDivider"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -189,7 +201,7 @@
         app:icon="@drawable/ic_delete"
         app:iconTint="@color/white"
         app:backgroundTint="?attr/ufmDenied"
-        app:cornerRadius="16dp"
+        app:cornerRadius="28dp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />

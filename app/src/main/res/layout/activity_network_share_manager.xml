@@ -83,7 +83,7 @@
                 android:contentDescription="@string/network_add_share"
                 android:clickable="true"
                 android:focusable="true"
-                app:tint="?attr/colorPrimary" />
+                app:tint="@color/mobile_icon_tint" />
         </FrameLayout>
     </LinearLayout>
 

@@ -408,7 +408,7 @@ private fun CloudHubContent(context: Context, allTiles: List<StorageItem>) {
         if (clouds.isEmpty()) {
             FmActionRow(
                 title = "Connect a Cloud Storage Account",
-                subtitle = "Google Drive, OneDrive, Dropbox, MEGA, pCloud, Box, S3, WebDAV & 40+ via Rclone",
+                subtitle = "Telegram Drive, Google Drive, OneDrive, Dropbox, MEGA, pCloud, Box, S3, WebDAV & more",
                 iconRes = R.drawable.ic_cloud,
                 iconBoxBg = FmColors.Sky,
                 onClick = { context.startActivity(Intent(context, OnlineStorageManagerActivity::class.java)) }
@@ -416,7 +416,7 @@ private fun CloudHubContent(context: Context, allTiles: List<StorageItem>) {
         } else {
             clouds.forEachIndexed { idx, storage ->
                 FmActionRow(
-                    title = storage.displayName,
+                    title = storage.displayName.ifBlank { storage.email },
                     subtitle = "${storage.provider.name} · ${storage.email}",
                     iconRes = R.drawable.ic_cloud,
                     iconBoxBg = FmColors.Sky,
@@ -426,7 +426,7 @@ private fun CloudHubContent(context: Context, allTiles: List<StorageItem>) {
                             Intent(context, NetworkBrowserActivity::class.java).apply {
                                 putExtra("isOnlineStorage", true)
                                 putExtra(NetworkBrowserActivity.EXTRA_SHARE_ID, storage.id)
-                                putExtra(NetworkBrowserActivity.EXTRA_STORAGE_LABEL, storage.displayName)
+                                putExtra(NetworkBrowserActivity.EXTRA_STORAGE_LABEL, storage.displayName.ifBlank { storage.email })
                             }
                         )
                     }
@@ -440,8 +440,8 @@ private fun CloudHubContent(context: Context, allTiles: List<StorageItem>) {
     Spacer(modifier = Modifier.height(8.dp))
     FmBorderedCard(modifier = Modifier.fillMaxWidth()) {
         FmActionRow(
-            title = "Manage Cloud Accounts & Rclone",
-            subtitle = "Add, sign in, configure S3 / WebDAV / Rclone backends",
+            title = "All Cloud Accounts & Add Storage",
+            subtitle = "Telegram Drive (Tele2Drive), Google Drive, OneDrive, Dropbox, MEGA, pCloud, Box, S3 & more",
             iconRes = R.drawable.ic_rclone,
             iconBoxBg = FmColors.Lavender,
             showDividerBelow = true,

@@ -392,7 +392,8 @@ object SettingsBackupManager {
         for (storage in storages) {
             if (storage.provider != OnlineStorageProvider.ONEDRIVE &&
                 storage.provider != OnlineStorageProvider.GOOGLE_DRIVE &&
-                storage.provider != OnlineStorageProvider.DROPBOX) {
+                storage.provider != OnlineStorageProvider.DROPBOX &&
+                storage.provider != OnlineStorageProvider.TELEGRAM_DRIVE) {
                 items.add(BackupItem(storage.id, "online_storages", storage.displayName.takeIf { it.isNotEmpty() } ?: storage.email, "${storage.provider}"))
             }
         }

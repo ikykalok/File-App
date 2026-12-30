@@ -60,6 +60,7 @@ import za.kilowatch.ultimatefilemanager.storage.FileBrowserActivity
 import za.kilowatch.ultimatefilemanager.storage.SearchActivity
 import za.kilowatch.ultimatefilemanager.storage.SortFilterSheet
 import za.kilowatch.ultimatefilemanager.storage.StorageAnalyzerActivity
+import za.kilowatch.ultimatefilemanager.storage.StorageItem
 import za.kilowatch.ultimatefilemanager.storage.TwinWindowActivity
 import za.kilowatch.ultimatefilemanager.storage.recents.RecentFilesActivity
 import za.kilowatch.ultimatefilemanager.tools.hub.ToolsHubActivity
@@ -245,16 +246,36 @@ fun HomeDashboardScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // ── Hero Card: Main Storage ──
+                // ── Hero Card: Main Storage (tapping opens Internal Storage directly) ──
                 MainStorageHeroCard(
                     state = state,
                     onCardClick = {
-                        SectionHubActivity.launch(context, SectionHubActivity.SECTION_STORAGE)
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onOpenMainStorage()
                     },
                     onAnalysisClick = {
                         context.startActivity(Intent(context, StorageAnalyzerActivity::class.java))
                     }
                 )
+
+                // Compact removable SD / USB OTG strip (only shown when physically mounted)
+                if (state.removableVolumes.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    RemovableVolumesStrip(
+                        volumes = state.removableVolumes,
+                        onOpenVolume = { item ->
+                            context.startActivity(
+                                Intent(context, FileBrowserActivity::class.java).apply {
+                                    putExtra(FileBrowserActivity.EXTRA_MOUNT_PATH, item.mountPath)
+                                    putExtra(FileBrowserActivity.EXTRA_STORAGE_LABEL, item.label)
+                                    putExtra(FileBrowserActivity.EXTRA_STORAGE_ID, item.id)
+                                    putExtra(FileBrowserActivity.EXTRA_STORAGE_TYPE, "SD_USB")
+                                    putExtra(FileBrowserActivity.EXTRA_IS_REMOVABLE, true)
+                                }
+                            )
+                        }
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(20.dp))
 
@@ -445,7 +466,7 @@ fun HomeDashboardScreen(
                         subtitle = if (state.cloudCount > 0) "${state.cloudCount} connected" else "Online storage",
                         iconRes = R.drawable.ic_cloud,
                         modifier = Modifier.weight(1f),
-                        onClick = { SectionHubActivity.launch(context, SectionHubActivity.SECTION_CLOUD) }
+                        onClick = { context.startActivity(Intent(context, OnlineStorageManagerActivity::class.java)) }
                     )
                     SpaceFeatureCard(
                         title = "Remote",
@@ -764,6 +785,72 @@ private fun MainStorageHeroCard(
 }
 
 @Composable
+private fun RemovableVolumesStrip(
+    volumes: List<StorageItem>,
+    onOpenVolume: (StorageItem) -> Unit
+) {
+    val context = LocalContext.current
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        volumes.forEach { vol ->
+            val freeFormatted = if (vol.totalBytes > 0L) {
+                "${Formatter.formatShortFileSize(context, vol.freeBytes)} free of ${Formatter.formatShortFileSize(context, vol.totalBytes)}"
+            } else {
+                vol.mountPath
+            }
+            FmBorderedCard(
+                backgroundColor = FmColors.Mint,
+                cornerRadius = 16.dp,
+                borderWidth = 1.2.dp,
+                onClick = { onOpenVolume(vol) },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    FmPastelIconBox(
+                        iconRes = vol.iconRes.takeIf { it != 0 } ?: R.drawable.ic_storage_usb,
+                        backgroundColor = FmColors.SurfaceWhite,
+                        size = 36.dp,
+                        iconSize = 18.dp,
+                        cornerRadius = 10.dp
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = vol.label,
+                            fontFamily = FmDisplayFontFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.5.sp,
+                            color = FmColors.Ink,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = freeFormatted,
+                            fontFamily = FmDisplayFontFamily,
+                            fontSize = 12.sp,
+                            color = FmColors.SecondaryText,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Text(
+                        text = "↗",
+                        fontFamily = FmDisplayFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp,
+                        color = FmColors.Ink
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun CategoryTileCard(
     title: String,
     subtitle: String,
@@ -949,7 +1036,7 @@ private fun HomeSideDrawerSheet(
                 DrawerNavItem("Downloads", R.drawable.ic_download, FmColors.Mint, onOpenDownloads)
                 DrawerNavItem("Cloud", R.drawable.ic_cloud, FmColors.Sky) {
                     onClose()
-                    SectionHubActivity.launch(context, SectionHubActivity.SECTION_CLOUD)
+                    context.startActivity(Intent(context, OnlineStorageManagerActivity::class.java))
                 }
                 DrawerNavItem("Remote drives", R.drawable.ic_network, FmColors.Lavender) {
                     onClose()

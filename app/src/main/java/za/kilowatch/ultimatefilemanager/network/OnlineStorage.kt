@@ -3,7 +3,7 @@ package za.kilowatch.ultimatefilemanager.network
 import za.kilowatch.ultimatefilemanager.R
 import java.util.UUID
 
-enum class OnlineStorageProvider { ONEDRIVE, GOOGLE_DRIVE, DROPBOX, AWS_S3, IDRIVE_E2, WEBDAV, RCLONE }
+enum class OnlineStorageProvider { ONEDRIVE, GOOGLE_DRIVE, DROPBOX, AWS_S3, IDRIVE_E2, WEBDAV, RCLONE, TELEGRAM_DRIVE }
 
 data class OnlineStorage(
     val id: String = UUID.randomUUID().toString(),
@@ -54,8 +54,9 @@ data class OnlineStorage(
             OnlineStorageProvider.DROPBOX      -> context.getString(R.string.add_online_storage_dropbox)
             OnlineStorageProvider.AWS_S3       -> context.getString(R.string.add_online_storage_aws_s3)
             OnlineStorageProvider.IDRIVE_E2    -> context.getString(R.string.add_online_storage_idrive_e2)
-            OnlineStorageProvider.WEBDAV       -> context.getString(R.string.add_online_storage_webdav)
-            OnlineStorageProvider.RCLONE       -> context.getString(R.string.add_online_storage_rclone)
+            OnlineStorageProvider.WEBDAV         -> context.getString(R.string.add_online_storage_webdav)
+            OnlineStorageProvider.RCLONE         -> context.getString(R.string.add_online_storage_rclone)
+            OnlineStorageProvider.TELEGRAM_DRIVE -> "Telegram Drive"
         }
     }
 
@@ -66,15 +67,18 @@ data class OnlineStorage(
             OnlineStorageProvider.DROPBOX      -> ShareType.DROPBOX
             OnlineStorageProvider.AWS_S3       -> ShareType.AWS_S3
             OnlineStorageProvider.IDRIVE_E2    -> ShareType.IDRIVE_E2
-            OnlineStorageProvider.WEBDAV       -> ShareType.WEBDAV
-            OnlineStorageProvider.RCLONE       -> ShareType.WEBDAV
+            OnlineStorageProvider.WEBDAV         -> ShareType.WEBDAV
+            OnlineStorageProvider.RCLONE         -> ShareType.WEBDAV
+            OnlineStorageProvider.TELEGRAM_DRIVE -> ShareType.WEBDAV
         }
         val shareHost = when (provider) {
-            OnlineStorageProvider.RCLONE -> RCloneShareClient.RCLONE_HOST_MARKER
+            OnlineStorageProvider.RCLONE         -> RCloneShareClient.RCLONE_HOST_MARKER
+            OnlineStorageProvider.TELEGRAM_DRIVE -> za.kilowatch.ultimatefilemanager.network.tele2drive.Tele2DriveShareClient.TELE2DRIVE_HOST_MARKER
             else -> if (isWebDavProvider) webDavUrl ?: "" else s3Endpoint ?: email
         }
         val shareUsername = when (provider) {
-            OnlineStorageProvider.RCLONE -> id
+            OnlineStorageProvider.RCLONE,
+            OnlineStorageProvider.TELEGRAM_DRIVE -> id
             else -> if (isWebDavProvider) webDavUsername ?: "" else s3AccessKey ?: email
         }
         val sharePassword = when {
@@ -105,8 +109,9 @@ fun OnlineStorageProvider.getFriendlyName(context: android.content.Context): Str
         OnlineStorageProvider.DROPBOX      -> context.getString(R.string.add_online_storage_dropbox)
         OnlineStorageProvider.AWS_S3       -> context.getString(R.string.add_online_storage_aws_s3)
         OnlineStorageProvider.IDRIVE_E2    -> context.getString(R.string.add_online_storage_idrive_e2)
-        OnlineStorageProvider.WEBDAV       -> context.getString(R.string.add_online_storage_webdav)
-        OnlineStorageProvider.RCLONE       -> context.getString(R.string.add_online_storage_rclone)
+        OnlineStorageProvider.WEBDAV         -> context.getString(R.string.add_online_storage_webdav)
+        OnlineStorageProvider.RCLONE         -> context.getString(R.string.add_online_storage_rclone)
+        OnlineStorageProvider.TELEGRAM_DRIVE -> "Telegram Drive"
     }
 }
 

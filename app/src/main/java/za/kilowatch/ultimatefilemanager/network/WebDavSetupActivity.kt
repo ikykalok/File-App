@@ -78,6 +78,8 @@ class WebDavSetupActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_STORAGE_ID = "extra_storage_id"
+        const val EXTRA_PRESET_URL = "extra_preset_url"
+        const val EXTRA_PRESET_LABEL = "extra_preset_label"
         private const val TAG = "WebDavSetup"
 
         // URL templates for the hint chips / spinner
@@ -149,6 +151,11 @@ class WebDavSetupActivity : AppCompatActivity() {
             }
             edtPassword.setText("")
             cbAllowInsecureTls?.isChecked = existing.allowInsecureTls
+        } else {
+            val presetUrl = intent.getStringExtra(EXTRA_PRESET_URL)
+            val presetLabel = intent.getStringExtra(EXTRA_PRESET_LABEL)
+            if (!presetUrl.isNullOrBlank()) edtUrl.setText(presetUrl)
+            if (!presetLabel.isNullOrBlank()) edtLabel.setText(presetLabel)
         }
 
         if (isTv) {

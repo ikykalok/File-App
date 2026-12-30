@@ -168,14 +168,14 @@ android {
 
         create("foss") {
             dimension = "store"
-            // All proprietary SDKs disabled — pure open-source build.
+            // Pure open-source build with full cloud drive & Tele2Drive support (no proprietary GMS SDKs).
             // Exact package ID remains com.ikykalok.File for permanent upgrade continuity.
             buildConfigField("Boolean", "AMAZON_IAP_ENABLED", "false")
             buildConfigField("Boolean", "AMAZON_RATING_ENABLED", "false")
-            buildConfigField("Boolean", "ONEDRIVE_ENABLED", "false")
-            buildConfigField("Boolean", "GOOGLE_DRIVE_ENABLED", "false")
-            buildConfigField("Boolean", "DROPBOX_ENABLED", "false")
-            buildConfigField("Boolean", "BOX_ENABLED", "false")
+            buildConfigField("Boolean", "ONEDRIVE_ENABLED", "true")
+            buildConfigField("Boolean", "GOOGLE_DRIVE_ENABLED", "true")
+            buildConfigField("Boolean", "DROPBOX_ENABLED", "true")
+            buildConfigField("Boolean", "BOX_ENABLED", "true")
             buildConfigField("Boolean", "IS_FOSS", "true")
         }
 
@@ -507,6 +507,9 @@ dependencies {
     // Native Go engine (RClone cloud storage, SMB2/3, WebDAV, GoHTTP, RAR4/RAR5) via gomobile bind
     implementation(files("libs/rclone.aar"))
 
+    // TDLib prebuilt 4-ABI AAR for native Telegram Drive (Tele2Drive) cloud storage
+    implementation("io.github.tdlib-android:core:0.1.7")
+
     testImplementation(libs.junit)
     testImplementation("org.robolectric:robolectric:4.12.1")
     testImplementation("androidx.test:core:1.6.1")
@@ -539,6 +542,8 @@ licensee {
     // New additions
     allow("CC0-1.0")
     allow("ISC")
+    allow("BSL-1.0")
+    allowUrl("https://www.boost.org/LICENSE_1.0.txt")
     allowUrl("https://developer.android.com/studio/terms.html")
     allowUrl("https://www.bouncycastle.org/licence.html")
     allowUrl("https://www.gnu.org/licenses/lgpl.txt")
@@ -562,6 +567,7 @@ licensee {
     ignoreDependencies("com.amazon.device", "amazon-appstore-sdk")
     // Tesseract4Android (Apache-2.0) omits <licenses> in its Maven POM.
     ignoreDependencies("cz.adaptech.tesseract4android", "tesseract4android")
+    ignoreDependencies("io.github.tdlib-android", "core")
 }
 
 // Copy licensee's artifacts.json into raw resources after the task runs.

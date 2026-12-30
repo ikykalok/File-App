@@ -90,19 +90,17 @@ object GoogleDriveShareClient {
         refreshToken: String,
         storage: OnlineStorage
     ): String = withContext(Dispatchers.IO) {
-        val isTv = za.kilowatch.ultimatefilemanager.util.DeviceUtils.isTvDevice(UfmApplication.instance)
-        val clientId = if (isTv)
-            za.kilowatch.ultimatefilemanager.BuildConfig.GOOGLE_DRIVE_TV_CLIENT_ID
-        else
-            za.kilowatch.ultimatefilemanager.BuildConfig.GOOGLE_DRIVE_MOBILE_CLIENT_ID
+        val appCtx = UfmApplication.instance
+        val clientId = CloudOAuthConfigStore.getGoogleDriveClientId(appCtx)
+        val clientSecret = CloudOAuthConfigStore.getGoogleDriveClientSecret(appCtx)
 
         val formFields = mutableMapOf(
             "client_id" to clientId,
             "grant_type" to "refresh_token",
             "refresh_token" to refreshToken
         )
-        if (isTv) {
-            formFields["client_secret"] = za.kilowatch.ultimatefilemanager.BuildConfig.GOOGLE_DRIVE_TV_CLIENT_SECRET
+        if (clientSecret.isNotBlank()) {
+            formFields["client_secret"] = clientSecret
         }
 
         val response = UfmHttpClient.postFormSync(
@@ -138,10 +136,7 @@ object GoogleDriveShareClient {
     }
 
     fun readClientId(): String =
-        if (za.kilowatch.ultimatefilemanager.util.DeviceUtils.isTvDevice(UfmApplication.instance))
-            za.kilowatch.ultimatefilemanager.BuildConfig.GOOGLE_DRIVE_TV_CLIENT_ID
-        else
-            za.kilowatch.ultimatefilemanager.BuildConfig.GOOGLE_DRIVE_MOBILE_CLIENT_ID
+        CloudOAuthConfigStore.getGoogleDriveClientId(UfmApplication.instance)
 
     // -------------------------------------------------------------------------
     // Path → ID resolution

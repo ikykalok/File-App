@@ -98,7 +98,7 @@
                 android:layout_gravity="center"
                 android:src="@drawable/ic_play"
                 android:contentDescription="@string/slideshow_play_pause"
-                app:tint="@android:color/white" />
+                app:tint="@color/mobile_icon_tint" />
         </FrameLayout>
 
         <!-- Image Info Button -->

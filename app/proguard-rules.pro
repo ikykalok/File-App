@@ -507,6 +507,11 @@
 # ── Home & Hub Compose State Models ─────────────────────────────────────────
 -keep class za.kilowatch.ultimatefilemanager.storage.home.** { *; }
 
+# ── TDLib / Tele2Drive Telegram Cloud Engine ────────────────────────────────
+-keep class org.drinkless.tdlib.** { *; }
+-dontwarn org.drinkless.tdlib.**
+-keep class za.kilowatch.ultimatefilemanager.network.tele2drive.** { *; }
+
 
 
 

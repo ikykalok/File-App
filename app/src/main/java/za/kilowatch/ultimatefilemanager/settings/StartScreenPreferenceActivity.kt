@@ -76,24 +76,24 @@ class StartScreenPreferenceActivity : AppCompatActivity() {
 
         // 1. Build Main Screen Options
         val mainScreenOptions = mutableListOf<StartScreenOption>()
+        mainScreenOptions.add(
+            StartScreenOption(
+                id = DefaultStartScreenPreferenceManager.ID_STORAGE_BROWSER,
+                title = "${getString(R.string.start_screen_storage_browser).replace(" (Default)", "")} (Default)",
+                subtitle = getString(R.string.start_screen_storage_browser_desc),
+                iconRes = R.drawable.ic_home
+            )
+        )
         if (!isTv) {
             mainScreenOptions.add(
                 StartScreenOption(
                     id = DefaultStartScreenPreferenceManager.ID_LAST_OPENED,
-                    title = "${getString(R.string.start_screen_last_opened)} (Default)",
+                    title = getString(R.string.start_screen_last_opened),
                     subtitle = getString(R.string.start_screen_last_opened_desc),
                     iconRes = R.drawable.ic_history
                 )
             )
         }
-        mainScreenOptions.add(
-            StartScreenOption(
-                id = DefaultStartScreenPreferenceManager.ID_STORAGE_BROWSER,
-                title = if (isTv) getString(R.string.start_screen_storage_browser) else getString(R.string.start_screen_storage_browser).replace(" (Default)", ""),
-                subtitle = getString(R.string.start_screen_storage_browser_desc),
-                iconRes = R.drawable.ic_home
-            )
-        )
         mainScreenOptions.add(
             StartScreenOption(
                 id = DefaultStartScreenPreferenceManager.ID_TWIN_WINDOW,
